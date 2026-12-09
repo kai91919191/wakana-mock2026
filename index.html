@@ -117,6 +117,25 @@ html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
   .wk-loc-f { padding: 8px 16px 16px; }
 }
 
+/* size guide popup: uses the shell of the location popup */
+.wk-size { width: min(840px, calc(100vw - 24px)); }
+.wk-size-b { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 28px; padding: 4px 24px 6px; }
+.wk-size-b section { min-width: 0; }
+.wk-size-b h3 { margin: 0 0 8px; font-size: 20px; font-weight: 600; line-height: 1.2; }
+.wk-size-b table { width: 100%; border-collapse: collapse; font-size: 16px; font-variant-numeric: tabular-nums; }
+.wk-size-b th, .wk-size-b td { padding: 9px 10px; text-align: left; white-space: nowrap; border-bottom: 1px solid var(--line); }
+.wk-size-b thead th { font-size: 13.5px; font-weight: 600; color: #5d6269; background: #F6F7EE; border-bottom: 0; }
+.wk-size-b thead th:first-child { border-radius: 8px 0 0 8px; }
+.wk-size-b thead th:last-child { border-radius: 0 8px 8px 0; }
+.wk-size-b tbody th { width: 3em; font-weight: 600; }
+.wk-size-b p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.45; color: #5d6269; }
+.wk-size-f { margin: 0; padding: 12px 24px 22px; font-size: 14.5px; line-height: 1.45; color: #5d6269; }
+@media (max-width: 640px) {
+  .wk-size-b { grid-template-columns: minmax(0, 1fr); padding: 0 16px 6px; }
+  .wk-size-b th, .wk-size-b td { padding: 8px 8px; }
+  .wk-size-f { padding: 12px 16px 18px; }
+}
+
 /* home: the small third way in, for groups */
 .gbar { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 18px 14px 14px; border-radius: 18px; background: #16181d; color: #fff; text-decoration: none; }
 .gbar:hover { color: #fff; }
@@ -186,8 +205,11 @@ html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
 .pp-btn.line { background: none; border: 1.5px solid #16181d; color: #16181d; }
 .pp-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 17px; font-weight: 600; color: #16181d; }
 .pp-shots { display: grid; grid-template-columns: 1.45fr 1fr; grid-template-rows: 196px 196px; gap: 10px; }
-.pp-shots img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; }
-.pp-shots img:first-child { grid-row: 1 / span 2; }
+.pp-shots > * { min-width: 0; }
+.pp-shot { position: relative; grid-row: 1 / span 2; }
+.pp-shot img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; display: block; }
+.pp-shot .tag { position: absolute; left: 12px; bottom: 12px; padding: 4px 10px; border-radius: 8px; background: #141c2e; color: #fff; font-size: 13.5px; font-weight: 600; line-height: 1.3; }
+.pp-shots .pb-ph { width: 100%; height: 100%; aspect-ratio: auto; border-radius: 14px; }
 .pp-band { background: #F6F7EE; }
 .pp-sec { padding-top: 64px; padding-bottom: 64px; }
 .pp-plans { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
@@ -292,7 +314,6 @@ EN</button>
 <section>
 <div style="box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 48px clamp(16px, 4vw, 40px) 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<p class="no1"><span class="no1-m" aria-hidden="true"><svg viewBox="0 0 80 80"><defs><linearGradient id="no1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9AE45"></stop><stop offset="1" stop-color="#A8761C"></stop></linearGradient></defs><g fill="url(#no1g)"><path d="M36.17,67.23Q30.19,66.61 26.82,71.59Q32.80,72.22 36.17,67.23ZM36.17,67.23Q35.18,62.09 30.12,60.74Q31.11,65.89 36.17,67.23ZM26.25,63.82Q20.49,60.76 15.08,64.40Q20.84,67.46 26.25,63.82ZM26.25,63.82Q27.35,58.24 22.80,54.83Q21.71,60.41 26.25,63.82ZM18.33,56.93Q13.91,51.67 7.19,53.09Q11.61,58.36 18.33,56.93ZM18.33,56.93Q21.60,51.92 18.51,46.80Q15.24,51.81 18.33,56.93ZM13.57,47.58Q11.40,40.93 4.51,39.71Q6.68,46.36 13.57,47.58ZM13.57,47.58Q18.56,44.10 17.60,38.08Q12.60,41.56 13.57,47.58ZM12.65,37.13Q13.13,30.27 7.30,26.62Q6.82,33.48 12.65,37.13ZM12.65,37.13Q18.48,35.79 19.82,29.96Q13.98,31.29 12.65,37.13ZM15.72,27.09Q18.57,21.22 14.74,15.95Q11.89,21.81 15.72,27.09ZM15.72,27.09Q21.33,27.99 24.57,23.33Q18.97,22.43 15.72,27.09ZM21.60,19.56Q25.93,15.38 24.27,9.59Q19.94,13.78 21.60,19.56ZM21.60,19.56Q26.18,22.11 30.46,19.10Q25.88,16.55 21.60,19.56ZM27.52,15.50Q33.11,15.49 35.74,10.55Q30.15,10.56 27.52,15.50Z"></path><path d="M36.17,67.23Q30.19,66.61 26.82,71.59Q32.80,72.22 36.17,67.23ZM36.17,67.23Q35.18,62.09 30.12,60.74Q31.11,65.89 36.17,67.23ZM26.25,63.82Q20.49,60.76 15.08,64.40Q20.84,67.46 26.25,63.82ZM26.25,63.82Q27.35,58.24 22.80,54.83Q21.71,60.41 26.25,63.82ZM18.33,56.93Q13.91,51.67 7.19,53.09Q11.61,58.36 18.33,56.93ZM18.33,56.93Q21.60,51.92 18.51,46.80Q15.24,51.81 18.33,56.93ZM13.57,47.58Q11.40,40.93 4.51,39.71Q6.68,46.36 13.57,47.58ZM13.57,47.58Q18.56,44.10 17.60,38.08Q12.60,41.56 13.57,47.58ZM12.65,37.13Q13.13,30.27 7.30,26.62Q6.82,33.48 12.65,37.13ZM12.65,37.13Q18.48,35.79 19.82,29.96Q13.98,31.29 12.65,37.13ZM15.72,27.09Q18.57,21.22 14.74,15.95Q11.89,21.81 15.72,27.09ZM15.72,27.09Q21.33,27.99 24.57,23.33Q18.97,22.43 15.72,27.09ZM21.60,19.56Q25.93,15.38 24.27,9.59Q19.94,13.78 21.60,19.56ZM21.60,19.56Q26.18,22.11 30.46,19.10Q25.88,16.55 21.60,19.56ZM27.52,15.50Q33.11,15.49 35.74,10.55Q30.15,10.56 27.52,15.50Z" transform="translate(80,0) scale(-1,1)"></path></g><g fill="none" stroke="url(#no1g)" stroke-width="1.1" stroke-linecap="round"><path d="M41.92,67.43A27.50,27.50 0 0 1 27.52,15.50"></path><path d="M41.92,67.43A27.50,27.50 0 0 1 27.52,15.50" transform="translate(80,0) scale(-1,1)"></path></g></svg><span class="no1-n"><small>No.</small><b>1</b></span></span><span class="no1-t"><b>Largest kimono rental store</b><span>in Asakusa</span></span></p>
 <h1 style="margin: 0; font-size: clamp(40px, 4.55vw, 58px); font-weight: 500; line-height: 1.05; letter-spacing: -0.015em">Make memories<br>at <em style="font-style: italic; color: #7A9A14">Wakana</em>.</h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.5; color: #474b52">First time in kimono or not, our staff will guide you through every step.</p>
 <a href="https://lp.wakana-kimono.com/reviews" style="align-self: flex-start; display: flex; align-items: center; gap: 10px; min-height: 44px; color: #16181d; text-decoration: none">
@@ -300,6 +321,7 @@ EN</button>
 <span style="font-size: 17px; font-weight: 600; line-height: 1.2">4.9</span>
 <span style="font-size: 16px; line-height: 1.2; text-decoration: underline">1,500+ Google reviews</span>
 </a>
+<p class="no1"><span class="no1-m" aria-hidden="true"><svg viewBox="0 0 80 80"><defs><linearGradient id="no1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9AE45"></stop><stop offset="1" stop-color="#A8761C"></stop></linearGradient></defs><g fill="url(#no1g)"><path d="M36.17,67.23Q30.19,66.61 26.82,71.59Q32.80,72.22 36.17,67.23ZM36.17,67.23Q35.18,62.09 30.12,60.74Q31.11,65.89 36.17,67.23ZM26.25,63.82Q20.49,60.76 15.08,64.40Q20.84,67.46 26.25,63.82ZM26.25,63.82Q27.35,58.24 22.80,54.83Q21.71,60.41 26.25,63.82ZM18.33,56.93Q13.91,51.67 7.19,53.09Q11.61,58.36 18.33,56.93ZM18.33,56.93Q21.60,51.92 18.51,46.80Q15.24,51.81 18.33,56.93ZM13.57,47.58Q11.40,40.93 4.51,39.71Q6.68,46.36 13.57,47.58ZM13.57,47.58Q18.56,44.10 17.60,38.08Q12.60,41.56 13.57,47.58ZM12.65,37.13Q13.13,30.27 7.30,26.62Q6.82,33.48 12.65,37.13ZM12.65,37.13Q18.48,35.79 19.82,29.96Q13.98,31.29 12.65,37.13ZM15.72,27.09Q18.57,21.22 14.74,15.95Q11.89,21.81 15.72,27.09ZM15.72,27.09Q21.33,27.99 24.57,23.33Q18.97,22.43 15.72,27.09ZM21.60,19.56Q25.93,15.38 24.27,9.59Q19.94,13.78 21.60,19.56ZM21.60,19.56Q26.18,22.11 30.46,19.10Q25.88,16.55 21.60,19.56ZM27.52,15.50Q33.11,15.49 35.74,10.55Q30.15,10.56 27.52,15.50Z"></path><path d="M36.17,67.23Q30.19,66.61 26.82,71.59Q32.80,72.22 36.17,67.23ZM36.17,67.23Q35.18,62.09 30.12,60.74Q31.11,65.89 36.17,67.23ZM26.25,63.82Q20.49,60.76 15.08,64.40Q20.84,67.46 26.25,63.82ZM26.25,63.82Q27.35,58.24 22.80,54.83Q21.71,60.41 26.25,63.82ZM18.33,56.93Q13.91,51.67 7.19,53.09Q11.61,58.36 18.33,56.93ZM18.33,56.93Q21.60,51.92 18.51,46.80Q15.24,51.81 18.33,56.93ZM13.57,47.58Q11.40,40.93 4.51,39.71Q6.68,46.36 13.57,47.58ZM13.57,47.58Q18.56,44.10 17.60,38.08Q12.60,41.56 13.57,47.58ZM12.65,37.13Q13.13,30.27 7.30,26.62Q6.82,33.48 12.65,37.13ZM12.65,37.13Q18.48,35.79 19.82,29.96Q13.98,31.29 12.65,37.13ZM15.72,27.09Q18.57,21.22 14.74,15.95Q11.89,21.81 15.72,27.09ZM15.72,27.09Q21.33,27.99 24.57,23.33Q18.97,22.43 15.72,27.09ZM21.60,19.56Q25.93,15.38 24.27,9.59Q19.94,13.78 21.60,19.56ZM21.60,19.56Q26.18,22.11 30.46,19.10Q25.88,16.55 21.60,19.56ZM27.52,15.50Q33.11,15.49 35.74,10.55Q30.15,10.56 27.52,15.50Z" transform="translate(80,0) scale(-1,1)"></path></g><g fill="none" stroke="url(#no1g)" stroke-width="1.1" stroke-linecap="round"><path d="M41.92,67.43A27.50,27.50 0 0 1 27.52,15.50"></path><path d="M41.92,67.43A27.50,27.50 0 0 1 27.52,15.50" transform="translate(80,0) scale(-1,1)"></path></g></svg><span class="no1-n"><small>No.</small><b>1</b></span></span><span class="no1-t"><b>Largest kimono rental store</b><span>in Asakusa</span></span></p>
 </div>
 <div style="flex: 1 1 600px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 150px 92px 150px; gap: 8px">
 <img src="images/g01.jpg" alt="Guest in a pale blue furisode, studio portrait" style="grid-column: 1; grid-row: 1 / span 2; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block">
@@ -632,9 +654,6 @@ See more on Instagram</a>
 <a href="https://lp.wakana-kimono.com/maps" style="flex: 1 1 180px; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; border-radius: 12px; background: #16181d; color: #fff; font-size: 17px; font-weight: 600; text-decoration: none">
 <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18s-5.5-5.4-5.5-9.5a5.5 5.5 0 0 1 11 0C15.5 12.6 10 18 10 18z"></path><circle cx="10" cy="8.5" r="2"></circle></svg>
 Open in Google Maps</a>
-<a href="tel:07085670873" style="flex: 1 1 180px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; border: 1.5px solid #16181d; border-radius: 12px; color: #16181d; font-size: 17px; font-weight: 600; text-decoration: none">
-<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.2 3h2.2l1.1 3.3-1.6 1.2a9 9 0 0 0 4.6 4.6l1.2-1.6 3.3 1.1v2.2a1.7 1.7 0 0 1-1.9 1.7C9 15 5 11 4.5 4.9A1.7 1.7 0 0 1 6.2 3z"></path></svg>
-070-8567-0873</a>
 </div>
 </div>
 </div>
@@ -760,8 +779,8 @@ EN</button>
 <div style="flex-grow: 1; height: 2px; margin-right: -24px; background: #d8b46a"></div>
 </div>
 <img src="images/ft-step1.svg" alt="Staff photo placeholder: a staff member welcoming a guest at check-in" style="width: 100%; height: 196px; object-fit: cover; border-radius: 14px; display: block">
-<h3 style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.25">Check in at the shop</h3>
-<p style="margin: -4px 0 0; font-size: 15.5px; line-height: 1.5; color: #474b52">Our staff welcome you, explain how the rental works, and you agree to the terms.</p>
+<h3 style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.25">Check in</h3>
+<p style="margin: -4px 0 0; font-size: 15.5px; line-height: 1.5; color: #474b52">Check in when you arrive and agree to the rental terms.</p>
 </li>
 <li style="min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <div aria-hidden="true" style="display: flex; align-items: center; gap: 8px">
@@ -778,8 +797,8 @@ EN</button>
 <div style="flex-grow: 1; height: 2px; margin-right: -24px; background: #d8b46a"></div>
 </div>
 <img src="images/ft-step3.jpg" alt="Staff member dressing a guest in kimono" style="width: 100%; height: 196px; object-fit: cover; border-radius: 14px; display: block">
-<h3 style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.25">We dress you, and out you go</h3>
-<p style="margin: -4px 0 0; font-size: 15.5px; line-height: 1.5; color: #474b52">Our staff dress you from start to finish. Kaminarimon is a 3-minute walk away.</p>
+<h3 style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.25">We dress you, then you pay</h3>
+<p style="margin: -4px 0 0; font-size: 15.5px; line-height: 1.5; color: #474b52">Our staff dress you from start to finish. After that you pay, unless you paid online, and out you go. Kaminarimon is a 3-minute walk away.</p>
 </li>
 <li style="min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <div aria-hidden="true" style="display: flex; align-items: center; gap: 8px">
@@ -935,9 +954,9 @@ EN</button>
 </div>
 </div>
 <div class="pp-shots">
-<img src="images/g07.jpg" alt="Couple in kimono looking out over Senso-ji">
-<img src="images/g04.jpg" alt="Couple in kimono by the Sumida River" style="object-position: 50% 25%">
-<img src="images/g05.jpg" alt="Guest in a white kimono holding dango on Nakamise" style="object-position: 50% 25%">
+<div class="pp-shot"><img src="images/g07.jpg" alt="Couple in kimono looking out over Senso-ji"><span class="tag">Sample photo</span></div>
+<span class="pb-ph" aria-hidden="true"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Our studio</em></span>
+<span class="pb-ph" aria-hidden="true"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Bucchi taking photos</em></span>
 </div>
 </div>
 </section>
@@ -953,7 +972,7 @@ EN</button>
 <h3>Studio · 3 photos</h3>
 <p class="price">¥3,000 <small>per group</small></p>
 <p>Before you head out, we take your photos in our studio booth inside the shop.</p>
-<ul><li>3 photos</li><li>Taken inside the shop</li></ul>
+<ul><li>3 photos</li><li>Taken inside the shop</li><li>Sent to your registered email address within a week</li></ul>
 <div class="go"><a href="#book" data-photo-pick="studio">Book with this plan</a></div>
 </div>
 </article>
@@ -963,7 +982,7 @@ EN</button>
 <h3>Custom · your spots</h3>
 <p class="price">¥5,000 <small>per location</small></p>
 <p>Pick the places you want your photos taken, and our photographer goes there with you.</p>
-<ul><li>8 locations to choose from</li><li>Choose as many as you like</li></ul>
+<ul><li>8 locations to choose from</li><li>Choose as many as you like</li><li>Sent to your registered email address within a week</li></ul>
 <div class="go"><a href="#book" data-photo-pick="custom">Book with this plan</a></div>
 </div>
 </article>
@@ -974,7 +993,7 @@ EN</button>
 <h3>3 spots · 50 photos</h3>
 <p class="price">¥10,000</p>
 <p>Our photographer takes you to 3 spots around Asakusa.</p>
-<ul><li>50 photos, all sent to you</li><li>You choose the spots with your photographer</li><li>Top photographer: +¥5,000</li></ul>
+<ul><li>50 photos, all sent to you</li><li>You choose the spots with your photographer</li><li>Top photographer: +¥5,000</li><li>Sent to your registered email address within a week</li></ul>
 <div class="go"><a href="#book" data-photo-pick="walk50">Book with this plan</a></div>
 </div>
 </article>
@@ -985,7 +1004,7 @@ EN</button>
 <h3>6 spots · 100 photos</h3>
 <p class="price">¥20,000</p>
 <p>More time and more places: our photographer takes you to 6 spots.</p>
-<ul><li>100 photos, all sent to you</li><li>You choose the spots with your photographer</li><li>Top photographer: +¥5,000</li></ul>
+<ul><li>100 photos, all sent to you</li><li>You choose the spots with your photographer</li><li>Top photographer: +¥5,000</li><li>Sent to your registered email address within a week</li></ul>
 <div class="go"><a href="#book" data-photo-pick="walk100">Book with this plan</a></div>
 </div>
 </article>
@@ -1029,7 +1048,7 @@ EN</button>
 <li><b>Add a photo plan when you book</b>Choose your plan online. For the Custom plan, pick your locations too.</li>
 <li><b>Get dressed at the shop</b>We dress you first. Studio photos are taken right here, before you head out.</li>
 <li><b>Go out with your photographer</b>For the Custom, 3-spot and 6-spot plans, our photographer leaves from the shop with you.</li>
-<li><b>Get your photos by email</b>For the 3-spot and 6-spot plans, we send a download link in about 1 week. Edits are natural: colour and tone only.</li>
+<li><b>Get your photos by email</b>We send your photos to your registered email address within a week.</li>
 </ol>
 <p class="pp-soon"><b>More details are coming soon</b>(Mock) Sample galleries, our photographers and tips for your shoot will be added to this page.</p>
 </div>
@@ -1114,6 +1133,7 @@ EN</button>
 .pb-who legend { float: left; width: 100%; padding: 0; margin: 0 0 4px; font-size: 18px; font-weight: 600; }
 .pb-row { clear: both; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; border-top: 1px solid var(--line2); }
 .pb-who legend + .pb-row { border-top: 0; }
+.pb-who legend small { margin-left: 6px; font-size: 14.5px; font-weight: 500; color: var(--mute2); }
 .pb-wl { display: flex; align-items: center; gap: 12px; font-size: 17px; }
 .pb-emo { flex: 0 0 44px; width: 44px; height: 44px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
 .pb-ctr { position: relative; display: flex; align-items: center; gap: 6px; }
@@ -1226,12 +1246,6 @@ EN</button>
 .pb-sbox .pb-only { align-self: flex-start; margin: 0; }
 .pb-sbox p { margin: 0 0 6px; font-size: 14.5px; line-height: 1.45; color: var(--mute2); }
 .pb-car2 > button { top: 76px; }
-.pb-slide.on { box-shadow: inset 0 0 0 2px var(--acc); background: var(--lav); }
-.pb-stylebtn { align-self: stretch; min-height: 44px; margin-top: auto; border: 1.5px solid var(--ink); border-radius: 10px; background: #fff; color: var(--ink); font: 600 15px Jost, system-ui, sans-serif; cursor: pointer; }
-.pb-stylebtn[aria-pressed="true"] { border-color: var(--acc); background: var(--acc); color: #fff; }
-.pb-chosen { font-size: 15.5px !important; }
-.pb-styletip { position: static; display: block; width: auto; max-width: none; }
-.pb-styletip::before { display: none; }
 .pb-fine.pb-strong { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; }
 .pb-accg h4 { margin: 4px 0 8px; font-size: 17px; font-weight: 600; }
 .pb-accg .pb-fine { margin: 0 0 10px; color: var(--ink); }
@@ -1399,13 +1413,18 @@ body[data-page="plans"] .bookbar { display: none !important; }
 <div class="pb-row"><span class="pb-wl"><span class="pb-emo" data-e="m"></span>Men</span><div class="pb-ctr" data-k="am"></div></div>
 <div class="pb-row"><span class="pb-wl">Prefer not to answer</span><div class="pb-ctr" data-k="ao"></div></div>
 </fieldset>
-<fieldset><legend>Children</legend>
+<fieldset><legend>Children <small>under 150 cm</small></legend>
 <div class="pb-row"><span class="pb-wl"><span class="pb-emo" data-e="g"></span>Girls</span><div class="pb-ctr" data-k="cw"></div></div>
 <div class="pb-row"><span class="pb-wl"><span class="pb-emo" data-e="b"></span>Boys</span><div class="pb-ctr" data-k="cm"></div></div>
 <div class="pb-row"><span class="pb-wl">Prefer not to answer</span><div class="pb-ctr" data-k="co"></div></div>
 </fieldset>
 </div>
-<p class="pb-fine"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.8" r="0.6" fill="currentColor"></circle></svg><span>We dress by height and build, not by age. Depending on size, a child may wear an adult kimono, or an adult a child's kimono.</span></p>
+<div class="bk-size" role="note">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 15.5H3z"></path><path d="M12 10v4.5"></path><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg>
+<div><b>Please check our sizes</b>
+<p>Kimono come in set sizes. Depending on your height and hip size, some may not fit. The size guide shows the sizes we usually have.</p>
+<button type="button" class="pb-btn ghost" data-size-open aria-haspopup="dialog">See the size guide</button></div>
+</div>
 <p class="pb-count" id="pb-count" aria-live="polite"></p>
 <div class="pb-group" id="pb-group" hidden>
 <p><b>10 or more people?</b>Groups book on our main website, so we can set aside enough staff and time.</p>
@@ -1584,18 +1603,18 @@ body[data-page="plans"] .bookbar { display: none !important; }
   var PHOTO = [
     { k: 'studio', n: 'Studio · 3 photos', d: 'Taken in our photo studio, inside the shop.', p: 3000, img: 'studio-booth',
       text: 'Before you head out, we take your photos in our studio booth inside the shop, as a memory of your day.',
-      facts: [['3 photos', 'per group'], ['Our studio', 'inside the shop']],
+      facts: [['3 photos', 'per group'], ['Our studio', 'inside the shop'], ['Within a week', 'sent to your registered email address']],
       pics: ['studio-booth', 'studio-sample', 'g08', 'g01'] },
     { k: 'custom', n: 'Custom · your spots', d: 'Pick the places you want your photos taken.', per: 5000, custom: true, img: 'g09',
       text: 'Choose the places you like, and our photographer goes there with you. Each location is ¥5,000.',
-      facts: [['¥5,000', 'for each location'], ['8 locations', 'choose one or more']] },
+      facts: [['¥5,000', 'for each location'], ['8 locations', 'choose one or more'], ['Within a week', 'sent to your registered email address']] },
     { k: 'walk50', n: '3 spots · 50 photos', d: 'Our photographer takes you to 3 spots around Asakusa.', p: 10000, pro: true, spots: 3, img: 'g07',
       text: 'Our photographer picks you up at the shop, and you choose the spots together. ' + SPOTS,
-      facts: [['50 photos', 'all sent to you'], ['3 locations', 'around Asakusa'], ['About 1 week', 'download link by email'], ['Natural edits', 'colour and tone only, faces and bodies untouched']],
+      facts: [['50 photos', 'all sent to you'], ['3 locations', 'around Asakusa'], ['Within a week', 'sent to your registered email address'], ['Natural edits', 'colour and tone only, faces and bodies untouched']],
       pics: ['g07', 'g03', 'g04', 'g05'] },
     { k: 'walk100', n: '6 spots · 100 photos', d: 'Our photographer takes you to 6 spots around Asakusa.', p: 20000, pro: true, spots: 6, img: 'g10',
       text: 'More time and more places. Our photographer picks you up at the shop, and you choose the spots together. ' + SPOTS,
-      facts: [['100 photos', 'all sent to you'], ['6 locations', 'around Asakusa'], ['About 1 week', 'download link by email'], ['Natural edits', 'colour and tone only, faces and bodies untouched']],
+      facts: [['100 photos', 'all sent to you'], ['6 locations', 'around Asakusa'], ['Within a week', 'sent to your registered email address'], ['Natural edits', 'colour and tone only, faces and bodies untouched']],
       pics: ['g10', 'g02', 'g06', 'g09', 'g07', 'g03'] },
     { k: 'none', n: 'No photo plan', d: 'Just the kimono, thanks.', p: 0 },
     { k: 'shop', n: 'Decide at the shop', d: 'Ask our staff on the day.', shop: true }
@@ -1709,10 +1728,10 @@ body[data-page="plans"] .bookbar { display: none !important; }
   /* options: who can take each one, and how many people that is */
   var OPTS = [
     { k: 'acc', n: 'Unlimited accessories', d: 'Dress up your kimono with our accessories.', p: 1000, img: 'g11', only: 'Women and girls only',
-      incl: ['Upgraded bag (for women)', 'Hair accessories', 'Kimono accessories (obijime, obiage, date-eri)'],
+      incl: ['Upgraded bag', 'Hair accessories', 'Kimono accessories (obijime, obiage, date-eri)'],
       groups: [
         { h: 'Bag and hair', items: [
-          { n: 'Upgraded bag', ja: '\u30d0\u30c3\u30b0', tag: 'Women only', d: 'A nicer kimono bag for your phone and purse.' },
+          { n: 'Upgraded bag', ja: '\u30d0\u30c3\u30b0', d: 'A nicer kimono bag for your phone and purse.' },
           { n: 'Hair accessories', ja: '\u9aea\u98fe\u308a', img: 'opt-hair', d: 'Hair ornaments, such as kanzashi pins and flowers.' } ] },
         { h: 'Kimono accessories', items: [
           { n: 'Obijime', ja: '\u5e2f\u7de0\u3081', img: 'g12', d: 'A decorative cord tied around the middle of the obi.' },
@@ -1721,8 +1740,8 @@ body[data-page="plans"] .bookbar { display: none !important; }
       ],
       text: 'Choose freely from our accessories on the day and dress up your kimono look.', pics: ['g11', 'opt-hair', 'g12'],
       keys: ['aw', 'ao', 'cw', 'co'], one: 'woman or girl', many: 'women and girls' },
-    { k: 'hair', n: 'Hair set', d: 'Styled to go with your kimono. Choose your style.', p: 2000, img: 'opt-hair', only: 'Women and girls only', more: 'Styles',
-      text: 'Our staff style your hair in the shop to go with your kimono, finished with an ornament. Pick one style per person, or decide with our staff on the day.', pics: ['opt-hair', 'g11', 'studio-sample'],
+    { k: 'hair', n: 'Hair set', d: 'Styled to go with your kimono. You choose the style on the day.', p: 2000, img: 'opt-hair', only: 'Women and girls only', more: 'Styles',
+      text: 'Our staff style your hair in the shop to go with your kimono, finished with an ornament. You choose your style with our staff on the day.', pics: ['opt-hair', 'g11', 'studio-sample'],
       styles: [
         { k: 'lowbun', n: 'Low bun', img: 'opt-hair', d: 'A neat bun at the back of the neck, with an ornament.' },
         { k: 'braid', n: 'Braided style', img: 'g11', d: 'Soft braids finished with a flower ornament.' },
@@ -1738,22 +1757,17 @@ body[data-page="plans"] .bookbar { display: none !important; }
 
   ];
   var PHOTOICON = '<svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg>';
-  /* hair styles: one slider, each slide can be chosen; one style per hair set */
+  /* hair styles: examples only. Guests choose their style with our staff on the day, so nothing is chosen here */
   function styleSlides(o) {
-    var e = eligible(o), slides = o.styles.map(function (st) {
-      var on = hairStyles.indexOf(st.k) >= 0;
+    var slides = o.styles.map(function (st) {
       var pic = st.img ? '<img src="images/' + st.img + '.jpg" alt="' + st.n + '">'
         : '<span class="pb-ph" aria-hidden="true">' + PHOTOICON + '<small>Photo</small><em>' + st.n + '</em></span>';
-      return '<div class="pb-slide' + (on ? ' on' : '') + '">' + pic + '<div class="pb-sbox"><b>' + st.n + '</b><p>' + st.d + '</p>' +
-        '<button type="button" class="pb-stylebtn" data-style="' + st.k + '" aria-pressed="' + on + '">' + (on ? '✓ Chosen' : 'Choose this style') + '</button></div></div>';
+      return '<div class="pb-slide">' + pic + '<div class="pb-sbox"><b>' + st.n + '</b><p>' + st.d + '</p></div></div>';
     });
-    var chosen = hairStyles.map(function (k) { return o.styles.filter(function (x) { return x.k === k; })[0].n; });
-    return '<p class="pb-fine pb-strong"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.8" r="0.6" fill="currentColor"></circle></svg><span>Choose one style per person' +
-      (e > 1 ? ' (up to ' + e + ')' : '') + '. Choosing a style adds a hair set.</span></p>' +
+    return '<p class="pb-fine pb-strong"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.8" r="0.6" fill="currentColor"></circle></svg><span>No need to choose now. You pick your style with our staff on the day.</span></p>' +
       '<div class="pb-car pb-car2"><div class="pb-track" tabindex="0" aria-label="Hair styles">' + slides.join('') + '</div>' +
       '<button type="button" class="prev" aria-label="Previous">‹</button><button type="button" class="next" aria-label="Next">›</button></div>' +
-      '<p class="pb-chosen" aria-live="polite">' + (chosen.length ? 'Chosen: <b>' + chosen.join(', ') + '</b>' + (opt.hair > chosen.length ? ' · ' + (opt.hair - chosen.length) + ' more to decide at the shop' : '') : 'No style chosen yet. You can also decide with our staff on the day.') + '</p>' +
-      '<p>' + o.text + '</p><span class="pb-tip pb-styletip" role="status"></span>';
+      '<p>' + o.text + '</p>';
   }
 
   /* accessories: one slider, one slide per item, photo on top and an explanation box under it */
@@ -1788,7 +1802,6 @@ body[data-page="plans"] .bookbar { display: none !important; }
   var photo = 'none';
   var pst = { locs: [], pro: false };   /* Custom locations and the top-photographer add-on */
   var opt = { acc: 0, hair: 0, makeupW: 0 };
-  var hairStyles = [];
   var ins = true, optShop = false, open = {};
 
   function yen(n) { return '¥' + n.toLocaleString('en-US'); }
@@ -2074,7 +2087,6 @@ body[data-page="plans"] .bookbar { display: none !important; }
       if (!el) return;
       counter(el, opt[o.k], optShop ? 0 : e, o.n.toLowerCase(), function (v, which) {
         opt[o.k] = Math.max(0, Math.min(e, v));
-        if (o.k === 'hair' && hairStyles.length > opt.hair) hairStyles = hairStyles.slice(0, opt.hair);
         renderOpts(); update();
         focusAfter('.pb-ctr[data-o="' + o.k + '"]', which);
       }, function (which) {
@@ -2086,23 +2098,6 @@ body[data-page="plans"] .bookbar { display: none !important; }
     $('pb-f4').hidden = !optShop;
   }
   $('pb-opts').addEventListener('click', function (e) {
-    var sb = e.target.closest('.pb-stylebtn');
-    if (sb) {
-      var sk = sb.getAttribute('data-style'), hair = OPTS.filter(function (x) { return x.k === 'hair'; })[0], e2 = eligible(hair), at = hairStyles.indexOf(sk);
-      if (at >= 0) { hairStyles.splice(at, 1); }
-      else if (hairStyles.length >= e2) {
-        var tip = root.querySelector('.pb-styletip');
-        if (tip) { tip.textContent = (e2 === 1 ? 'There is 1 woman or girl in your group' : 'There are ' + e2 + ' women and girls in your group') + ', so ' + e2 + (e2 === 1 ? ' style is' : ' styles are') + ' the most. Tap a chosen style to remove it.'; clearTimeout(tipTimer); tipTimer = setTimeout(function () { tip.textContent = ''; }, 4000); }
-        return;
-      } else {
-        if (optShop) optShop = false;
-        hairStyles.push(sk);
-        if (opt.hair < hairStyles.length) opt.hair = hairStyles.length;
-      }
-      renderOpts(); update();
-      var again = root.querySelector('.pb-stylebtn[data-style="' + sk + '"]'); if (again) again.focus();
-      return;
-    }
     var m = e.target.closest('.pb-more');
     if (!m) return;
     var k = m.getAttribute('data-more');
@@ -2114,7 +2109,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
   $('pb-opts').addEventListener('change', function (e) {
     if (e.target.id === 'pb-optshop') {
       optShop = e.target.checked;
-      if (optShop) { for (var k in opt) opt[k] = 0; hairStyles = []; }
+      if (optShop) { for (var k in opt) opt[k] = 0; }
       renderOpts(); update();
       $('pb-optshop').focus();
     } else if (e.target.id === 'pb-ins') {
@@ -2160,7 +2155,6 @@ body[data-page="plans"] .bookbar { display: none !important; }
       else lines.push('<li class="warnl"><span>No kimono insurance</span><span></span></li>');
       OPTS.forEach(function (o) {
         if (opt[o.k] > 0) { var a = o.p * opt[o.k]; sum += a; lines.push('<li><span>' + (o.sum || o.n) + ' × ' + opt[o.k] + '</span><span>' + yen(a) + '</span></li>'); }
-        if (o.k === 'hair' && opt.hair > 0 && hairStyles.length) lines.push('<li class="note"><span>Styles: ' + hairStyles.map(function (k) { return o.styles.filter(function (x) { return x.k === k; })[0].n; }).join(', ') + '</span><span></span></li>');
       });
       if (optShop) lines.push('<li class="note"><span>Options chosen at the shop</span><span>On the day</span></li>');
     }
@@ -2187,7 +2181,6 @@ body[data-page="plans"] .bookbar { display: none !important; }
     ['pb-s2', 'pb-s3', 'pb-s4'].forEach(function (id) { $(id).classList.toggle('locked', lock); });
     root.querySelectorAll('.pb-wait').forEach(function (w) { w.textContent = n >= 10 ? 'Groups of 10 or more book separately. See step 1.' : 'Add people in step 1 first.'; });
     OPTS.forEach(function (o) { var e = eligible(o); if (opt[o.k] > e) opt[o.k] = e; });
-    if (hairStyles.length > opt.hair) hairStyles = hairStyles.slice(0, opt.hair);
     renderWho();
     renderPeople();
     var a = document.activeElement;
@@ -2269,7 +2262,7 @@ EN</button>
 .bk-size svg { flex: 0 0 22px; margin-top: 1px; color: #8A4F00; }
 .bk-size b { display: block; font-size: 16px; font-weight: 600; line-height: 1.35; }
 .bk-size p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--mute); }
-.bk-size p.soon { font-size: 14px; color: var(--mute2); }
+.bk-size .pb-btn { min-height: 44px; margin-top: 12px; padding: 0 18px; font-size: 15.5px; }
 .bk-plan-note { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: #fff; font-size: 15px; line-height: 1.45; }
 .bk-plan-note a { color: var(--ink); font-weight: 600; }
 .bk-calwrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
@@ -2301,7 +2294,7 @@ EN</button>
 .bk-slot:disabled small { color: #b5b9ab; }
 .bk-slot[aria-pressed="true"] { border-color: var(--acc); background: var(--acc); color: #fff; }
 .bk-slot[aria-pressed="true"] small { color: #fff; }
-.bk-empty { margin: 0; font-size: 15px; color: var(--mute2); }
+.bk-empty { grid-column: 1 / -1; margin: 0; font-size: 15px; color: var(--mute2); }
 .bk-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
 .bk-field { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .bk-field.wide { grid-column: 1 / -1; }
@@ -2354,7 +2347,6 @@ body[data-page="book"] .bookbar { display: none !important; }
 <div class="pb-wrap">
 <div class="pb-head">
 <h1>Book your visit</h1>
-<p id="bk-intro">Tell us who is coming, choose your photo plan and pick a time. You choose your kimono at the shop.</p>
 </div>
 
 <div class="pb-grid">
@@ -2370,7 +2362,7 @@ body[data-page="book"] .bookbar { display: none !important; }
 <div class="pb-row"><span class="pb-wl"><span class="pb-emo" data-e="m"></span>Men</span><div class="pb-ctr" data-k="am"></div></div>
 <div class="pb-row"><span class="pb-wl">Prefer not to answer</span><div class="pb-ctr" data-k="ao"></div></div>
 </fieldset>
-<fieldset><legend>Children</legend>
+<fieldset><legend>Children <small>under 150 cm</small></legend>
 <div class="pb-row"><span class="pb-wl"><span class="pb-emo" data-e="g"></span>Girls</span><div class="pb-ctr" data-k="cw"></div></div>
 <div class="pb-row"><span class="pb-wl"><span class="pb-emo" data-e="b"></span>Boys</span><div class="pb-ctr" data-k="cm"></div></div>
 <div class="pb-row"><span class="pb-wl">Prefer not to answer</span><div class="pb-ctr" data-k="co"></div></div>
@@ -2382,10 +2374,10 @@ body[data-page="book"] .bookbar { display: none !important; }
 <div><a class="pb-btn" id="bk-groupbtn" href="https://wakana-kimono.com/contact/">Book as a group</a></div>
 </div>
 <div class="bk-size" role="note">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6"></path><circle cx="12" cy="7.6" r="0.7" fill="currentColor"></circle></svg>
-<div><b>About kimono sizes</b>
-<p>Depending on your height, weight and waist size, some kimono may not fit. If you are very tall, or have a larger build or waist, please tell us in step 4 under &ldquo;Anything we should know?&rdquo; so we can prepare a kimono that fits.</p>
-<p class="soon">A full size guide is coming soon.</p></div>
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 15.5H3z"></path><path d="M12 10v4.5"></path><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg>
+<div><b>Please check our sizes</b>
+<p>Kimono come in set sizes. Depending on your height and hip size, some may not fit. The size guide shows the sizes we usually have. If you are outside these sizes, please tell us in step 4 under &ldquo;Anything we should know?&rdquo;</p>
+<button type="button" class="pb-btn ghost" data-size-open aria-haspopup="dialog">See the size guide</button></div>
 </div>
 </div>
 
@@ -2410,7 +2402,11 @@ body[data-page="book"] .bookbar { display: none !important; }
 <div class="bk-slots" id="bk-slots"></div>
 </div>
 </div>
-<p class="pb-fine"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.8" r="0.6" fill="currentColor"></circle></svg><span>Free times follow our staff schedule and the size of your group. Dates open once the schedule for that day is set.</span></p>
+<div class="bk-size" role="note">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5.2l3.3 2"></path></svg>
+<div><b>Please allow plenty of time</b>
+<p>Depending on how other guests' bookings fall, you may have to wait a little when you arrive. Thank you for your understanding. Please keep your plans around the visit relaxed, so you are not in a hurry.</p></div>
+</div>
 </div>
 
 <div class="pb-step" id="bk-s4">
@@ -2418,7 +2414,7 @@ body[data-page="book"] .bookbar { display: none !important; }
 <p class="pb-lead">We only use these to confirm your booking and to contact you if needed.</p>
 <div class="bk-form">
 <div class="bk-field wide"><label for="bk-name">Name of the group representative</label><input id="bk-name" type="text" autocomplete="name" required aria-describedby="bk-name-err"><span class="err" id="bk-name-err"></span></div>
-<div class="bk-field"><label for="bk-email">Email</label><input id="bk-email" type="email" autocomplete="email" required aria-describedby="bk-email-hint bk-email-err"><span class="hint" id="bk-email-hint">We send your booking details here.</span><span class="err" id="bk-email-err"></span></div>
+<div class="bk-field"><label for="bk-email">Email</label><input id="bk-email" type="email" autocomplete="email" required aria-describedby="bk-email-hint bk-email-err"><span class="hint" id="bk-email-hint">We send your booking details here, and your photos if you add a photo plan.</span><span class="err" id="bk-email-err"></span></div>
 <div class="bk-field"><label for="bk-phone">Phone <small>(optional)</small></label><input id="bk-phone" type="tel" autocomplete="tel" aria-describedby="bk-phone-hint"><span class="hint" id="bk-phone-hint">With country code, e.g. +81 90 1234 5678</span></div>
 <div class="bk-field wide"><label for="bk-notes">Anything we should know? <small>(optional)</small></label><textarea id="bk-notes"></textarea></div>
 <div class="bk-field wide bk-coupon"><label for="bk-coupon">Coupon code <small>(optional)</small></label><input id="bk-coupon" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="bk-coupon-hint"><span class="hint" id="bk-coupon-hint">If you have a coupon, enter it here. We check it and take the discount off at the shop.</span></div>
@@ -2837,7 +2833,6 @@ body[data-page="book"] .bookbar { display: none !important; }
     $('bk-s3').querySelector('.pb-num').textContent = mode === 'plan' ? '1' : '3';
     $('bk-s4').querySelector('.pb-num').textContent = mode === 'plan' ? '2' : '4';
     $('bk-plannote').hidden = mode !== 'plan';
-    $('bk-intro').textContent = mode === 'plan' ? 'Your plan is ready. Pick a date and time, and tell us who to contact.' : 'Tell us who is coming, choose your photo plan and pick a time. You choose your kimono at the shop.';
     if (view !== 'form') show('form'); else update();
   }
   window.addEventListener('hashchange', enter);
@@ -2879,6 +2874,47 @@ body[data-page="book"] .bookbar { display: none !important; }
 <a class="p" href="#book">Book now</a>
 <a class="s" href="#plans">Choose a plan</a>
 </div>
+</div>
+</dialog>
+<dialog id="wk-size" class="wk-loc wk-size" aria-labelledby="wk-size-t">
+<div class="wk-loc-in">
+<div class="wk-loc-h"><div><h2 id="wk-size-t">Size guide</h2><p>These are the sizes we usually have.</p></div><button type="button" class="wk-loc-x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="wk-size-b">
+<section>
+<h3>Women</h3>
+<table>
+<thead><tr><th scope="col">Size</th><th scope="col">Height</th><th scope="col">Hips (approx.)</th></tr></thead>
+<tbody>
+<tr><th scope="row">S</th><td>148–157 cm</td><td>under 98 cm</td></tr>
+<tr><th scope="row">M</th><td>155–165 cm</td><td>under 98 cm</td></tr>
+<tr><th scope="row">L</th><td>160–170 cm</td><td>under 100 cm</td></tr>
+<tr><th scope="row">LL</th><td>168–176 cm</td><td>under 110 cm</td></tr>
+<tr><th scope="row">3L</th><td>170–175 cm</td><td>under 115 cm</td></tr>
+<tr><th scope="row">4L</th><td>170–175 cm</td><td>under 120 cm</td></tr>
+<tr><th scope="row">5L</th><td>175–180 cm</td><td>under 125 cm</td></tr>
+</tbody>
+</table>
+<p>Depending on your hip size, a kimono may not fit.</p>
+</section>
+<section>
+<h3>Men</h3>
+<table>
+<thead><tr><th scope="col">Size</th><th scope="col">Height</th><th scope="col">Hips (approx.)</th></tr></thead>
+<tbody>
+<tr><th scope="row">S</th><td>160–165 cm</td><td>under 95 cm</td></tr>
+<tr><th scope="row">M</th><td>165–170 cm</td><td>under 99 cm</td></tr>
+<tr><th scope="row">L</th><td>170–175 cm</td><td>under 99 cm</td></tr>
+<tr><th scope="row">LL</th><td>175–180 cm</td><td>under 100 cm</td></tr>
+<tr><th scope="row">3L</th><td>180–185 cm</td><td>under 105 cm</td></tr>
+<tr><th scope="row">4L</th><td>185–190 cm</td><td>under 110 cm</td></tr>
+<tr><th scope="row">5L</th><td>190–195 cm</td><td>under 115 cm</td></tr>
+<tr><th scope="row">6L</th><td>195–200 cm</td><td>under 120 cm</td></tr>
+</tbody>
+</table>
+<p>Depending on your build, a kimono may not fit.</p>
+</section>
+</div>
+<p class="wk-size-f">For both women and men, sizes can differ by a few centimetres depending on the maker of the kimono.</p>
 </div>
 </dialog>
 <dialog id="wk-loc" class="wk-loc" aria-labelledby="wk-loc-t">
@@ -2959,6 +2995,14 @@ body[data-page="book"] .bookbar { display: none !important; }
     });
     locTrack.addEventListener('scroll', locArrows);
     window.addEventListener('resize', function () { if (locDlg.open) locArrows(); });
+  }
+  /* size guide popup, opened from step 1 of the plan page and the booking page */
+  var sizeDlg = document.getElementById('wk-size');
+  if (sizeDlg && sizeDlg.showModal) {
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-size-open]')) { sizeDlg.showModal(); return; }
+      if (sizeDlg.open && (e.target.closest('.wk-loc-x') || e.target === sizeDlg)) sizeDlg.close();
+    });
   }
   /* "Book with this plan" on the photo plans page carries the plan into the booking page */
   document.addEventListener('click', function (e) {
