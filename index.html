@@ -1,6 +1,6 @@
 <!doctype html><html><head><meta charset=utf-8><meta name="robots" content="noindex, nofollow"><title>Wakana Mock Site</title><link rel="icon" type="image/png" href="images/favicon.png"><link rel="apple-touch-icon" href="images/apple-touch-icon.png"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;0,600;1,500;1,600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&text=Wakana%20Kimono%20Rental%E5%92%8C%E9%A6%99%E8%8F%9C&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&text=Wakana%20Kimono%20Rental%E5%92%8C%E9%A6%99%E8%8F%9C1&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@800&text=%E4%B8%80%E6%9C%9F%E4%BC%9A%E5%92%8C&display=swap">
 <style>
 /* Layout: one fluid column of full-width bands, 1200px container, three views switched by the hash. Single light look by design. */
@@ -45,7 +45,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   .brand .wm { font-size: 24px; }
   .brand .ja { display: none; }
 }
-html:has(.wk-menu[open]) { overflow: hidden; }
+html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
 .wk-menu { box-sizing: border-box; position: fixed; inset: 0 0 0 auto; width: min(380px, 100vw); max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0;
   background: #fff; color: var(--ink); font-family: Jost, 'Yu Gothic', system-ui, sans-serif; overflow-y: auto; overscroll-behavior: contain; }
 .wk-menu::backdrop { background: rgba(22, 24, 29, 0.55); }
@@ -66,24 +66,75 @@ html:has(.wk-menu[open]) { overflow: hidden; }
 .wk-menu-c .p { background: var(--accent); color: #fff; }
 .wk-menu-c .s { border: 1.5px solid var(--ink); color: var(--ink); }
 
-/* home: the small third way in, for groups */
-.grp { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 18px 14px 14px; border-radius: 18px; background: #16181d; color: #fff; text-decoration: none; }
-.grp:hover { color: #fff; }
-.grp-n { flex: none; display: flex; align-items: baseline; justify-content: center; min-width: 76px; padding: 0 10px; box-sizing: border-box; height: 60px; border-radius: 12px; background: #C3D825; color: #16181d; font-size: 34px; font-weight: 600; line-height: 60px; letter-spacing: -0.02em; }
-.grp-n i { font-style: normal; font-size: 24px; margin-left: 1px; }
-.grp-t { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.grp-t b { font-size: 20px; font-weight: 600; line-height: 1.25; }
-.grp-t span { font-size: 15.5px; line-height: 1.45; color: #c9ccd2; }
-.grp-go { flex: none; display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 16px 0 22px; border-radius: 999px; background: #fff; color: #16181d; font-size: 16px; font-weight: 600; white-space: nowrap; }
-.grp:hover .grp-go, .grp:focus-visible .grp-go { background: #C3D825; }
+/* home: "No.1" laurel for the largest-store line */
+.no1 { align-self: flex-start; margin: 0; display: flex; align-items: center; gap: 14px; }
+.no1-m { position: relative; flex: none; width: 88px; height: 88px; }
+.no1-m svg { display: block; width: 100%; height: 100%; }
+.no1-n { position: absolute; left: 0; top: 0; width: 100%; height: 100%; box-sizing: border-box; padding-top: 2px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.no1-n small { font-size: 11px; font-weight: 600; line-height: 1; letter-spacing: 0.08em; color: #8A6212; }
+.no1-n b { font-family: 'Noto Serif JP', 'Yu Mincho', 'Hiragino Mincho ProN', serif; font-size: 36px; font-weight: 500; line-height: 0.95; color: var(--ink); }
+.no1-t { display: flex; flex-direction: column; gap: 1px; }
+.no1-t b { font-size: 21px; font-weight: 600; line-height: 1.2; }
+.no1-t span { font-size: 16px; line-height: 1.3; color: #474b52; }
 @media (max-width: 640px) {
-  .grp { padding: 14px; gap: 12px 14px; }
-  .grp-n { min-width: 62px; height: 52px; font-size: 28px; line-height: 52px; }
-  .grp-n i { font-size: 20px; }
-  .grp-t { flex-basis: 180px; }
-  .grp-t b { font-size: 18px; }
-  .grp-t span { font-size: 14.5px; }
-  .grp-go { flex: 1 1 100%; justify-content: center; }
+  .no1 { gap: 12px; }
+  .no1-m { width: 76px; height: 76px; }
+  .no1-n small { font-size: 10px; }
+  .no1-n b { font-size: 31px; }
+  .no1-t b { font-size: 19px; }
+  .no1-t span { font-size: 15px; }
+}
+
+/* photo plans page: a location opens a small gallery */
+.wk-loc { box-sizing: border-box; width: min(780px, calc(100vw - 24px)); max-width: none; max-height: calc(100% - 24px); padding: 0; border: 0; border-radius: 20px; background: #fff; color: var(--ink);
+  font-family: Jost, 'Yu Gothic', system-ui, sans-serif; overflow: hidden; }
+.wk-loc::backdrop { background: rgba(22, 24, 29, 0.62); }
+@media (prefers-reduced-motion: no-preference) {
+  .wk-loc[open] { animation: wk-loc-in 0.18s ease-out; }
+  @keyframes wk-loc-in { from { transform: translateY(12px); opacity: 0; } }
+  .wk-loc-track { scroll-behavior: smooth; }
+}
+.wk-loc-in { display: flex; flex-direction: column; max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; }
+.wk-loc-h { display: flex; align-items: flex-start; gap: 12px; padding: 20px 14px 14px 24px; }
+.wk-loc-h div { flex: 1 1 0; min-width: 0; }
+.wk-loc-h h2 { margin: 0; font-size: 27px; font-weight: 600; line-height: 1.15; letter-spacing: -0.005em; }
+.wk-loc-h p { margin: 3px 0 0; font-size: 16px; line-height: 1.4; color: #5d6269; }
+.wk-loc-x { flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-top: -4px; padding: 0; border: 0; border-radius: 50%; background: #F6F7EE; color: var(--ink); cursor: pointer; }
+.wk-loc-x:hover { background: #E9ECD9; }
+.wk-loc-car { position: relative; }
+.wk-loc-track { position: relative; display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 24px; padding: 0 24px 8px; overscroll-behavior-x: contain; }
+.wk-loc-track img { flex: none; width: auto; height: min(54vh, 400px); max-width: 90%; object-fit: cover; border-radius: 14px; scroll-snap-align: start; display: block; background: #EEF1E2; }
+.wk-loc-car > button { position: absolute; top: calc(50% - 27px); width: 46px; height: 46px; padding: 0 0 3px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.95); color: var(--ink); font: 600 24px/1 Jost, system-ui, sans-serif; cursor: pointer; box-shadow: 0 1px 6px rgba(22, 24, 29, 0.3); }
+.wk-loc-car > button[hidden] { display: none; }
+.wk-loc-car .prev { left: 12px; }
+.wk-loc-car .next { right: 12px; }
+.wk-loc-f { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; padding: 10px 24px 20px; font-size: 14.5px; line-height: 1.45; color: #5d6269; }
+.wk-loc-f b { font-size: 15.5px; font-weight: 600; color: var(--ink); }
+@media (max-width: 640px) {
+  .wk-loc-h { padding: 16px 10px 12px 16px; }
+  .wk-loc-h h2 { font-size: 23px; }
+  .wk-loc-track { padding: 0 16px 8px; scroll-padding: 0 16px; }
+  .wk-loc-f { padding: 8px 16px 16px; }
+}
+
+/* home: the small third way in, for groups */
+.gbar { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 18px 14px 14px; border-radius: 18px; background: #16181d; color: #fff; text-decoration: none; }
+.gbar:hover { color: #fff; }
+.gbar-n { flex: none; display: flex; align-items: baseline; justify-content: center; min-width: 76px; padding: 0 10px; box-sizing: border-box; height: 60px; border-radius: 12px; background: #C3D825; color: #16181d; font-size: 34px; font-weight: 600; line-height: 60px; letter-spacing: -0.02em; }
+.gbar-n i { font-style: normal; font-size: 24px; margin-left: 1px; }
+.gbar-t { flex: 1 1 280px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gbar-t b { font-size: 20px; font-weight: 600; line-height: 1.25; }
+.gbar-t span { font-size: 15.5px; line-height: 1.45; color: #c9ccd2; }
+.gbar-go { flex: none; display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 16px 0 22px; border-radius: 999px; background: #fff; color: #16181d; font-size: 16px; font-weight: 600; white-space: nowrap; }
+.gbar:hover .gbar-go, .gbar:focus-visible .gbar-go { background: #C3D825; }
+@media (max-width: 640px) {
+  .gbar { padding: 14px; gap: 12px 14px; }
+  .gbar-n { min-width: 62px; height: 52px; font-size: 28px; line-height: 52px; }
+  .gbar-n i { font-size: 20px; }
+  .gbar-t { flex-basis: 180px; }
+  .gbar-t b { font-size: 18px; }
+  .gbar-t span { font-size: 14.5px; }
+  .gbar-go { flex: 1 1 100%; justify-content: center; }
 }
 
 /* home: why guests choose Wakana */
@@ -156,15 +207,24 @@ html:has(.wk-menu[open]) { overflow: hidden; }
 .pp-plan .go a:hover { background: #16181d; color: #fff; }
 .pp-addon { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; padding: 22px 26px; border-radius: 18px; background: #141c2e; color: #fff; }
 .pp-addon .plus { flex: none; display: flex; align-items: center; justify-content: center; min-width: 124px; height: 64px; padding: 0 14px; box-sizing: border-box; border-radius: 12px; background: #C3D825; color: #16181d; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
-.pp-addon div { flex: 1 1 320px; min-width: 0; }
+.pp-addon .tx { flex: 1 1 320px; min-width: 0; }
+.pp-addon .pics { flex: none; display: flex; gap: 12px; }
+.pp-ph { box-sizing: border-box; width: 140px; height: 140px; border: 1.5px dashed rgba(255, 255, 255, 0.45); border-radius: 12px; background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.04) 0 10px, rgba(255, 255, 255, 0.09) 10px 20px); color: #c9cfdb; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; }
+.pp-ph small { font-size: 12.5px; font-weight: 600; }
+.pp-ph em { font-style: normal; font-size: 13.5px; font-weight: 500; line-height: 1.25; padding: 0 8px; }
 .pp-addon h3 { margin: 0; font-size: 24px; font-weight: 600; line-height: 1.2; }
 .pp-addon p { margin: 6px 0 0; font-size: 16.5px; line-height: 1.5; color: #d6dae3; }
 .pp-locs { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
-.pp-locs li { position: relative; min-width: 0; border-radius: 16px; overflow: hidden; aspect-ratio: 4 / 3; color: #fff; }
+.pp-locs li { min-width: 0; }
+.pp-locs button { position: relative; display: block; box-sizing: border-box; width: 100%; aspect-ratio: 4 / 3; margin: 0; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: #16181d; color: #fff; font: inherit; text-align: left; cursor: pointer; }
 .pp-locs img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
-.pp-locs li::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22, 24, 29, 0) 40%, rgba(22, 24, 29, 0.84) 100%); }
-.pp-locs span { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 12px; display: flex; flex-direction: column; font-size: 14px; line-height: 1.35; }
+.pp-locs button::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(22, 24, 29, 0) 40%, rgba(22, 24, 29, 0.84) 100%); }
+.pp-locs .cap { position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 12px; display: flex; flex-direction: column; font-size: 14px; line-height: 1.35; }
 .pp-locs b { font-size: 18px; font-weight: 600; line-height: 1.25; }
+.pp-locs .more { position: absolute; z-index: 1; top: 10px; right: 10px; display: flex; align-items: center; gap: 5px; padding: 5px 11px 5px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.94); color: #16181d; font-size: 13.5px; font-weight: 600; line-height: 1.2; }
+.pp-locs button:hover .more, .pp-locs button:focus-visible .more { background: #C3D825; }
+.pp-locs button:focus-visible { outline: 3px solid #5A7410; outline-offset: 3px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .pp-locs img { transition: transform 0.3s ease; } .pp-locs button:hover img { transform: scale(1.04); } }
 .pp-note { margin: 14px 0 0; font-size: 14.5px; line-height: 1.45; color: #5d6269; }
 .pp-steps { list-style: none; counter-reset: pp; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .pp-steps li { counter-increment: pp; min-width: 0; padding: 20px; border-radius: 16px; background: #fff; font-size: 16px; line-height: 1.5; color: #474b52; }
@@ -188,8 +248,11 @@ html:has(.wk-menu[open]) { overflow: hidden; }
   .pp-plan > img { aspect-ratio: 16 / 9; object-position: 50% 30%; }
   .pp-locs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .pp-locs b { font-size: 16px; }
-  .pp-locs span { left: 10px; right: 10px; bottom: 10px; font-size: 13px; }
+  .pp-locs .cap { left: 10px; right: 10px; bottom: 10px; font-size: 13px; }
+  .pp-locs .more { top: 8px; right: 8px; padding: 4px 9px 4px 7px; font-size: 12.5px; }
   .pp-addon { padding: 20px; }
+  .pp-addon .pics { flex: 1 1 100%; }
+  .pp-ph { flex: 1 1 0; width: auto; height: 124px; }
   .pp-cta .pp-btn { flex: 1 1 100%; }
 }
 @media (max-width: 640px) {
@@ -213,7 +276,6 @@ html:has(.wk-menu[open]) { overflow: hidden; }
 <a class="brand" href="#home" aria-label="Wakana, home"><img src="images/logo-color.webp" alt="" width="44" height="44"><span class="wt"><span class="wm">Wakana</span><span class="ja" lang="ja">和香菜</span></span></a>
 <nav class="mainnav" aria-label="Main" style="display: flex; gap: 4px 24px">
 <a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Photo plans</a>
-<a href="#studio" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Photo studio</a>
 <a href="#gallery" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Gallery</a>
 <a href="#availability" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Availability</a>
 <a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Access</a>
@@ -230,7 +292,7 @@ EN</button>
 <section>
 <div style="box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 48px clamp(16px, 4vw, 40px) 44px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
 <div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
-<p style="align-self: flex-start; margin: 0; display: flex; align-items: center; gap: 10px; padding: 7px 18px 7px 7px; border-radius: 999px; background: #C3D825; color: #16181d; font-size: 17px; font-weight: 600; line-height: 1.3"><span aria-hidden="true" style="flex: 0 0 30px; width: 30px; height: 30px; border-radius: 50%; background: #16181d; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24"><polygon points="12,2.5 14.6,9 21.5,9.3 16.1,13.6 18,20.5 12,16.6 6,20.5 7.9,13.6 2.5,9.3 9.4,9" fill="#C3D825"></polygon></svg></span>Largest kimono rental store in Asakusa</p>
+<p class="no1"><span class="no1-m" aria-hidden="true"><svg viewBox="0 0 80 80"><defs><linearGradient id="no1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9AE45"></stop><stop offset="1" stop-color="#A8761C"></stop></linearGradient></defs><g fill="url(#no1g)"><path d="M36.17,67.23Q30.19,66.61 26.82,71.59Q32.80,72.22 36.17,67.23ZM36.17,67.23Q35.18,62.09 30.12,60.74Q31.11,65.89 36.17,67.23ZM26.25,63.82Q20.49,60.76 15.08,64.40Q20.84,67.46 26.25,63.82ZM26.25,63.82Q27.35,58.24 22.80,54.83Q21.71,60.41 26.25,63.82ZM18.33,56.93Q13.91,51.67 7.19,53.09Q11.61,58.36 18.33,56.93ZM18.33,56.93Q21.60,51.92 18.51,46.80Q15.24,51.81 18.33,56.93ZM13.57,47.58Q11.40,40.93 4.51,39.71Q6.68,46.36 13.57,47.58ZM13.57,47.58Q18.56,44.10 17.60,38.08Q12.60,41.56 13.57,47.58ZM12.65,37.13Q13.13,30.27 7.30,26.62Q6.82,33.48 12.65,37.13ZM12.65,37.13Q18.48,35.79 19.82,29.96Q13.98,31.29 12.65,37.13ZM15.72,27.09Q18.57,21.22 14.74,15.95Q11.89,21.81 15.72,27.09ZM15.72,27.09Q21.33,27.99 24.57,23.33Q18.97,22.43 15.72,27.09ZM21.60,19.56Q25.93,15.38 24.27,9.59Q19.94,13.78 21.60,19.56ZM21.60,19.56Q26.18,22.11 30.46,19.10Q25.88,16.55 21.60,19.56ZM27.52,15.50Q33.11,15.49 35.74,10.55Q30.15,10.56 27.52,15.50Z"></path><path d="M36.17,67.23Q30.19,66.61 26.82,71.59Q32.80,72.22 36.17,67.23ZM36.17,67.23Q35.18,62.09 30.12,60.74Q31.11,65.89 36.17,67.23ZM26.25,63.82Q20.49,60.76 15.08,64.40Q20.84,67.46 26.25,63.82ZM26.25,63.82Q27.35,58.24 22.80,54.83Q21.71,60.41 26.25,63.82ZM18.33,56.93Q13.91,51.67 7.19,53.09Q11.61,58.36 18.33,56.93ZM18.33,56.93Q21.60,51.92 18.51,46.80Q15.24,51.81 18.33,56.93ZM13.57,47.58Q11.40,40.93 4.51,39.71Q6.68,46.36 13.57,47.58ZM13.57,47.58Q18.56,44.10 17.60,38.08Q12.60,41.56 13.57,47.58ZM12.65,37.13Q13.13,30.27 7.30,26.62Q6.82,33.48 12.65,37.13ZM12.65,37.13Q18.48,35.79 19.82,29.96Q13.98,31.29 12.65,37.13ZM15.72,27.09Q18.57,21.22 14.74,15.95Q11.89,21.81 15.72,27.09ZM15.72,27.09Q21.33,27.99 24.57,23.33Q18.97,22.43 15.72,27.09ZM21.60,19.56Q25.93,15.38 24.27,9.59Q19.94,13.78 21.60,19.56ZM21.60,19.56Q26.18,22.11 30.46,19.10Q25.88,16.55 21.60,19.56ZM27.52,15.50Q33.11,15.49 35.74,10.55Q30.15,10.56 27.52,15.50Z" transform="translate(80,0) scale(-1,1)"></path></g><g fill="none" stroke="url(#no1g)" stroke-width="1.1" stroke-linecap="round"><path d="M41.92,67.43A27.50,27.50 0 0 1 27.52,15.50"></path><path d="M41.92,67.43A27.50,27.50 0 0 1 27.52,15.50" transform="translate(80,0) scale(-1,1)"></path></g></svg><span class="no1-n"><small>No.</small><b>1</b></span></span><span class="no1-t"><b>Largest kimono rental store</b><span>in Asakusa</span></span></p>
 <h1 style="margin: 0; font-size: clamp(40px, 4.55vw, 58px); font-weight: 500; line-height: 1.05; letter-spacing: -0.015em">Make memories<br>at <em style="font-style: italic; color: #7A9A14">Wakana</em>.</h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.5; color: #474b52">First time in kimono or not, our staff will guide you through every step.</p>
 <a href="https://lp.wakana-kimono.com/reviews" style="align-self: flex-start; display: flex; align-items: center; gap: 10px; min-height: 44px; color: #16181d; text-decoration: none">
@@ -280,10 +342,10 @@ EN</button>
 <a href="#plans" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 12px; background: #16181d; color: #fff; font-size: 18px; font-weight: 600; text-decoration: none">Choose a plan</a>
 </div>
 </div>
-<a class="grp" href="https://wakana-kimono.com/contact/">
-<span class="grp-n" aria-hidden="true">10<i>+</i></span>
-<span class="grp-t"><b>Coming as a group of 10 or more?</b><span>Tours, schools and companies: we set aside staff and time just for you.</span></span>
-<span class="grp-go">Group booking<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span>
+<a class="gbar" href="https://wakana-kimono.com/contact/">
+<span class="gbar-n" aria-hidden="true">10<i>+</i></span>
+<span class="gbar-t"><b>Coming as a group of 10 or more?</b><span>Tours, schools and companies: we set aside staff and time just for you.</span></span>
+<span class="gbar-go">Group booking<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span>
 </a>
 </div>
 </section>
@@ -636,7 +698,6 @@ Open in Google Maps</a>
 <a href="#first-time" aria-current="page" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: #5A7410; text-decoration: none">First time</a>
 <a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Plans</a>
 <a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Photo plans</a>
-<a href="#studio" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Photo studio</a>
 <a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Access</a>
 <a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">FAQ</a>
 </nav>
@@ -852,7 +913,6 @@ EN</button>
 <a href="#first-time" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">First time</a>
 <a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Plans</a>
 <a href="#photo-plan" aria-current="page" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: #5A7410; text-decoration: none">Photo plans</a>
-<a href="#studio" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Photo studio</a>
 <a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Access</a>
 <a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">FAQ</a>
 </nav>
@@ -911,10 +971,10 @@ EN</button>
 <img src="images/g03.jpg" alt="Couple in kimono sharing dango in Asakusa" loading="lazy" style="object-position: 50% 30%">
 <span class="deal">3 spots for the price of 2</span>
 <div class="in">
-<h3>Asakusa · 50 photos</h3>
+<h3>3 spots · 50 photos</h3>
 <p class="price">¥10,000</p>
 <p>Our photographer takes you to 3 spots around Asakusa.</p>
-<ul><li>50 photos, all sent to you</li><li>3 locations</li><li>Top photographer: +¥5,000</li></ul>
+<ul><li>50 photos, all sent to you</li><li>You choose the spots with your photographer</li><li>Top photographer: +¥5,000</li></ul>
 <div class="go"><a href="#book" data-photo-pick="walk50">Book with this plan</a></div>
 </div>
 </article>
@@ -922,19 +982,23 @@ EN</button>
 <img src="images/g10.jpg" alt="Couple in kimono looking at Tokyo Skytree" loading="lazy">
 <span class="deal">6 spots for the price of 4</span>
 <div class="in">
-<h3>Asakusa · 100 photos</h3>
+<h3>6 spots · 100 photos</h3>
 <p class="price">¥20,000</p>
 <p>More time and more places: our photographer takes you to 6 spots.</p>
-<ul><li>100 photos, all sent to you</li><li>6 locations</li><li>Top photographer: +¥5,000</li></ul>
+<ul><li>100 photos, all sent to you</li><li>You choose the spots with your photographer</li><li>Top photographer: +¥5,000</li></ul>
 <div class="go"><a href="#book" data-photo-pick="walk100">Book with this plan</a></div>
 </div>
 </article>
 </div>
 <div class="pp-addon">
 <span class="plus">+¥5,000</span>
-<div>
+<div class="tx">
 <h3>Add our top photographer</h3>
-<p>With Asakusa · 50 photos or Asakusa · 100 photos, you can have our top photographer take your photos, with a special camera.</p>
+<p>With 3 spots · 50 photos or 6 spots · 100 photos, you can have our top photographer take your photos, with a special camera.</p>
+</div>
+<div class="pics" aria-hidden="true">
+<span class="pp-ph"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="13" r="7"></circle><path d="M6 36c1.2-8.5 6.8-12.5 14-12.5s12.8 4 14 12.5"></path></svg><small>Photo</small><em>Our top photographer</em></span>
+<span class="pp-ph"><svg width="40" height="38" viewBox="0 0 42 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h7l3-5h14l3 5h7v20H4z"></path><circle cx="21" cy="22" r="6.5"></circle></svg><small>Photo</small><em>His camera</em></span>
 </div>
 </div>
 </div>
@@ -943,16 +1007,16 @@ EN</button>
 <section id="locations">
 <div class="pp-wrap pp-sec">
 <h2 class="pp-h2">Shooting locations</h2>
-<p class="pp-lead">With the Custom plan, you choose from these eight places at ¥5,000 each. With the Asakusa sets, you choose the spots together with your photographer.</p>
+<p class="pp-lead">With the Custom plan, you choose from these eight places at ¥5,000 each. With the 3-spot and 6-spot plans, you choose the spots together with your photographer. Tap a place to see photos.</p>
 <ul class="pp-locs">
-<li><img src="images/g07.jpg" alt="" loading="lazy"><span><b>Senso-ji Temple</b>Main hall and grounds</span></li>
-<li><img src="images/g09.jpg" alt="" loading="lazy"><span><b>Kaminarimon</b>Furaijin-mon gate</span></li>
-<li><img src="images/g05.jpg" alt="" loading="lazy" style="object-position: 50% 25%"><span><b>Nakamise</b>Shopping street</span></li>
-<li><img src="images/g03.jpg" alt="" loading="lazy" style="object-position: 50% 30%"><span><b>Denpoin Street</b></span></li>
-<li><img src="images/g04.jpg" alt="" loading="lazy" style="object-position: 50% 25%"><span><b>Sumida River</b>Terrace area</span></li>
-<li><img src="images/g10.jpg" alt="" loading="lazy"><span><b>Azumabashi Bridge</b></span></li>
-<li><img src="images/g06.jpg" alt="" loading="lazy" style="object-position: 50% 60%"><span><b>Hanayashiki</b>Asakusa Hanayashiki area</span></li>
-<li><img src="images/g02.jpg" alt="" loading="lazy" style="object-position: 50% 55%"><span><b>Asakusa ROX</b>ROX area</span></li>
+<li><button type="button" data-loc-open="sensoji" aria-haspopup="dialog"><img src="images/g07.jpg" alt="" loading="lazy"><span class="cap"><b>Senso-ji Temple</b>Main hall and grounds</span><span class="more"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2.5"></rect><path d="M7.5 3.5h11a2.5 2.5 0 0 1 2.5 2.5v8.5"></path></svg>3 photos</span></button></li>
+<li><button type="button" data-loc-open="kaminarimon" aria-haspopup="dialog"><img src="images/g09.jpg" alt="" loading="lazy"><span class="cap"><b>Kaminarimon</b>Furaijin-mon gate</span><span class="more"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2.5"></rect><path d="M7.5 3.5h11a2.5 2.5 0 0 1 2.5 2.5v8.5"></path></svg>3 photos</span></button></li>
+<li><button type="button" data-loc-open="nakamise" aria-haspopup="dialog"><img src="images/g05.jpg" alt="" loading="lazy" style="object-position: 50% 25%"><span class="cap"><b>Nakamise</b>Shopping street</span><span class="more"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2.5"></rect><path d="M7.5 3.5h11a2.5 2.5 0 0 1 2.5 2.5v8.5"></path></svg>3 photos</span></button></li>
+<li><button type="button" data-loc-open="denpoin" aria-haspopup="dialog"><img src="images/g03.jpg" alt="" loading="lazy" style="object-position: 50% 30%"><span class="cap"><b>Denpoin Street</b></span><span class="more"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2.5"></rect><path d="M7.5 3.5h11a2.5 2.5 0 0 1 2.5 2.5v8.5"></path></svg>3 photos</span></button></li>
+<li><button type="button" data-loc-open="sumida" aria-haspopup="dialog"><img src="images/g04.jpg" alt="" loading="lazy" style="object-position: 50% 25%"><span class="cap"><b>Sumida River</b>Terrace area</span><span class="more"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2.5"></rect><path d="M7.5 3.5h11a2.5 2.5 0 0 1 2.5 2.5v8.5"></path></svg>3 photos</span></button></li>
+<li><button type="button" data-loc-open="azuma" aria-haspopup="dialog"><img src="images/g10.jpg" alt="" loading="lazy"><span class="cap"><b>Azumabashi Bridge</b></span><span class="more"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2.5"></rect><path d="M7.5 3.5h11a2.5 2.5 0 0 1 2.5 2.5v8.5"></path></svg>3 photos</span></button></li>
+<li><button type="button" data-loc-open="hanayashiki" aria-haspopup="dialog"><img src="images/g06.jpg" alt="" loading="lazy" style="object-position: 50% 60%"><span class="cap"><b>Hanayashiki</b>Asakusa Hanayashiki area</span><span class="more"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2.5"></rect><path d="M7.5 3.5h11a2.5 2.5 0 0 1 2.5 2.5v8.5"></path></svg>3 photos</span></button></li>
+<li><button type="button" data-loc-open="rox" aria-haspopup="dialog"><img src="images/g02.jpg" alt="" loading="lazy" style="object-position: 50% 55%"><span class="cap"><b>Asakusa ROX</b>ROX area</span><span class="more"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2.5"></rect><path d="M7.5 3.5h11a2.5 2.5 0 0 1 2.5 2.5v8.5"></path></svg>3 photos</span></button></li>
 </ul>
 <p class="pp-note">(Mock) These are sample photos, not photos of each exact place.</p>
 </div>
@@ -964,8 +1028,8 @@ EN</button>
 <ol class="pp-steps">
 <li><b>Add a photo plan when you book</b>Choose your plan online. For the Custom plan, pick your locations too.</li>
 <li><b>Get dressed at the shop</b>We dress you first. Studio photos are taken right here, before you head out.</li>
-<li><b>Go out with your photographer</b>For the Asakusa and Custom plans, our photographer leaves from the shop with you.</li>
-<li><b>Get your photos by email</b>For the Asakusa plans, we send a download link in about 1 week. Edits are natural: colour and tone only.</li>
+<li><b>Go out with your photographer</b>For the Custom, 3-spot and 6-spot plans, our photographer leaves from the shop with you.</li>
+<li><b>Get your photos by email</b>For the 3-spot and 6-spot plans, we send a download link in about 1 week. Edits are natural: colour and tone only.</li>
 </ol>
 <p class="pp-soon"><b>More details are coming soon</b>(Mock) Sample galleries, our photographers and tips for your shoot will be added to this page.</p>
 </div>
@@ -1009,7 +1073,6 @@ EN</button>
 <a href="#first-time" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">First time</a>
 <a href="#plans" aria-current="page" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: #5A7410; text-decoration: none">Plans</a>
 <a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Photo plans</a>
-<a href="#studio" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Photo studio</a>
 <a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Access</a>
 <a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">FAQ</a>
 </nav>
@@ -1211,7 +1274,7 @@ EN</button>
 .pb-loc .t span { font-size: 13.5px; line-height: 1.35; color: var(--mute2); }
 .pb-loc .pb-box { position: absolute; top: 8px; right: 8px; }
 .pb-loc.on .pb-box, .pb-pro.on .pb-box { background: var(--acc); }
-.pb-loc input:focus-visible ~ .pb-box, .pb-pro input:focus-visible ~ .pb-box { outline: 3px solid var(--acc); outline-offset: 3px; }
+.pb-loc input:focus-visible ~ .pb-box, .pb-pro input:focus-visible ~ .row .pb-box { outline: 3px solid var(--acc); outline-offset: 3px; }
 .pb-detail p.pb-loctotal { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 10px; background: #fff; font-size: 15.5px; color: var(--mute2); }
 .pb-loctotal b { font-size: 17px; font-weight: 600; color: var(--ink); }
 .pb-loctotal b + span { font-variant-numeric: tabular-nums; }
@@ -1221,11 +1284,15 @@ EN</button>
 .pb-settip p b { display: block; font-size: 18px; font-weight: 600; }
 .pb-settip .pb-btn { min-height: 46px; padding: 0 20px; font-size: 16px; }
 .pb-detail p.pb-locnote { font-size: 14px; color: var(--mute2); }
-.pb-pro { position: relative; display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; }
+.pb-pro { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 12px 14px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; }
+.pb-pro .row { display: flex; align-items: center; gap: 12px; }
+.pb-pro .pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pb-pro .pics .pb-ph { aspect-ratio: auto; height: 150px; border-radius: 10px; }
 .pb-pro.on { border-color: var(--acc); box-shadow: 0 0 0 1.5px var(--acc); }
 .pb-pro .t { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .pb-pro .t b { font-size: 17px; font-weight: 600; line-height: 1.3; }
 .pb-pro .t span { font-size: 14.5px; line-height: 1.4; color: var(--mute2); }
+@media (max-width: 640px) { .pb-pro .row { flex-wrap: wrap; } .pb-pro .row { gap: 4px 12px; } .pb-pro .t { flex-basis: calc(100% - 44px); } .pb-pro .row .pb-price { margin-left: 42px; } .pb-pro .pics .pb-ph { height: 120px; } }
 /* booking: pay at the shop, or pay now for 5% off */
 .bk-pay { margin: 18px 0 0; padding: 0; border: 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .bk-pay legend { padding: 0; margin-bottom: 8px; font-size: 16px; font-weight: 600; }
@@ -1522,11 +1589,11 @@ body[data-page="plans"] .bookbar { display: none !important; }
     { k: 'custom', n: 'Custom · your spots', d: 'Pick the places you want your photos taken.', per: 5000, custom: true, img: 'g09',
       text: 'Choose the places you like, and our photographer goes there with you. Each location is ¥5,000.',
       facts: [['¥5,000', 'for each location'], ['8 locations', 'choose one or more']] },
-    { k: 'walk50', n: 'Asakusa · 50 photos', d: 'Our photographer takes you to 3 spots around Asakusa.', p: 10000, pro: true, spots: 3, img: 'g07',
+    { k: 'walk50', n: '3 spots · 50 photos', d: 'Our photographer takes you to 3 spots around Asakusa.', p: 10000, pro: true, spots: 3, img: 'g07',
       text: 'Our photographer picks you up at the shop, and you choose the spots together. ' + SPOTS,
       facts: [['50 photos', 'all sent to you'], ['3 locations', 'around Asakusa'], ['About 1 week', 'download link by email'], ['Natural edits', 'colour and tone only, faces and bodies untouched']],
       pics: ['g07', 'g03', 'g04', 'g05'] },
-    { k: 'walk100', n: 'Asakusa · 100 photos', d: 'Our photographer takes you to 6 spots around Asakusa.', p: 20000, pro: true, spots: 6, img: 'g10',
+    { k: 'walk100', n: '6 spots · 100 photos', d: 'Our photographer takes you to 6 spots around Asakusa.', p: 20000, pro: true, spots: 6, img: 'g10',
       text: 'More time and more places. Our photographer picks you up at the shop, and you choose the spots together. ' + SPOTS,
       facts: [['100 photos', 'all sent to you'], ['6 locations', 'around Asakusa'], ['About 1 week', 'download link by email'], ['Natural edits', 'colour and tone only, faces and bodies untouched']],
       pics: ['g10', 'g02', 'g06', 'g09', 'g07', 'g03'] },
@@ -1538,16 +1605,20 @@ body[data-page="plans"] .bookbar { display: none !important; }
      st = { locs: [keys of the chosen Custom locations], pro: true when the top photographer is added } */
   var PROFEE = 5000;
   var LOCS = [
-    { k: 'sensoji', n: 'Senso-ji Temple', s: 'Main hall and grounds', img: 'g07' },
-    { k: 'kaminarimon', n: 'Kaminarimon', s: 'Furaijin-mon gate', img: 'g09' },
-    { k: 'nakamise', n: 'Nakamise', s: 'Shopping street', img: 'g05' },
-    { k: 'denpoin', n: 'Denpoin Street', s: '', img: 'g03' },
-    { k: 'sumida', n: 'Sumida River', s: 'Terrace area', img: 'g04' },
-    { k: 'azuma', n: 'Azumabashi Bridge', s: '', img: 'g10' },
-    { k: 'hanayashiki', n: 'Hanayashiki', s: 'Asakusa Hanayashiki area', img: 'g06' },
-    { k: 'rox', n: 'Asakusa ROX', s: 'ROX area', img: 'g02' }
+    { k: 'sensoji', n: 'Senso-ji Temple', s: 'Main hall and grounds', img: 'g07', pics: ['g07', 'g09', 'g03'] },
+    { k: 'kaminarimon', n: 'Kaminarimon', s: 'Furaijin-mon gate', img: 'g09', pics: ['g09', 'g07', 'g05'] },
+    { k: 'nakamise', n: 'Nakamise', s: 'Shopping street', img: 'g05', pics: ['g05', 'g03', 'g06'] },
+    { k: 'denpoin', n: 'Denpoin Street', s: '', img: 'g03', pics: ['g03', 'g05', 'g02'] },
+    { k: 'sumida', n: 'Sumida River', s: 'Terrace area', img: 'g04', pics: ['g04', 'g10', 'g02'] },
+    { k: 'azuma', n: 'Azumabashi Bridge', s: '', img: 'g10', pics: ['g10', 'g04', 'g02'] },
+    { k: 'hanayashiki', n: 'Hanayashiki', s: 'Asakusa Hanayashiki area', img: 'g06', pics: ['g06', 'g02', 'g05'] },
+    { k: 'rox', n: 'Asakusa ROX', s: 'ROX area', img: 'g02', pics: ['g02', 'g06', 'g03'] }
   ];
   var TICK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>';
+  /* placeholders until we have the real photos of our top photographer and his camera */
+  var PROPICS = '<span class="pics" aria-hidden="true">' +
+    '<span class="pb-ph"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="13" r="7"></circle><path d="M6 36c1.2-8.5 6.8-12.5 14-12.5s12.8 4 14 12.5"></path></svg><small>Photo</small><em>Our top photographer</em></span>' +
+    '<span class="pb-ph"><svg width="40" height="38" viewBox="0 0 42 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13h7l3-5h14l3 5h7v20H4z"></path><circle cx="21" cy="22" r="6.5"></circle></svg><small>Photo</small><em>His camera</em></span></span>';
   function byKey(k) { return PHOTO.filter(function (o) { return o.k === k; })[0]; }
   var PHOTOUI = {
     chosen: function (st) { return LOCS.filter(function (l) { return st.locs.indexOf(l.k) >= 0; }); },
@@ -1571,7 +1642,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
           out.push('<li class="note"><span>' + PHOTOUI.chosen(st).map(function (l) { return l.n; }).join(', ') + '</span><span></span></li>');
         }
       } else {
-        out.push('<li><span>' + o.n + '</span><span>' + yen(o.p) + '</span></li>');
+        out.push('<li><span>' + (o.spots ? 'Photo plan: ' : '') + o.n + '</span><span>' + yen(o.p) + '</span></li>');
         if (o.pro && st.pro) out.push('<li><span>Top photographer</span><span>' + yen(PROFEE) + '</span></li>');
       }
       return out;
@@ -1579,7 +1650,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
     /* one line for the review page */
     label: function (o, st) {
       if (o.custom) return 'Custom photos at ' + PHOTOUI.chosen(st).map(function (l) { return l.n; }).join(', ');
-      return o.n + (o.pro && st.pro ? ' with our top photographer' : '');
+      return (o.spots ? 'photo plan: ' : '') + o.n + (o.pro && st.pro ? ', with our top photographer' : '');
     },
     ready: function (o, st) { return !o || !o.custom || st.locs.length > 0; },
     /* the set that beats the chosen number of Custom locations */
@@ -1589,7 +1660,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
       var set = byKey(n <= 3 ? 'walk50' : 'walk100'), save = o.per * n - set.p;
       return { set: set, head: n > set.spots ? 'The set is better value' : save > 0 ? 'Save ' + yen(save) + ' with the set' : 'Same price, more spots' };
     },
-    /* controls under the chosen plan: locations for Custom, the top photographer for the Asakusa sets */
+    /* controls under the chosen plan: locations for Custom, the top photographer for the 3-spot and 6-spot plans */
     extra: function (o, st) {
       if (o.custom) {
         var n = st.locs.length, b = PHOTOUI.better(o, st);
@@ -1602,15 +1673,15 @@ body[data-page="plans"] .bookbar { display: none !important; }
               '<span class="pb-box" aria-hidden="true">' + (on ? TICK : '') + '</span></label>';
           }).join('') + '</div></fieldset>' +
           '<p class="pb-loctotal" role="status">' + (n ? '<b>' + n + (n === 1 ? ' location' : ' locations') + '</b><span>' + yen(o.per * n) + '</span>' : '<b>No location yet</b><span>Choose at least one.</span>') + '</p>' +
-          (b ? '<div class="pb-settip"><p><b>' + b.head + '</b>' + b.set.n + ' gives you ' + b.set.spots + ' spots for ' + yen(b.set.p) + '.</p>' +
+          (b ? '<div class="pb-settip"><p><b>' + b.head + '</b>' + b.set.n + ' is ' + yen(b.set.p) + '.</p>' +
             '<button type="button" class="pb-btn pb-switch" data-switch="' + b.set.k + '">Switch to the set</button></div>' : '') +
           '<p class="pb-locnote">(Mock) Sample photos, not photos of each exact place.</p>';
       }
       if (o.pro) {
         return '<label class="pb-pro' + (st.pro ? ' on' : '') + '"><input type="checkbox" data-pro' + (st.pro ? ' checked' : '') + '>' +
-          '<span class="pb-box" aria-hidden="true">' + (st.pro ? TICK : '') + '</span>' +
+          '<span class="row"><span class="pb-box" aria-hidden="true">' + (st.pro ? TICK : '') + '</span>' +
           '<span class="t"><b>Add our top photographer</b><span>Your photos are taken by our top photographer, with a special camera.</span></span>' +
-          '<span class="pb-price">+' + yen(PROFEE) + '</span></label>';
+          '<span class="pb-price">+' + yen(PROFEE) + '</span></span>' + PROPICS + '</label>';
       }
       return '';
     },
@@ -1711,7 +1782,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
   };
   var CHEV = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>';
 
-  window.wkEMO = EMO; window.wkPHOTO = PHOTO; window.wkALT = ALT; window.wkPHOTOUI = PHOTOUI;   /* shared with the booking page */
+  window.wkEMO = EMO; window.wkPHOTO = PHOTO; window.wkALT = ALT; window.wkPHOTOUI = PHOTOUI; window.wkLOCS = LOCS;   /* shared with the booking page */
   var counts = { aw: 0, am: 0, ao: 0, cw: 0, cm: 0, co: 0 };
   var choice = {};
   var photo = 'none';
@@ -2180,7 +2251,6 @@ body[data-page="plans"] .bookbar { display: none !important; }
 <a href="#first-time" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">First time</a>
 <a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Plans</a>
 <a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Photo plans</a>
-<a href="#studio" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Photo studio</a>
 <a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Access</a>
 <a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">FAQ</a>
 </nav>
@@ -2800,7 +2870,6 @@ body[data-page="book"] .bookbar { display: none !important; }
 <a href="#first-time">First time in kimono<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#plans">Plans and prices<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#photo-plan">Photo plans<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
-<a href="#studio">Photo studio<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#gallery">Gallery<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#availability">Availability<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#access">Access<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
@@ -2810,6 +2879,16 @@ body[data-page="book"] .bookbar { display: none !important; }
 <a class="p" href="#book">Book now</a>
 <a class="s" href="#plans">Choose a plan</a>
 </div>
+</div>
+</dialog>
+<dialog id="wk-loc" class="wk-loc" aria-labelledby="wk-loc-t">
+<div class="wk-loc-in">
+<div class="wk-loc-h"><div><h2 id="wk-loc-t"></h2><p id="wk-loc-s"></p></div><button type="button" class="wk-loc-x" aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
+<div class="wk-loc-car">
+<div class="wk-loc-track" id="wk-loc-track" tabindex="0" aria-label="Photos from this location" autofocus></div>
+<button type="button" class="prev" aria-label="Previous photo">‹</button><button type="button" class="next" aria-label="Next photo">›</button>
+</div>
+<p class="wk-loc-f"><b id="wk-loc-n"></b><span>(Mock) Sample photos, not photos of this exact place.</span></p>
 </div>
 </dialog>
 <div class="bookbar" aria-label="Booking shortcuts">
@@ -2848,6 +2927,38 @@ body[data-page="book"] .bookbar { display: none !important; }
       document.querySelectorAll('.navbtn').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
       if (opener) opener.focus({ preventScroll: true });
     });
+  }
+  /* photo plans page: a location opens a small gallery of sample photos to scroll through */
+  var locDlg = document.getElementById('wk-loc');
+  if (locDlg && locDlg.showModal) {
+    var locTrack = document.getElementById('wk-loc-track'), SIZE = { g07: [800, 528], g10: [451, 300] };   /* g07 has a grey line on its top row, so it is cropped by a few pixels */
+    var locArrows = function () {
+      var max = locTrack.scrollWidth - locTrack.clientWidth;
+      locDlg.querySelector('.prev').hidden = locTrack.scrollLeft < 4;
+      locDlg.querySelector('.next').hidden = locTrack.scrollLeft > max - 4;
+    };
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-loc-open]');
+      if (t) {
+        var l = (window.wkLOCS || []).filter(function (x) { return x.k === t.getAttribute('data-loc-open'); })[0], alt = window.wkALT || {};
+        if (!l) return;
+        document.getElementById('wk-loc-t').textContent = l.n;
+        var sub = document.getElementById('wk-loc-s'); sub.textContent = l.s || ''; sub.hidden = !l.s;
+        locTrack.innerHTML = l.pics.map(function (p) {
+          var z = SIZE[p] || [400, 600];
+          return '<img src="images/' + p + '.jpg" alt="' + (alt[p] || '').replace(/"/g, '&quot;') + '" width="' + z[0] + '" height="' + z[1] + '">';
+        }).join('');
+        document.getElementById('wk-loc-n').textContent = l.pics.length + ' photos';
+        locDlg.showModal(); locTrack.scrollLeft = 0; locArrows();
+        return;
+      }
+      if (!locDlg.open) return;
+      var b = e.target.closest('.wk-loc-car > button');
+      if (b) { var im = locTrack.querySelector('img'); locTrack.scrollBy({ left: (b.classList.contains('next') ? 1 : -1) * ((im ? im.offsetWidth : 280) + 10) }); return; }
+      if (e.target.closest('.wk-loc-x') || e.target === locDlg) locDlg.close();
+    });
+    locTrack.addEventListener('scroll', locArrows);
+    window.addEventListener('resize', function () { if (locDlg.open) locArrows(); });
   }
   /* "Book with this plan" on the photo plans page carries the plan into the booking page */
   document.addEventListener('click', function (e) {
