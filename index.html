@@ -2293,7 +2293,10 @@ EN</button>
 .bk-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; }
 .bk-field { min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .bk-field.wide { grid-column: 1 / -1; }
-.bk-coupon input { max-width: 320px; text-transform: uppercase; letter-spacing: 0.04em; }
+.bk-coupon { margin-top: 18px; }
+.pb-sum .bk-coupon label { font-size: 15px; }
+.pb-sum .bk-coupon input { min-height: 46px; text-transform: uppercase; letter-spacing: 0.04em; }
+.pb-sum .bk-coupon .hint { font-size: 13.5px; }
 .bk-field label { font-size: 16px; font-weight: 600; }
 .bk-field label small { font-weight: 500; color: var(--mute2); }
 .bk-field input, .bk-field select, .bk-field textarea { box-sizing: border-box; width: 100%; min-height: 50px; padding: 10px 14px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); font: 16px Jost, system-ui, sans-serif; }
@@ -2407,7 +2410,6 @@ body[data-page="book"] .bookbar { display: none !important; }
 <div class="bk-field"><label for="bk-email">Email</label><input id="bk-email" type="email" autocomplete="email" required aria-describedby="bk-email-hint bk-email-err"><span class="hint" id="bk-email-hint">We send your booking details here, and your photos if you add a photo plan.</span><span class="err" id="bk-email-err"></span></div>
 <div class="bk-field"><label for="bk-phone">Phone <small>(optional)</small></label><input id="bk-phone" type="tel" autocomplete="tel" aria-describedby="bk-phone-hint"><span class="hint" id="bk-phone-hint">With country code, e.g. +81 90 1234 5678</span></div>
 <div class="bk-field wide"><label for="bk-notes">Anything we should know? <small>(optional)</small></label><textarea id="bk-notes"></textarea></div>
-<div class="bk-field wide bk-coupon"><label for="bk-coupon">Coupon code <small>(optional)</small></label><input id="bk-coupon" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="bk-coupon-hint"><span class="hint" id="bk-coupon-hint">If you have a coupon, enter it here. We check it and take the discount off at the shop.</span></div>
 </div>
 </div>
 </div>
@@ -2440,7 +2442,8 @@ body[data-page="book"] .bookbar { display: none !important; }
 <p class="bk-plan-note" id="bk-plannote" hidden>Your plan from the plan page. <a href="#plans">Change plan</a></p>
 <ul class="pb-lines" id="bk-lines"></ul>
 <div class="pb-total"><span>Total</span><span id="bk-total">&yen;0</span></div>
-<fieldset class="bk-pay">
+<div class="bk-field bk-coupon" id="bk-couponbox"><label for="bk-coupon">Coupon code <small>(optional)</small></label><input id="bk-coupon" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="bk-coupon-hint"><span class="hint" id="bk-coupon-hint">We check it and take the discount off at the shop.</span></div>
+<fieldset class="bk-pay" id="bk-payset">
 <legend>How would you like to pay?</legend>
 <label class="bk-payopt"><input type="radio" name="bk-pay" value="now"><span class="t"><b>Pay now and save 5%</b><span id="bk-paynote">Pay online today and get 5% off.</span></span><em>5% off</em></label>
 <label class="bk-payopt on"><input type="radio" name="bk-pay" value="shop" checked><span class="t"><b>Pay at the shop</b><span>Pay nothing now. Pay on the day.</span></span></label>
@@ -2681,7 +2684,7 @@ body[data-page="book"] .bookbar { display: none !important; }
     return !msg;
   }
   function coupon() { return $('bk-coupon').value.trim().toUpperCase(); }
-  $('bk-coupon').addEventListener('input', function () { update(); });
+  $('bk-coupon').addEventListener('input', function () { if (view === 'review') $('bk-rev').innerHTML = revHTML(); update(); });
   ['bk-name', 'bk-email'].forEach(function (id) {
     $(id).addEventListener('blur', function () { touched[id] = true; checkField(id); update(); });
     $(id).addEventListener('input', function () { checkField(id); update(); });
@@ -2769,7 +2772,7 @@ body[data-page="book"] .bookbar { display: none !important; }
   function show(v) {
     view = v;
     $('bk-form-view').hidden = v !== 'form'; $('bk-review').hidden = v !== 'review'; $('bk-done').hidden = v !== 'done';
-    $('bk-cta').hidden = v === 'done';
+    $('bk-cta').hidden = v === 'done'; $('bk-couponbox').hidden = v === 'done'; $('bk-payset').hidden = v === 'done';
     if (v === 'review') $('bk-rev').innerHTML = revHTML();
     if (v === 'done') {
       $('bk-rev2').innerHTML = revHTML();
