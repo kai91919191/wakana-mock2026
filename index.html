@@ -1126,6 +1126,7 @@ EN</button>
 .pb-fine { display: flex; align-items: flex-start; gap: 8px; margin: 14px 0 0; font-size: 14px; line-height: 1.45; color: var(--mute2); }
 .pb-fine[hidden] { display: none; }
 .pb-fine svg { flex: 0 0 18px; margin-top: 1px; }
+.pb-textlink { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
 
 /* step 1: who */
 .pb-who { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 16px; }
@@ -1419,12 +1420,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
 <div class="pb-row"><span class="pb-wl">Prefer not to answer</span><div class="pb-ctr" data-k="co"></div></div>
 </fieldset>
 </div>
-<div class="bk-size" role="note">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 15.5H3z"></path><path d="M12 10v4.5"></path><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg>
-<div><b>Please check our sizes</b>
-<p>Kimono come in set sizes. Depending on your height and hip size, some may not fit. The size guide shows the sizes we usually have.</p>
-<button type="button" class="pb-btn ghost" data-size-open aria-haspopup="dialog">See the size guide</button></div>
-</div>
+<p class="pb-fine"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.8" r="0.6" fill="currentColor"></circle></svg><span>Kimono come in set sizes, so some may not fit depending on your height and hip size. <button type="button" class="pb-textlink" data-size-open aria-haspopup="dialog">Size guide</button></span></p>
 <p class="pb-count" id="pb-count" aria-live="polite"></p>
 <div class="pb-group" id="pb-group" hidden>
 <p><b>10 or more people?</b>Groups book on our main website, so we can set aside enough staff and time.</p>
@@ -2262,7 +2258,6 @@ EN</button>
 .bk-size svg { flex: 0 0 22px; margin-top: 1px; color: #8A4F00; }
 .bk-size b { display: block; font-size: 16px; font-weight: 600; line-height: 1.35; }
 .bk-size p { margin: 4px 0 0; font-size: 15px; line-height: 1.5; color: var(--mute); }
-.bk-size .pb-btn { min-height: 44px; margin-top: 12px; padding: 0 18px; font-size: 15.5px; }
 .bk-plan-note { margin: 0 0 12px; padding: 12px 14px; border-radius: 12px; background: #fff; font-size: 15px; line-height: 1.45; }
 .bk-plan-note a { color: var(--ink); font-weight: 600; }
 .bk-calwrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
@@ -2373,12 +2368,7 @@ body[data-page="book"] .bookbar { display: none !important; }
 <p><b>10 or more people?</b>Groups book on our main website, so we can set aside enough staff and time.</p>
 <div><a class="pb-btn" id="bk-groupbtn" href="https://wakana-kimono.com/contact/">Book as a group</a></div>
 </div>
-<div class="bk-size" role="note">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 15.5H3z"></path><path d="M12 10v4.5"></path><circle cx="12" cy="17" r="0.6" fill="currentColor"></circle></svg>
-<div><b>Please check our sizes</b>
-<p>Kimono come in set sizes. Depending on your height and hip size, some may not fit. The size guide shows the sizes we usually have. If you are outside these sizes, please tell us in step 4 under &ldquo;Anything we should know?&rdquo;</p>
-<button type="button" class="pb-btn ghost" data-size-open aria-haspopup="dialog">See the size guide</button></div>
-</div>
+<p class="pb-fine"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.8" r="0.6" fill="currentColor"></circle></svg><span>Kimono come in set sizes, so some may not fit depending on your height and hip size. <button type="button" class="pb-textlink" data-size-open aria-haspopup="dialog">Size guide</button></span></p>
 </div>
 
 <div class="pb-step" id="bk-s2">
