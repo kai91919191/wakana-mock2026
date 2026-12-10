@@ -1497,8 +1497,8 @@ EN</button>
 .pb-sbox .pb-only { align-self: flex-start; margin: 0; }
 .pb-sbox p { margin: 0 0 6px; font-size: 14.5px; line-height: 1.45; color: var(--mute2); }
 .pb-car2 > button { top: 76px; }
-/* hair styles: round photos cut from the shop's hair menu, shown whole on white */
-.pb-car2 .pb-track .pb-slide img.pb-round { box-sizing: border-box; aspect-ratio: 1; padding: 12px 12px 0; object-fit: contain; background: #fff; }
+/* hair styles: square photos from the shop's hair catalogue */
+.pb-car2 .pb-track .pb-slide img.pb-sq { aspect-ratio: 1; }
 .pb-carsq > button { top: 108px; }
 .pb-fine.pb-strong { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; }
 .pb-accg h4 { margin: 4px 0 8px; font-size: 17px; font-weight: 600; }
@@ -1993,16 +1993,17 @@ body[data-page="plans"] .bookbar { display: none !important; }
     { k: 'hair', n: 'Hair set', d: 'Styled to go with your kimono. You choose the style on the day.', p: 2000, img: 'st-hair', only: 'Women and girls only', more: 'Styles',
       text: 'Our staff style your hair in the shop to go with your kimono, finished with an ornament. There are 8 styles for long hair and 2 for bob and short hair, and you choose yours with our staff on the day.', pics: ['opt-hair', 'g11', 'studio-sample'],
       styles: [
-        { g: 'Long hair', no: 1, n: 'Up style', img: 'hair-up', d: 'All of your hair pinned up at the back, with an ornament.' },
-        { g: 'Long hair', no: 2, n: 'Side up', img: 'hair-sideup', d: 'An updo gathered low to one side.' },
-        { g: 'Long hair', no: 3, n: 'Chignon style', img: 'hair-chignon', d: 'A neat, low chignon at the back of the neck.' },
-        { g: 'Long hair', no: 4, n: 'High up', img: 'hair-highup', d: 'A bun set high on the head.' },
-        { g: 'Long hair', no: 5, n: 'Down style', img: 'hair-down', d: 'One long, loose braid down the back.' },
-        { g: 'Long hair', no: 6, n: 'Side down style', img: 'hair-sidedown', d: 'A long braid to one side, with a large ornament.' },
-        { g: 'Long hair', no: 7, n: 'High-up pony', img: 'hair-pony', d: 'A ponytail tied up and braided.' },
-        { g: 'Long hair', no: 8, n: 'Half-up', img: 'hair-halfup', d: 'The top half tied back, the rest left down in waves.' },
-        { g: 'Bob and short hair', no: 1, n: 'Bob half-up', img: 'hair-bob', d: 'The top half tied back. The rest can be curled, flipped out or curled in.' },
-        { g: 'Bob and short hair', no: 2, n: 'Side braid', img: 'hair-sidebraid', d: 'The sides braided back, for bob and short hair.' }
+        { g: 'Long hair', no: 1, n: 'Up style', img: 'hs-up', d: 'All of your hair pinned up at the back, with an ornament.' },
+        { g: 'Long hair', no: 2, n: 'Side up', img: 'hs-sideup', d: 'An updo gathered low to one side.' },
+        { g: 'Long hair', no: 3, n: 'Chignon style', img: 'hs-chignon', d: 'A low chignon at the back of the neck, here with braids.' },
+        { g: 'Long hair', no: 3, n: 'Chignon style', img: 'hs-chignon2', d: 'Or smooth and simple, for a classic look.' },
+        { g: 'Long hair', no: 4, n: 'High up', img: 'hs-highup', d: 'A bun set high on the head.' },
+        { g: 'Long hair', no: 5, n: 'Down style', img: 'hs-down', d: 'One long, loose braid down the back.' },
+        { g: 'Long hair', no: 6, n: 'Side down style', img: 'hs-sidedown', d: 'A long braid to one side, with a large ornament.' },
+        { g: 'Long hair', no: 7, n: 'High-up pony', img: 'hs-pony', d: 'A ponytail tied up and braided.' },
+        { g: 'Long hair', no: 8, n: 'Half-up', img: 'hs-halfup', d: 'The top half tied back, the rest left down in waves.' },
+        { g: 'Bob and short hair', no: 1, n: 'Bob half-up', img: 'hs-bob', d: 'The top half tied back. The rest can be curled, flipped out or curled in.' },
+        { g: 'Bob and short hair', no: 2, n: 'Side braid', img: 'hs-sidebraid', d: 'The sides braided back, for bob and short hair.' }
       ],
       keys: ['aw', 'ao', 'cw', 'co'], one: 'woman or girl', many: 'women and girls' },
     { k: 'makeupW', n: 'Makeup for women and girls', sum: 'Makeup (women and girls)', d: 'Done by our staff in the shop.', p: 5000, img: 'st-makeup', only: 'Women and girls only',
@@ -2019,7 +2020,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
   /* hair styles: examples only. Guests choose their style with our staff on the day, so nothing is chosen here */
   function styleSlides(o) {
     var slides = o.styles.map(function (st) {
-      var pic = st.img ? '<img class="pb-round" src="images/' + st.img + '.jpg" alt="' + st.n + ' hair style" loading="lazy">'
+      var pic = st.img ? '<img class="pb-sq" src="images/' + st.img + '.jpg" alt="' + st.n + ' hair style" loading="lazy">'
         : '<span class="pb-ph" aria-hidden="true">' + PHOTOICON + '<small>Photo</small><em>' + st.n + '</em></span>';
       return '<div class="pb-slide">' + pic + '<div class="pb-sbox"><span class="grp">' + st.g + ' \u00b7 ' + st.no + '</span><b>' + st.n + '</b><p>' + st.d + '</p></div></div>';
     });
