@@ -142,6 +142,55 @@ html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
 /* first-time page: a small illustration on each option card */
 .opt-card { position: relative; }
 .opt-ic { position: absolute; right: 14px; top: 126px; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(22, 24, 29, 0.22); display: flex; align-items: center; justify-content: center; }
+/* rickshaw: Tokyo Rickshaw's pale red, on the home section and the rickshaw page */
+.rk-top, .rk-home { background: #FCE9E5; }
+.rk-partner { margin: 0 0 12px; display: inline-flex; align-items: center; gap: 8px; padding: 5px 13px; border-radius: 999px; background: #fff; color: #A9382C; font-size: 14.5px; font-weight: 600; line-height: 1.3; }
+.rk-partner span { font-weight: 500; color: #7c4a43; }
+.pb-ph.rk-ph { border-color: #E3A99F; background: repeating-linear-gradient(135deg, #FDF3F1 0 10px, #F9DFDA 10px 20px); color: #9C5B51; }
+.rk-home .pp-btn, .rk .pp-btn { background: #16181d; }
+.rk .pp-btn.line { background: none; }
+.rk-home .pp-cta { margin-top: 22px; }
+.rk-home-in { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+.rk-facts { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.rk-facts li { box-sizing: border-box; flex: 1 1 160px; min-width: 0; padding: 12px 14px; border-radius: 12px; background: #fff; font-size: 14.5px; line-height: 1.4; color: #5d6269; }
+.rk-facts b { display: block; font-size: 17px; font-weight: 600; color: #16181d; }
+.rk-pics { display: grid; grid-template-columns: 1.4fr 1fr; grid-template-rows: 180px 180px; gap: 10px; }
+.rk-pics > * { min-width: 0; border-radius: 14px !important; }
+.rk-pics > :first-child { grid-row: 1 / span 2; }
+.rk .pp-band { background: #FCE9E5; }
+.rk .pp-end { background: #F8D5CF; }
+.rk .pp-plan .price { color: #A9382C; }
+.rk .pp-plan li::before { background: #E58C80; }
+.rk .pp-steps li { border: 1.5px solid #F3C9C2; }
+.rk .pp-steps li::before { background: #C4473A; }
+.rk .pp-soon { border-color: #E3A99F; }
+.rk-rides { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 28px; }
+.rk-rides .pp-plan { border: 1.5px solid #F3C9C2; }
+.rk-time { display: flex; align-items: baseline; gap: 6px; margin: 0; padding: 20px 20px 16px; background: #FCE9E5; color: #16181d; font-size: 19px; font-weight: 600; line-height: 1; }
+.rk-time b { font-size: 60px; font-weight: 600; line-height: 0.9; letter-spacing: -0.03em; color: #A9382C; }
+.rk-when { margin: 28px 0 0; display: flex; align-items: flex-start; gap: 14px; padding: 20px 22px; border-radius: 16px; background: #16181d; color: #fff; }
+.rk-when svg { flex: none; margin-top: 2px; color: #F3B5AC; }
+.rk-when p { margin: 0; font-size: 16.5px; line-height: 1.5; color: #d9dbe0; }
+.rk-when b { display: block; margin-bottom: 2px; font-size: 20px; font-weight: 600; color: #fff; }
+.rk-about { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+.rk-about .pb-ph { min-height: 300px; }
+.rk-points { list-style: none; margin: 22px 0 14px; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.rk-points li { padding-left: 16px; border-left: 3px solid #E58C80; font-size: 16.5px; line-height: 1.5; color: #474b52; }
+.rk-points b { display: block; font-size: 18px; font-weight: 600; color: #16181d; }
+.rk-know { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.rk-know li { padding: 18px 20px; border-radius: 14px; background: #FCE9E5; font-size: 16px; line-height: 1.5; color: #474b52; }
+.rk-know b { display: block; margin-bottom: 2px; font-size: 18px; font-weight: 600; color: #16181d; }
+@media (max-width: 900px) {
+  .rk-rides, .rk-about, .rk-know, .rk-home-in { grid-template-columns: minmax(0, 1fr); }
+  .rk-home-in { gap: 28px; padding-top: 56px; padding-bottom: 56px; }
+  .rk-about { gap: 28px; }
+  .rk-about .pb-ph { min-height: 220px; }
+}
+@media (max-width: 640px) {
+  .rk-pics { grid-template-rows: 140px 140px; }
+  .rk-time b { font-size: 52px; }
+}
+
 /* home: the small third way in, for groups */
 .gbar { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 18px 14px 14px; border-radius: 18px; background: #16181d; color: #fff; text-decoration: none; }
 .gbar:hover { color: #fff; }
@@ -309,6 +358,7 @@ html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
 <a class="brand" href="#home" aria-label="Wakana, home"><img src="images/logo-color.webp" alt="" width="44" height="44"><span class="wt"><span class="wm">Wakana</span><span class="ja" lang="ja">和香菜</span></span></a>
 <nav class="mainnav" aria-label="Main" style="display: flex; gap: 4px 24px">
 <a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Photo plans</a>
+<a href="#rickshaw" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Rickshaw</a>
 <a href="#gallery" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Gallery</a>
 <a href="#availability" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Availability</a>
 <a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Access</a>
@@ -338,7 +388,7 @@ EN</button>
 <img src="images/st-peace-hero.jpg" alt="Guest in a pale pink lace kimono making peace signs, studio photo" style="grid-column: 1; grid-row: 1 / span 2; width: 100%; height: 100%; object-fit: cover; object-position: 48% 40%; border-radius: 12px; display: block">
 <img src="images/g03.jpg" alt="Couple in kimono sharing dango in Asakusa" style="grid-column: 1; grid-row: 3; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; border-radius: 12px; display: block">
 <span class="pb-ph ph-fill" aria-hidden="true" style="grid-column: 2; grid-row: 1; border-radius: 12px"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Bucchi-san taking photos</em></span>
-<img src="images/st-umbrella.jpg" alt="Guest in a red camellia kimono holding a red paper umbrella, studio photo" style="grid-column: 2; grid-row: 2 / span 2; width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; border-radius: 12px; display: block">
+<img src="images/st-flowers.jpg" alt="Guest in a white lace kimono with a green obi, in front of a wall of pink flowers" style="grid-column: 2; grid-row: 2 / span 2; width: 100%; height: 100%; object-fit: cover; object-position: 56% 30%; border-radius: 12px; display: block">
 <img src="images/g05.jpg" alt="Guest in a white kimono holding dango on Nakamise" style="grid-column: 3; grid-row: 1 / span 2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 12px; display: block">
 <img src="images/st-styling.jpg" alt="Staff styling a guest's hair, with a flower ornament" style="grid-column: 3; grid-row: 3; width: 100%; height: 100%; object-fit: cover; object-position: 62% 38%; border-radius: 12px; display: block">
 </div>
@@ -448,11 +498,11 @@ EN</button>
 </div>
 <div style="flex: 1.3 1 520px; min-width: 0; display: flex; gap: 12px; height: 420px">
 <div style="flex: 1.15 1 0; min-width: 0; position: relative; border-radius: 14px; overflow: hidden">
-<img src="images/st-peace.jpg" alt="Guest in a pale pink lace kimono making peace signs, studio photo" style="width: 100%; height: 100%; object-fit: cover; object-position: 46% 40%; display: block">
+<img src="images/st-phone.jpg" alt="Guest in a red camellia kimono holding a green public phone in Asakusa" style="width: 100%; height: 100%; object-fit: cover; object-position: 54% 50%; display: block">
 <div aria-hidden="true" style="position: absolute; left: 14px; top: 14px; width: 22px; height: 22px; border-left: 2px solid #fff; border-top: 2px solid #fff"></div>
 <div aria-hidden="true" style="position: absolute; right: 14px; top: 14px; width: 22px; height: 22px; border-right: 2px solid #fff; border-top: 2px solid #fff"></div>
 <div aria-hidden="true" style="position: absolute; right: 14px; bottom: 14px; width: 22px; height: 22px; border-right: 2px solid #fff; border-bottom: 2px solid #fff"></div>
-<span style="position: absolute; left: 14px; bottom: 14px; padding: 7px 10px; border-radius: 6px; background: #141c2e; color: #fff; font-size: 14px; font-weight: 500; line-height: 1">Studio portrait</span>
+<span style="position: absolute; left: 14px; bottom: 14px; padding: 7px 10px; border-radius: 6px; background: #141c2e; color: #fff; font-size: 14px; font-weight: 500; line-height: 1">Sample photo</span>
 </div>
 <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <div style="flex: 1 1 0; min-height: 0; position: relative; border-radius: 14px; overflow: hidden">
@@ -462,6 +512,29 @@ EN</button>
 <span class="pp-ph" aria-hidden="true" style="width: 100%; height: 100%; border-radius: 14px"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Bucchi-san with his camera and a guest in kimono</em></span>
 </div>
 </div>
+</div>
+</div>
+</section>
+
+<section id="rickshaw-intro" class="rk-home">
+<div class="pp-wrap rk-home-in">
+<div>
+<p class="rk-partner">With Tokyo Rickshaw <span lang="ja">東京力車</span></p>
+<h2 class="pp-h2">See Asakusa from a rickshaw.</h2>
+<p class="pp-lead">Add a rickshaw ride to your kimono day. Tokyo Rickshaw's pullers, in their red happi coats, take you through the streets of Asakusa and stop for photos on the way.</p>
+<ul class="rk-facts">
+<li><b>From ¥10,000</b>30 minutes, for two riders</li>
+<li><b>Seats 2</b>in each rickshaw</li>
+<li><b>Right after dressing</b>or later, if you tell us when</li>
+</ul>
+<div class="pp-cta">
+<a class="pp-btn" href="#rickshaw">See rickshaw rides</a>
+</div>
+</div>
+<div class="rk-pics">
+<span class="pb-ph ph-fill rk-ph" aria-hidden="true"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Rickshaw puller with guests in kimono</em></span>
+<span class="pb-ph ph-fill rk-ph" aria-hidden="true"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Rickshaw in front of Kaminarimon</em></span>
+<span class="pb-ph ph-fill rk-ph" aria-hidden="true"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Puller taking a photo of guests</em></span>
 </div>
 </div>
 </section>
@@ -727,6 +800,7 @@ Open in Google Maps</a>
 <a href="#first-time" aria-current="page" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: #5A7410; text-decoration: none">First time</a>
 <a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Plans</a>
 <a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Photo plans</a>
+<a href="#rickshaw" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Rickshaw</a>
 <a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Access</a>
 <a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">FAQ</a>
 </nav>
@@ -860,12 +934,13 @@ EN</button>
 </div>
 </div>
 <div class="opt-card" style="min-width: 0; background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-<span class="pb-ph ph-fill" aria-hidden="true" style="flex: none; height: 170px; border-radius: 14px 14px 0 0"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Rickshaw puller</em></span>
+<span class="pb-ph ph-fill rk-ph" aria-hidden="true" style="flex: none; height: 170px; border-radius: 14px 14px 0 0"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Rickshaw puller</em></span>
 <span class="opt-ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M39 18C31 11 21 14 19 25h7c1-4 6-7 13-7z" fill="#E7788A" stroke="#16181d" stroke-width="1.8" stroke-linejoin="round"></path><path d="M19 25h20V18" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 25v5h17" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 30L5 33v-3" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="31" cy="33" r="9" fill="#fff" stroke="#16181d" stroke-width="1.8"></circle><path d="M31 24v18M22 33h18M24.6 26.6l12.8 12.8M37.4 26.6L24.6 39.4" fill="none" stroke="#16181d" stroke-width="1.1"></path><circle cx="31" cy="33" r="2" fill="#C3D825" stroke="#16181d" stroke-width="1.4"></circle></svg></span>
 <div style="flex-grow: 1; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
 <h3 style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3">Rickshaw</h3>
-<p style="margin: 0; font-size: 14.5px; line-height: 1.45; color: #5d6269">See Asakusa from a rickshaw, in your kimono.</p>
-<p style="margin: auto 0 0; padding-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.2; color: #5A7410">&yen;20,000</p>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.45; color: #5d6269">See Asakusa from a rickshaw, right after you are dressed.</p>
+<a href="#rickshaw" style="align-self: flex-start; display: flex; align-items: center; min-height: 44px; margin: -6px 0; font-size: 14.5px; font-weight: 600; color: #16181d">See rickshaw rides</a>
+<p style="margin: auto 0 0; padding-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.2; color: #5A7410">from &yen;10,000</p>
 </div>
 </div>
 </div>
@@ -945,6 +1020,7 @@ EN</button>
 <a href="#first-time" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">First time</a>
 <a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Plans</a>
 <a href="#photo-plan" aria-current="page" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: #5A7410; text-decoration: none">Photo plans</a>
+<a href="#rickshaw" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Rickshaw</a>
 <a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Access</a>
 <a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">FAQ</a>
 </nav>
@@ -1096,6 +1172,152 @@ EN</button>
 </div>
 
 
+<div class="page rk" data-page="rickshaw" style="display: flex; flex-direction: column; background: #fff; color: #16181d; font-family: Jost, 'Yu Gothic', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow: hidden">
+<header style="border-bottom: 1px solid #E2E5D6">
+<div style="box-sizing: border-box; width: 100%; max-width: 1200px; min-height: 72px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); display: flex; align-items: center; gap: 8px 24px">
+<a class="brand" href="#home" aria-label="Wakana, home"><img src="images/logo-color.webp" alt="" width="44" height="44"><span class="wt"><span class="wm">Wakana</span><span class="ja" lang="ja">和香菜</span></span></a>
+<nav class="mainnav" aria-label="Main" style="display: flex; gap: 4px 24px">
+<a href="#first-time" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">First time</a>
+<a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Plans</a>
+<a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Photo plans</a>
+<a href="#rickshaw" aria-current="page" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: #5A7410; text-decoration: none">Rickshaw</a>
+<a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Access</a>
+<a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">FAQ</a>
+</nav>
+<button type="button" aria-label="Language: English" style="display: flex; align-items: center; gap: 5px; height: 44px; padding: 0 6px; border: 0; background: none; color: #16181d; font-family: Jost, 'Yu Gothic', system-ui, sans-serif; font-size: 15px; font-weight: 500; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="7.5"></circle><path d="M2.5 10h15M10 2.5c2.4 2.2 2.4 12.8 0 15M10 2.5c-2.4 2.2-2.4 12.8 0 15"></path></svg>
+EN</button>
+<a class="hdr-book" href="#book" style="display: flex; align-items: center; min-height: 44px; padding: 0 24px; border-radius: 999px; background: #5A7410; color: #fff; font-size: 16px; font-weight: 600; text-decoration: none">Book</a>
+<button type="button" class="navbtn" aria-label="Menu" aria-haspopup="dialog" aria-controls="wk-menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</header>
+
+<section class="rk-top">
+<div class="pp-wrap pp-hero">
+<div>
+<p class="rk-partner">With Tokyo Rickshaw <span lang="ja">東京力車</span></p>
+<h1>Rickshaw rides</h1>
+<p class="pp-lead">Ride through Asakusa in your kimono. Tokyo Rickshaw's pullers, in their red happi coats, show you the streets, stop at the best photo spots and take your picture.</p>
+<div class="pp-cta">
+<a class="pp-btn" href="#rk-rides">Choose your ride</a>
+<a class="pp-link" href="#first-time">First time in kimono? Start here</a>
+</div>
+</div>
+<div class="rk-pics">
+<span class="pb-ph ph-fill rk-ph" aria-hidden="true"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Rickshaw puller with guests in kimono</em></span>
+<span class="pb-ph ph-fill rk-ph" aria-hidden="true"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Rickshaw in front of Kaminarimon</em></span>
+<span class="pb-ph ph-fill rk-ph" aria-hidden="true"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Puller taking a photo of guests</em></span>
+</div>
+</div>
+</section>
+
+<section id="rk-rides">
+<div class="pp-wrap pp-sec">
+<h2 class="pp-h2">Choose your ride</h2>
+<p class="pp-lead">Prices are for one rickshaw, which seats two adults. Pick a length and it is added to your plan.</p>
+<div class="rk-rides">
+<article class="pp-plan">
+<p class="rk-time"><b>30</b>min</p>
+<div class="in">
+<h3>A first taste</h3>
+<p class="price">¥10,000 <small>for two riders</small></p>
+<p>One part of Asakusa: the old Edo-style streets, the Showa-retro streets, or the views of Tokyo Skytree.</p>
+<ul><li>Riding alone: ¥9,000</li><li>Photo stops on the way</li></ul>
+<div class="go"><a href="#plans" data-rick-pick="30">Add to my plan</a></div>
+</div>
+</article>
+<article class="pp-plan">
+<p class="rk-time"><b>60</b>min</p>
+<div class="in">
+<h3>The classic</h3>
+<p class="price">¥20,000 <small>for two riders</small></p>
+<p>A longer loop: old-town streets with shrines and temples, hidden corners, or the gardens of Mukojima.</p>
+<ul><li>Riding alone: ¥16,000</li><li>Photo stops on the way</li></ul>
+<div class="go"><a href="#plans" data-rick-pick="60">Add to my plan</a></div>
+</div>
+</article>
+<article class="pp-plan">
+<p class="rk-time"><b>120</b>min</p>
+<div class="in">
+<h3>All of Asakusa</h3>
+<p class="price">¥38,000 <small>for two riders</small></p>
+<p>The full tour, on a route you shape together with your puller.</p>
+<ul><li>Riding alone: ¥31,000</li><li>Photo stops on the way</li></ul>
+<div class="go"><a href="#plans" data-rick-pick="120">Add to my plan</a></div>
+</div>
+</article>
+</div>
+<div class="rk-when">
+<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 7.5V12l3 2"></path></svg>
+<p><b>Your ride starts right after you are dressed</b>Want to ride later in the day? Book with us first, then contact us and tell us what time you would like.</p>
+</div>
+<p class="pp-note">(Mock) Prices and routes follow Tokyo Rickshaw's public price list and still need to be confirmed.</p>
+</div>
+</section>
+
+<section class="pp-band">
+<div class="pp-wrap pp-sec rk-about">
+<div>
+<h2 class="pp-h2">About Tokyo Rickshaw</h2>
+<p class="pp-lead">Tokyo Rickshaw (東京力車) runs rickshaw tours around Kaminarimon. You will know its pullers by their red happi coats.</p>
+<ul class="rk-points">
+<li><b>A tour made for you</b>Your puller shapes the ride around what you want to see.</li>
+<li><b>Photos on the way</b>They stop at good spots and take your picture.</li>
+<li><b>Ready for visitors</b>The company trains its pullers in English and gives them translation devices.</li>
+</ul>
+<a class="pp-link" href="https://tokyo-rickshaw.tokyo/">Tokyo Rickshaw's website</a>
+</div>
+<span class="pb-ph ph-fill rk-ph" aria-hidden="true"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Tokyo Rickshaw pullers in their red happi coats</em></span>
+</div>
+</section>
+
+<section>
+<div class="pp-wrap pp-sec">
+<h2 class="pp-h2">How it works</h2>
+<ol class="pp-steps">
+<li><b>Add a ride to your plan</b>Choose 30, 60 or 120 minutes, then book it with your kimono.</li>
+<li><b>Get dressed at the shop</b>We dress you first, as on any visit.</li>
+<li><b>Ride right after dressing</b>Your ride starts as soon as you are dressed. To ride later, contact us after booking and tell us the time.</li>
+<li><b>See Asakusa, with photos</b>Your puller guides you, stops at photo spots and takes your picture.</li>
+</ol>
+<ul class="rk-know">
+<li><b>Two adults per rickshaw</b>Preschool children can ride with their parents.</li>
+<li><b>Bigger groups</b>Larger groups ride in several rickshaws.</li>
+<li><b>Weather</b>Rides go ahead in most weather, but may be cancelled when it is not safe.</li>
+</ul>
+<p class="pp-soon"><b>More details are coming soon</b>(Mock) The meeting place, example routes and photos of the rides will be added to this page.</p>
+</div>
+</section>
+
+<section class="pp-end">
+<div class="pp-wrap">
+<h2 class="pp-h2">Ready to ride?</h2>
+<div class="pp-cta">
+<a class="pp-btn" href="#rk-rides">Choose your ride</a>
+<a class="pp-btn line" href="#photo-plan">See photo plans</a>
+</div>
+</div>
+</section>
+
+<footer style="flex-grow: 1; background: #16181d; color: #fff; display: flex; flex-direction: column; justify-content: center">
+<div style="box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div class="fbrand">
+<img src="images/logo-white.svg" alt="" width="52" height="52">
+<div><p class="n">Wakana Kimono Rental</p>
+<p class="a">VORT Asakusa Edodori 8F, 2-19-16 Kaminarimon, Taito-ku, Tokyo 111-0034</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px">
+<a href="#home" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Home</a>
+<a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Plans</a>
+<a href="https://lp.wakana-kimono.com/instagram" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Instagram</a>
+<a href="https://lp.wakana-kimono.com/maps" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Google Maps</a>
+</div>
+</div>
+</footer>
+
+</div>
+
+
 <div class="page" data-page="plans" style="display: flex; flex-direction: column; background: #fff; color: #16181d; font-family: Jost, 'Yu Gothic', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow: hidden">
 
 <header style="border-bottom: 1px solid #E2E5D6">
@@ -1105,6 +1327,7 @@ EN</button>
 <a href="#first-time" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">First time</a>
 <a href="#plans" aria-current="page" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: #5A7410; text-decoration: none">Plans</a>
 <a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Photo plans</a>
+<a href="#rickshaw" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Rickshaw</a>
 <a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Access</a>
 <a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">FAQ</a>
 </nav>
@@ -1241,6 +1464,18 @@ EN</button>
 .pb-thumb { flex: 0 0 84px; width: 84px; height: 64px; border-radius: 10px; object-fit: cover; display: block; }
 .pb-thumb[src$="st-hair.jpg"] { object-position: 50% 18%; }
 .pb-thumb[src$="st-makeup.jpg"] { object-position: 50% 30%; }
+/* plan builder: the rickshaw option (pale red thumbnail, ride length choice) */
+.pb-thumbic { display: flex; align-items: center; justify-content: center; background: #FBE1DC; }
+.pb-times { margin: 0; padding: 0; border: 0; min-width: 0; }
+.pb-timerow { display: flex; flex-wrap: wrap; gap: 8px; }
+.pb-times legend { padding: 0; margin-bottom: 10px; font-size: 17px; font-weight: 600; }
+.pb-time { box-sizing: border-box; position: relative; flex: 1 1 84px; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 12px 10px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; }
+.pb-time.on { border-color: var(--acc); box-shadow: 0 0 0 1.5px var(--acc); }
+.pb-time input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0; }
+.pb-time:has(input:focus-visible) { outline: 3px solid var(--acc); outline-offset: 2px; }
+.pb-time b { font-size: 17px; font-weight: 600; line-height: 1.25; white-space: nowrap; }
+.pb-time span { font-size: 15.5px; font-weight: 600; color: var(--acc); }
+.pb-locnote a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
 .pb-ic { flex: 0 0 84px; width: 84px; height: 64px; border-radius: 10px; background: var(--soft); display: flex; align-items: center; justify-content: center; }
 .pb-pick.on .pb-ic { background: #fff; }
 .pb-pt { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 2px; border-radius: 6px; text-align: left; }
@@ -1470,7 +1705,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
 <div class="pb-sh"><span class="pb-num" aria-hidden="true">4</span><h2>Add options</h2></div>
 <p class="pb-wait">Add people in step 1 first.</p>
 <div class="pb-body">
-<p class="pb-lead">Tap an option to see photos and details. Prices are per person, one each.</p>
+<p class="pb-lead">Tap an option to see photos and details. Prices are per person, one each. The rickshaw ride is priced per rickshaw.</p>
 <div class="pb-list" id="pb-opts"></div>
 <p class="pb-fine" id="pb-f4" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.8" r="0.6" fill="currentColor"></circle></svg><span>Options not booked in advance depend on staff and availability on the day, and may not be available.</span></p>
 </div>
@@ -1765,9 +2000,14 @@ body[data-page="plans"] .bookbar { display: none !important; }
       keys: ['aw', 'ao', 'cw', 'co'], one: 'woman or girl', many: 'women and girls' },
     { k: 'makeupW', n: 'Makeup for women and girls', sum: 'Makeup (women and girls)', d: 'Done by our staff in the shop.', p: 5000, img: 'st-makeup', only: 'Women and girls only',
       text: 'Our staff do your makeup in the shop, to suit your kimono and hair.', pics: ['st-makeup', 'opt-makeup', 'g01'],
-      keys: ['aw', 'ao', 'cw', 'co'], one: 'woman or girl', many: 'women and girls' }
-
+      keys: ['aw', 'ao', 'cw', 'co'], one: 'woman or girl', many: 'women and girls' },
+    /* rickshaw rides with Tokyo Rickshaw: priced per rickshaw (2 seats, p1 = one rider), booked ahead, so "Decide at the shop" leaves it alone */
+    { k: 'rick', n: 'Rickshaw ride', d: 'Your ride starts right after you are dressed.', ahead: true, seats: 2, more: 'Ride lengths',
+      note: 'To ride later in the day, book with us first, then contact us and tell us what time you would like.',
+      times: [{ k: '30', n: '30 min', p: 10000, p1: 9000 }, { k: '60', n: '60 min', p: 20000, p1: 16000 }, { k: '120', n: '120 min', p: 38000, p1: 31000 }],
+      keys: ['aw', 'am', 'ao', 'cw', 'cm', 'co'] }
   ];
+  var RICKICON = '<svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M39 18C31 11 21 14 19 25h7c1-4 6-7 13-7z" fill="#E7788A" stroke="#16181d" stroke-width="1.8" stroke-linejoin="round"></path><path d="M19 25h20V18" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 25v5h17" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 30L5 33v-3" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="31" cy="33" r="9" fill="#fff" stroke="#16181d" stroke-width="1.8"></circle><path d="M31 24v18M22 33h18M24.6 26.6l12.8 12.8M37.4 26.6L24.6 39.4" fill="none" stroke="#16181d" stroke-width="1.1"></path><circle cx="31" cy="33" r="2" fill="#C3D825" stroke="#16181d" stroke-width="1.4"></circle></svg>';
   var PHOTOICON = '<svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg>';
   /* hair styles: examples only. Guests choose their style with our staff on the day, so nothing is chosen here */
   function styleSlides(o) {
@@ -1799,7 +2039,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
       '<p>' + o.text + '</p>' +
       (note ? '<p class="pb-fine pb-strong"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.8" r="0.6" fill="currentColor"></circle></svg><span>' + note + '</span></p>' : '');
   }
-  function eligible(o) { var t = 0; o.keys.forEach(function (k) { t += counts[k] || 0; }); return t; }
+  function eligible(o) { var t = 0; o.keys.forEach(function (k) { t += counts[k] || 0; }); return o.seats ? Math.ceil(t / o.seats) : t; }   /* rickshaws: one for every two people */
   var ICON = function (inner) { return '<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5A7410" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>'; };
   var ICONS = {
     none: ICON('<path d="M6 12h12"></path>'),
@@ -1813,12 +2053,24 @@ body[data-page="plans"] .bookbar { display: none !important; }
   var choice = {};
   var photo = 'none';
   var pst = { locs: [], pro: false };   /* Custom locations and the top-photographer add-on */
-  var opt = { acc: 0, hair: 0, makeupW: 0 };
+  var opt = { acc: 0, hair: 0, makeupW: 0, rick: 0 };
+  var rickTime = '30', rickWant = false;   /* ride length, and a ride picked on the rickshaw page before any people were added */
   var ins = true, optShop = false, open = {};
 
   function yen(n) { return '¥' + n.toLocaleString('en-US'); }
   function $(id) { return document.getElementById(id); }
   function total() { var t = 0; for (var k in counts) t += counts[k]; return t; }
+  /* rickshaw: the chosen ride length, and what c rickshaws cost this group (a rickshaw with one rider costs less) */
+  function rideTime(o) { return o.times.filter(function (t) { return t.k === rickTime; })[0] || o.times[0]; }
+  function rideCost(o, c) { var t = rideTime(o), two = Math.max(0, Math.min(c, total() - c)); return two * t.p + (c - two) * t.p1; }
+  function rideDetail(o) {
+    var cur = rideTime(o), solo = total() === 1;
+    return '<fieldset class="pb-times"><legend>How long would you like to ride?</legend><div class="pb-timerow">' +
+      o.times.map(function (t) {
+        return '<label class="pb-time' + (t.k === cur.k ? ' on' : '') + '"><input type="radio" name="pb-ricktime" value="' + t.k + '"' + (t.k === cur.k ? ' checked' : '') + '><b>' + t.n + '</b><span>' + yen(solo ? t.p1 : t.p) + '</span></label>';
+      }).join('') + '</div></fieldset>' +
+      '<p class="pb-locnote">One rickshaw seats 2 adults, and the price is per rickshaw, not per person. Riding alone costs a little less. Rides are run by Tokyo Rickshaw. <a href="#rickshaw">About the rides</a></p>';
+  }
   function people() {
     var out = [];
     GROUPS.forEach(function (g) {
@@ -2075,21 +2327,24 @@ body[data-page="plans"] .bookbar { display: none !important; }
       (ins ? '<span>Covers everyone in your group if a kimono gets dirty while you eat and walk around. It is for the whole group or no one.</span><span class="pb-tag">We recommend keeping this on</span>'
            : '<span class="warn">No insurance. You pay the full cost of any cleaning or repair.</span>') + '</span>' +
       '<span class="pb-price">' + yen(INS) + ' <small>× ' + n + (n === 1 ? ' person' : ' people') + '</small></span></div>';
-    OPTS.forEach(function (o) {
+    function row(o) {
       if (!eligible(o)) return;
-      var isOpen = !!open[o.k];
-      html += '<div class="pb-pick' + (opt[o.k] > 0 ? ' on' : '') + (optShop ? ' dim' : '') + '">' +
+      var isOpen = !!open[o.k], t = o.times && rideTime(o);
+      html += '<div class="pb-pick' + (opt[o.k] > 0 ? ' on' : '') + (optShop && !o.ahead ? ' dim' : '') + '">' +
         '<button type="button" class="pb-more" data-more="' + o.k + '" aria-expanded="' + isOpen + '" aria-controls="pb-d-' + o.k + '">' +
-        '<img class="pb-thumb" src="images/' + o.img + '.jpg" alt="">' +
-        '<span class="pb-pt"><b>' + o.n + (o.only ? ' <em class="pb-only">' + o.only + '</em>' : '') + '</b><span>' + o.d + '</span>' +
+        (o.img ? '<img class="pb-thumb" src="images/' + o.img + '.jpg" alt="">' : '<span class="pb-thumb pb-thumbic" aria-hidden="true">' + RICKICON + '</span>') +
+        '<span class="pb-pt"><b>' + o.n + (t ? ' \u00b7 ' + t.n : '') + (o.only ? ' <em class="pb-only">' + o.only + '</em>' : '') + '</b><span>' + o.d + '</span>' +
         (o.incl ? '<span class="pb-incl">Includes: ' + o.incl.join(' \u00b7 ') + '</span>' : '') +
-        '<span class="pb-price">' + yen(o.p) + ' <small>per person \u00b7 one each</small></span></span>' +
+        (o.note ? '<span>' + o.note + '</span>' : '') +
+        '<span class="pb-price">' + (t ? (n === 1 ? yen(t.p1) + ' <small>for one rider</small>' : yen(t.p) + ' <small>per rickshaw \u00b7 seats ' + o.seats + '</small>') : yen(o.p) + ' <small>per person \u00b7 one each</small>') + '</span></span>' +
         '<span class="pb-chev">' + (isOpen ? 'Less' : (o.more || 'Details')) + CHEV + '</span></button>' +
         '<div class="pb-ctr" data-o="' + o.k + '"></div></div>';
-      if (isOpen) html += '<div class="pb-detail" id="pb-d-' + o.k + '">' + (o.groups ? accSlides(o) : o.styles ? styleSlides(o) : carousel(o.pics) + '<p>' + o.text + '</p>') + '</div>';
-    });
+      if (isOpen) html += '<div class="pb-detail" id="pb-d-' + o.k + '">' + (o.times ? rideDetail(o) : o.groups ? accSlides(o) : o.styles ? styleSlides(o) : carousel(o.pics) + '<p>' + o.text + '</p>') + '</div>';
+    }
+    OPTS.forEach(function (o) { if (!o.ahead) row(o); });
     html += '<label class="pb-pick shop' + (optShop ? ' on' : '') + '"><input type="checkbox" id="pb-optshop"' + (optShop ? ' checked' : '') + '>' +
       '<span class="pb-ic">' + ICONS.shop + '</span><span class="pb-pt"><b>Not sure yet? Decide at the shop</b><span>Hair, makeup and accessories can be asked for on the day.</span></span></label>';
+    OPTS.forEach(function (o) { if (o.ahead) row(o); });
     var keepScroll = {};
     root.querySelectorAll('#pb-opts .pb-detail').forEach(function (d) { var t = d.querySelector('.pb-track'); if (t) keepScroll[d.id] = t.scrollLeft; });
     $('pb-opts').innerHTML = html;
@@ -2097,12 +2352,14 @@ body[data-page="plans"] .bookbar { display: none !important; }
     OPTS.forEach(function (o) {
       var e = eligible(o), el = root.querySelector('.pb-ctr[data-o="' + o.k + '"]');
       if (!el) return;
-      counter(el, opt[o.k], optShop ? 0 : e, o.n.toLowerCase(), function (v, which) {
+      counter(el, opt[o.k], optShop && !o.ahead ? 0 : e, o.n.toLowerCase(), function (v, which) {
+        if (o.times && v > 0 && !opt[o.k]) open[o.k] = true;   /* first rickshaw: show the ride lengths */
         opt[o.k] = Math.max(0, Math.min(e, v));
         renderOpts(); update();
         focusAfter('.pb-ctr[data-o="' + o.k + '"]', which);
       }, function (which) {
-        if (which === 'minus') return 'Already 0. Tap + to add ' + o.n.toLowerCase() + '.';
+        if (which === 'minus') return 'Already 0. Tap + to add ' + (o.times ? 'a ' : '') + o.n.toLowerCase() + '.';
+        if (o.seats) return 'One rickshaw seats ' + o.seats + ', so ' + e + (e === 1 ? ' rickshaw is' : ' rickshaws are') + ' the most for your group.';
         if (optShop) return 'You chose \u201cDecide at the shop\u201d below. Untick it to add options now.';
         return (e === 1 ? 'There is 1 ' + o.one + ' in your group' : 'There are ' + e + ' ' + o.many + ' in your group') + ', and it is one each, so ' + e + ' is the most.';
       });
@@ -2119,9 +2376,17 @@ body[data-page="plans"] .bookbar { display: none !important; }
     if (again) again.focus();
   });
   $('pb-opts').addEventListener('change', function (e) {
+    if (e.target.name === 'pb-ricktime') {   /* choosing a ride length also adds the first rickshaw */
+      rickTime = e.target.value;
+      if (!opt.rick) opt.rick = 1;
+      renderOpts(); update();
+      var r = root.querySelector('input[name="pb-ricktime"]:checked');
+      if (r) r.focus();
+      return;
+    }
     if (e.target.id === 'pb-optshop') {
       optShop = e.target.checked;
-      if (optShop) { for (var k in opt) opt[k] = 0; }
+      if (optShop) OPTS.forEach(function (o) { if (!o.ahead) opt[o.k] = 0; });
       renderOpts(); update();
       $('pb-optshop').focus();
     } else if (e.target.id === 'pb-ins') {
@@ -2147,6 +2412,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
     var n = total(), list = people(), lines = [], sum = 0;
     if (n === 0) {
       lines.push('<li class="empty"><span>Add people in step 1 to see your plan.</span></li>');
+      if (rickWant) lines.push('<li class="note"><span>Rickshaw ride \u00b7 ' + rideTime(OPTS[OPTS.length - 1]).n + '</span><span>Added after step 1</span></li>');
     } else if (n >= 10) {
       lines.push('<li class="empty"><span>' + n + ' people: groups of 10 or more book separately.</span></li>');
     } else {
@@ -2166,7 +2432,14 @@ body[data-page="plans"] .bookbar { display: none !important; }
       if (ins) { sum += INS * n; lines.push('<li><span>Kimono insurance · ' + yen(INS) + ' × ' + n + '</span><span>' + yen(INS * n) + '</span></li>'); }
       else lines.push('<li class="warnl"><span>No kimono insurance</span><span></span></li>');
       OPTS.forEach(function (o) {
-        if (opt[o.k] > 0) { var a = o.p * opt[o.k]; sum += a; lines.push('<li><span>' + (o.sum || o.n) + ' × ' + opt[o.k] + '</span><span>' + yen(a) + '</span></li>'); }
+        if (!(opt[o.k] > 0)) return;
+        if (o.times) {
+          var c = opt[o.k], r = rideCost(o, c);
+          sum += r;
+          lines.push('<li><span>' + o.n + ' \u00b7 ' + rideTime(o).n + ' \u00d7 ' + c + (n < c * o.seats ? (c > 1 ? ' (one with a single rider)' : ' (one rider)') : '') + '</span><span>' + yen(r) + '</span></li>');
+          return;
+        }
+        var a = o.p * opt[o.k]; sum += a; lines.push('<li><span>' + (o.sum || o.n) + ' × ' + opt[o.k] + '</span><span>' + yen(a) + '</span></li>');
       });
       if (optShop) lines.push('<li class="note"><span>Options chosen at the shop</span><span>On the day</span></li>');
     }
@@ -2192,6 +2465,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
     var n = total(), lock = n === 0 || n >= 10;
     ['pb-s2', 'pb-s3', 'pb-s4'].forEach(function (id) { $(id).classList.toggle('locked', lock); });
     root.querySelectorAll('.pb-wait').forEach(function (w) { w.textContent = n >= 10 ? 'Groups of 10 or more book separately. See step 1.' : 'Add people in step 1 first.'; });
+    if (rickWant && n > 0 && n < 10) { if (!opt.rick) opt.rick = 1; rickWant = false; }
     OPTS.forEach(function (o) { var e = eligible(o); if (opt[o.k] > e) opt[o.k] = e; });
     renderWho();
     renderPeople();
@@ -2204,6 +2478,17 @@ body[data-page="plans"] .bookbar { display: none !important; }
   $('pb-review').addEventListener('click', function () {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     $('pb-sum').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  });
+
+  /* "Add to my plan" on the rickshaw page: arrive here with that ride length chosen and the ride added */
+  window.addEventListener('hashchange', function () {
+    if (location.hash !== '#plans' || !window.wkRickPick) return;
+    rickTime = window.wkRickPick; window.wkRickPick = null;
+    open.rick = true;
+    var n = total(), ready = n > 0 && n < 10;
+    if (ready) { if (!opt.rick) opt.rick = 1; } else rickWant = true;
+    renderOpts(); update();
+    if (ready) setTimeout(function () { $('pb-s4').scrollIntoView({ block: 'start' }); }, 0);
   });
 
   renderPhoto();
@@ -2256,6 +2541,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
 <a href="#first-time" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">First time</a>
 <a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Plans</a>
 <a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Photo plans</a>
+<a href="#rickshaw" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Rickshaw</a>
 <a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Access</a>
 <a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">FAQ</a>
 </nav>
@@ -2874,6 +3160,7 @@ body[data-page="book"] .bookbar { display: none !important; }
 <a href="#first-time">First time in kimono<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#plans">Plans and prices<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#photo-plan">Photo plans<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="#rickshaw">Rickshaw rides<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#gallery">Gallery<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#availability">Availability<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#access">Access<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
@@ -3028,6 +3315,8 @@ body[data-page="book"] .bookbar { display: none !important; }
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-photo-pick]');
     if (a) window.wkPhotoPick = a.getAttribute('data-photo-pick');
+    var r = e.target.closest('[data-rick-pick]');   /* same idea for a ride picked on the rickshaw page */
+    if (r) window.wkRickPick = r.getAttribute('data-rick-pick');
   });
 })();
 </script>
