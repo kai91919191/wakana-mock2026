@@ -136,6 +136,12 @@ html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
   .wk-size-f { padding: 12px 16px 18px; }
 }
 
+/* photo placeholders that fill their frame (the plain .pb-ph keeps a 4:5 shape) */
+.pb-ph.ph-fill { box-sizing: border-box; width: 100%; height: 100%; aspect-ratio: auto; }
+.pb-ph.ph-fill em { line-height: 1.3; }
+/* first-time page: a small illustration on each option card */
+.opt-card { position: relative; }
+.opt-ic { position: absolute; right: 14px; top: 126px; width: 56px; height: 56px; border-radius: 50%; background: #fff; box-shadow: 0 1px 5px rgba(22, 24, 29, 0.22); display: flex; align-items: center; justify-content: center; }
 /* home: the small third way in, for groups */
 .gbar { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 18px 14px 14px; border-radius: 18px; background: #16181d; color: #fff; text-decoration: none; }
 .gbar:hover { color: #fff; }
@@ -329,12 +335,12 @@ EN</button>
 <p class="no1"><span class="no1-m" aria-hidden="true"><svg viewBox="0 0 80 80"><defs><linearGradient id="no1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9AE45"></stop><stop offset="1" stop-color="#A8761C"></stop></linearGradient></defs><g fill="url(#no1g)"><path d="M36.17,67.23Q30.19,66.61 26.82,71.59Q32.80,72.22 36.17,67.23ZM36.17,67.23Q35.18,62.09 30.12,60.74Q31.11,65.89 36.17,67.23ZM26.25,63.82Q20.49,60.76 15.08,64.40Q20.84,67.46 26.25,63.82ZM26.25,63.82Q27.35,58.24 22.80,54.83Q21.71,60.41 26.25,63.82ZM18.33,56.93Q13.91,51.67 7.19,53.09Q11.61,58.36 18.33,56.93ZM18.33,56.93Q21.60,51.92 18.51,46.80Q15.24,51.81 18.33,56.93ZM13.57,47.58Q11.40,40.93 4.51,39.71Q6.68,46.36 13.57,47.58ZM13.57,47.58Q18.56,44.10 17.60,38.08Q12.60,41.56 13.57,47.58ZM12.65,37.13Q13.13,30.27 7.30,26.62Q6.82,33.48 12.65,37.13ZM12.65,37.13Q18.48,35.79 19.82,29.96Q13.98,31.29 12.65,37.13ZM15.72,27.09Q18.57,21.22 14.74,15.95Q11.89,21.81 15.72,27.09ZM15.72,27.09Q21.33,27.99 24.57,23.33Q18.97,22.43 15.72,27.09ZM21.60,19.56Q25.93,15.38 24.27,9.59Q19.94,13.78 21.60,19.56ZM21.60,19.56Q26.18,22.11 30.46,19.10Q25.88,16.55 21.60,19.56ZM27.52,15.50Q33.11,15.49 35.74,10.55Q30.15,10.56 27.52,15.50Z"></path><path d="M36.17,67.23Q30.19,66.61 26.82,71.59Q32.80,72.22 36.17,67.23ZM36.17,67.23Q35.18,62.09 30.12,60.74Q31.11,65.89 36.17,67.23ZM26.25,63.82Q20.49,60.76 15.08,64.40Q20.84,67.46 26.25,63.82ZM26.25,63.82Q27.35,58.24 22.80,54.83Q21.71,60.41 26.25,63.82ZM18.33,56.93Q13.91,51.67 7.19,53.09Q11.61,58.36 18.33,56.93ZM18.33,56.93Q21.60,51.92 18.51,46.80Q15.24,51.81 18.33,56.93ZM13.57,47.58Q11.40,40.93 4.51,39.71Q6.68,46.36 13.57,47.58ZM13.57,47.58Q18.56,44.10 17.60,38.08Q12.60,41.56 13.57,47.58ZM12.65,37.13Q13.13,30.27 7.30,26.62Q6.82,33.48 12.65,37.13ZM12.65,37.13Q18.48,35.79 19.82,29.96Q13.98,31.29 12.65,37.13ZM15.72,27.09Q18.57,21.22 14.74,15.95Q11.89,21.81 15.72,27.09ZM15.72,27.09Q21.33,27.99 24.57,23.33Q18.97,22.43 15.72,27.09ZM21.60,19.56Q25.93,15.38 24.27,9.59Q19.94,13.78 21.60,19.56ZM21.60,19.56Q26.18,22.11 30.46,19.10Q25.88,16.55 21.60,19.56ZM27.52,15.50Q33.11,15.49 35.74,10.55Q30.15,10.56 27.52,15.50Z" transform="translate(80,0) scale(-1,1)"></path></g><g fill="none" stroke="url(#no1g)" stroke-width="1.1" stroke-linecap="round"><path d="M41.92,67.43A27.50,27.50 0 0 1 27.52,15.50"></path><path d="M41.92,67.43A27.50,27.50 0 0 1 27.52,15.50" transform="translate(80,0) scale(-1,1)"></path></g></svg><span class="no1-n"><small>No.</small><b>1</b></span></span><span class="no1-t"><b>Largest kimono rental store</b><span>in Asakusa</span></span></p>
 </div>
 <div style="flex: 1 1 600px; min-width: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: 150px 92px 150px; gap: 8px">
-<img src="images/g01.jpg" alt="Guest in a pale blue furisode, studio portrait" style="grid-column: 1; grid-row: 1 / span 2; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block">
-<img src="images/g12.jpg" alt="Staff tying an obi cord" style="grid-column: 1; grid-row: 3; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; border-radius: 12px; display: block">
-<img src="images/g10.jpg" alt="Couple in kimono looking at Tokyo Skytree" style="grid-column: 2; grid-row: 1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; border-radius: 12px; display: block">
-<img src="images/g03.jpg" alt="Couple in kimono sharing dango in Asakusa" style="grid-column: 2; grid-row: 2 / span 2; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block">
-<img src="images/g05.jpg" alt="Guest in a white kimono holding dango on Nakamise" style="grid-column: 3; grid-row: 1 / span 2; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; display: block">
-<img src="images/g07.jpg" alt="Couple in kimono looking out over Senso-ji" style="grid-column: 3; grid-row: 3; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; border-radius: 12px; display: block">
+<img src="images/st-peace-hero.jpg" alt="Guest in a pale pink lace kimono making peace signs, studio photo" style="grid-column: 1; grid-row: 1 / span 2; width: 100%; height: 100%; object-fit: cover; object-position: 48% 40%; border-radius: 12px; display: block">
+<img src="images/g03.jpg" alt="Couple in kimono sharing dango in Asakusa" style="grid-column: 1; grid-row: 3; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; border-radius: 12px; display: block">
+<span class="pb-ph ph-fill" aria-hidden="true" style="grid-column: 2; grid-row: 1; border-radius: 12px"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Bucchi-san taking photos</em></span>
+<img src="images/st-camellia.jpg" alt="Guest in a red camellia kimono looking over her shoulder, studio photo" style="grid-column: 2; grid-row: 2 / span 2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; border-radius: 12px; display: block">
+<img src="images/g05.jpg" alt="Guest in a white kimono holding dango on Nakamise" style="grid-column: 3; grid-row: 1 / span 2; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; border-radius: 12px; display: block">
+<img src="images/st-styling.jpg" alt="Staff styling a guest's hair, with a flower ornament" style="grid-column: 3; grid-row: 3; width: 100%; height: 100%; object-fit: cover; object-position: 62% 38%; border-radius: 12px; display: block">
 </div>
 </div>
 </section>
@@ -442,20 +448,18 @@ EN</button>
 </div>
 <div style="flex: 1.3 1 520px; min-width: 0; display: flex; gap: 12px; height: 420px">
 <div style="flex: 1.15 1 0; min-width: 0; position: relative; border-radius: 14px; overflow: hidden">
-<img src="images/studio-sample.jpg" alt="Smiling guest in a pale blue kimono, studio portrait" style="width: 100%; height: 100%; object-fit: cover; display: block">
+<img src="images/st-peace.jpg" alt="Guest in a pale pink lace kimono making peace signs, studio photo" style="width: 100%; height: 100%; object-fit: cover; object-position: 46% 40%; display: block">
 <div aria-hidden="true" style="position: absolute; left: 14px; top: 14px; width: 22px; height: 22px; border-left: 2px solid #fff; border-top: 2px solid #fff"></div>
 <div aria-hidden="true" style="position: absolute; right: 14px; top: 14px; width: 22px; height: 22px; border-right: 2px solid #fff; border-top: 2px solid #fff"></div>
 <div aria-hidden="true" style="position: absolute; right: 14px; bottom: 14px; width: 22px; height: 22px; border-right: 2px solid #fff; border-bottom: 2px solid #fff"></div>
-<span style="position: absolute; left: 14px; bottom: 14px; padding: 7px 10px; border-radius: 6px; background: #141c2e; color: #fff; font-size: 14px; font-weight: 500; line-height: 1">Sample portrait</span>
+<span style="position: absolute; left: 14px; bottom: 14px; padding: 7px 10px; border-radius: 6px; background: #141c2e; color: #fff; font-size: 14px; font-weight: 500; line-height: 1">Studio portrait</span>
 </div>
 <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px">
 <div style="flex: 1 1 0; min-height: 0; position: relative; border-radius: 14px; overflow: hidden">
-<img src="images/studio-booth.jpg" alt="Couple in kimono in our studio" style="width: 100%; height: 100%; object-fit: cover; display: block">
-<span style="position: absolute; left: 10px; bottom: 10px; padding: 7px 10px; border-radius: 6px; background: #141c2e; color: #fff; font-size: 14px; font-weight: 500; line-height: 1">Studio booth</span>
+<span class="pp-ph" aria-hidden="true" style="width: 100%; height: 100%; border-radius: 14px"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Bucchi-san taking a photo</em></span>
 </div>
 <div style="flex: 1 1 0; min-height: 0; position: relative; border-radius: 14px; overflow: hidden">
-<img src="images/photographer.svg" alt="Photo placeholder: our photographer at work" style="width: 100%; height: 100%; object-fit: cover; object-position: 35% 50%; display: block">
-<span style="position: absolute; left: 10px; bottom: 10px; padding: 7px 10px; border-radius: 6px; background: #141c2e; color: #fff; font-size: 14px; font-weight: 500; line-height: 1">Photographer</span>
+<span class="pp-ph" aria-hidden="true" style="width: 100%; height: 100%; border-radius: 14px"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Bucchi-san with his camera and a guest in kimono</em></span>
 </div>
 </div>
 </div>
@@ -606,8 +610,8 @@ See more on Instagram</a>
 
 <section id="philosophy" style="background: #F6F7EE">
 <div style="box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 72px clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
-<div style="flex: 1 1 300px; min-width: 0; height: 380px; border-radius: 14px; overflow: hidden">
-<img src="images/g12.jpg" alt="Staff tying an obi cord" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block">
+<div style="flex: 1 1 300px; min-width: 0; height: 440px; border-radius: 14px; overflow: hidden">
+<img src="images/st-floral.jpg" alt="Laughing guest in a white floral kimono holding a black bag, studio photo" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 16%; display: block">
 </div>
 <div style="flex: 1.6 1 420px; min-width: 0">
 <div class="phil-badge"><span class="blob" aria-hidden="true" style="position: absolute; left: -9px; top: 0; bottom: 0; width: 90px; border-radius: 42px 18px 46px 22px; background: #C3D825; transform: rotate(-2.5deg)"></span><p lang="ja" class="kanji" style="position: relative; margin: 0; padding: 22px 8px; writing-mode: vertical-rl; font-family: 'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', serif; font-weight: 800; line-height: 1; letter-spacing: 0.14em; color: #16181d">一期一会</p><p style="position: relative; margin: 6px 0 0; writing-mode: vertical-rl; font-size: 16px; font-style: italic; font-weight: 500; letter-spacing: 0.1em; color: #5A7410">ichigo ichie</p><span aria-hidden="true" style="position: absolute; left: -18px; bottom: -14px; width: 36px; height: 36px; border-radius: 7px; background: #A2321F; color: #fff; display: flex; align-items: center; justify-content: center; font-family: 'Shippori Mincho', 'Yu Mincho', serif; font-size: 21px; font-weight: 800; transform: rotate(-6deg)">和</span></div>
@@ -761,8 +765,7 @@ EN</button>
 <div style="flex: 1.1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 8px">
 <div style="display: flex; align-items: stretch; gap: 12px">
 <div style="flex: 1 1 0; min-width: 0; position: relative; height: 400px; border-radius: 16px; overflow: hidden">
-<img src="images/ft-team.svg" alt="Staff photo placeholder: three of our staff at the entrance" style="width: 100%; height: 100%; object-fit: cover; display: block">
-<span style="position: absolute; left: 14px; bottom: 14px; padding: 7px 10px; border-radius: 6px; background: #141c2e; color: #fff; font-size: 14px; font-weight: 500; line-height: 1">Our staff</span>
+<span class="pb-ph ph-fill" aria-hidden="true" style="border-radius: 16px"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Natsuki-san, our international staff, guiding a guest</em></span>
 </div>
 </div>
 </div>
@@ -784,7 +787,7 @@ EN</button>
 <div style="flex: 0 0 44px; height: 44px; border-radius: 50%; background: #5A7410; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 600; line-height: 1">1</div>
 <div style="flex-grow: 1; height: 2px; margin-right: -24px; background: #d8b46a"></div>
 </div>
-<img src="images/ft-step1.svg" alt="Staff photo placeholder: a staff member welcoming a guest at check-in" style="width: 100%; height: 196px; object-fit: cover; border-radius: 14px; display: block">
+<span class="pb-ph ph-fill" aria-hidden="true" style="flex: none; height: 196px; border-radius: 14px"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Staff kneeling to scan the QR code</em></span>
 <h3 style="margin: 0; font-size: 20px; font-weight: 600; line-height: 1.25">Check in</h3>
 <p style="margin: -4px 0 0; font-size: 15.5px; line-height: 1.5; color: #474b52">Check in when you arrive and agree to the rental terms.</p>
 </li>
@@ -829,32 +832,36 @@ EN</button>
 <p style="margin: 0; font-size: 17px; line-height: 1.5; color: #474b52">You can add any of these when you choose your kimono.</p>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 16px">
-<div style="min-width: 0; background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-<img src="images/opt-hair.jpg" alt="Low bun hair set with an ornament, seen from behind" style="width: 100%; height: 150px; object-fit: cover; object-position: 50% 35%; display: block">
+<div class="opt-card" style="min-width: 0; background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+<img src="images/st-hair.jpg" alt="Long braid with pearls and a ribbon, seen from the side" style="width: 100%; height: 170px; object-fit: cover; object-position: 50% 22%; display: block">
+<span class="opt-ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 25a17 13 0 0 1 34 0v4H7z" fill="#C3D825" stroke="#16181d" stroke-width="1.8" stroke-linejoin="round"></path><path d="M11 29v9M16 29v10M21 29v11M27 29v11M32 29v10M37 29v9" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><g fill="#F6CCD1" stroke="#16181d" stroke-width="1.4"><circle cx="24" cy="15.5" r="2.6"></circle><circle cx="20.3" cy="18.8" r="2.6"></circle><circle cx="27.7" cy="18.8" r="2.6"></circle><circle cx="21.7" cy="22.9" r="2.6"></circle><circle cx="26.3" cy="22.9" r="2.6"></circle></g><circle cx="24" cy="19.8" r="1.7" fill="#D9AE45" stroke="#16181d" stroke-width="1.2"></circle></svg></span>
 <div style="flex-grow: 1; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
 <h3 style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3">Hair set</h3>
 <p style="margin: 0; font-size: 14.5px; line-height: 1.45; color: #5d6269">Styled to go with your kimono.</p>
 <p style="margin: auto 0 0; padding-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.2; color: #5A7410">&yen;2,000</p>
 </div>
 </div>
-<div style="min-width: 0; background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-<img src="images/opt-makeup.jpg" alt="Makeup table with brushes and cosmetics" style="width: 100%; height: 150px; object-fit: cover; object-position: 50% 60%; display: block">
+<div class="opt-card" style="min-width: 0; background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+<img src="images/st-makeup.jpg" alt="Close-up of a guest with soft makeup, resting her face in her hands" style="width: 100%; height: 170px; object-fit: cover; object-position: 50% 30%; display: block">
+<span class="opt-ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 24v-9l7-4v13z" fill="#E7788A" stroke="#16181d" stroke-width="1.8" stroke-linejoin="round"></path><rect x="11.5" y="24" width="10" height="5" rx="1" fill="#fff" stroke="#16181d" stroke-width="1.8"></rect><rect x="10" y="29" width="13" height="12" rx="1.5" fill="#C3D825" stroke="#16181d" stroke-width="1.8"></rect><path d="M33 8c4 3 5 9 3 14h-6c-2-5-1-11 3-14z" fill="#F6CCD1" stroke="#16181d" stroke-width="1.8" stroke-linejoin="round"></path><path d="M30 22h6v4h-6z" fill="#fff" stroke="#16181d" stroke-width="1.8" stroke-linejoin="round"></path><path d="M31.5 26h3l-.5 15h-2z" fill="#16181d" stroke="#16181d" stroke-width="1.4" stroke-linejoin="round"></path></svg></span>
 <div style="flex-grow: 1; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
 <h3 style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3">Makeup</h3>
 <p style="margin: 0; font-size: 14.5px; line-height: 1.45; color: #5d6269">Done by our staff in the shop.</p>
 <p style="margin: auto 0 0; padding-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.2; color: #5A7410">&yen;5,000</p>
 </div>
 </div>
-<div style="min-width: 0; background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-<img src="images/photographer.svg" alt="Illustration placeholder: photographer with a camera" style="width: 100%; height: 150px; object-fit: cover; object-position: 30% 40%; display: block">
+<div class="opt-card" style="min-width: 0; background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+<img src="images/st-spot.jpg" alt="Guest in a pink lace kimono in a studio spotlight" style="width: 100%; height: 170px; object-fit: cover; object-position: 50% 20%; display: block">
+<span class="opt-ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 17h8l3-5h14l3 5h8v21H6z" fill="#fff" stroke="#16181d" stroke-width="1.8" stroke-linejoin="round"></path><circle cx="24" cy="27" r="7.5" fill="#C3D825" stroke="#16181d" stroke-width="1.8"></circle><circle cx="24" cy="27" r="3" fill="#fff" stroke="#16181d" stroke-width="1.4"></circle><circle cx="37" cy="21.5" r="1.3" fill="#E7788A"></circle><path d="M10 13.5h4" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
 <div style="flex-grow: 1; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
 <h3 style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3">Photographer</h3>
 <p style="margin: 0; font-size: 14.5px; line-height: 1.45; color: #5d6269">Our photographer goes out with you and takes your photos.</p>
 <p style="margin: auto 0 0; padding-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.2; color: #5A7410">from &yen;10,000</p>
 </div>
 </div>
-<div style="min-width: 0; background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
-<img src="images/opt-rickshaw.svg" alt="Illustration placeholder: rickshaw and its puller" style="width: 100%; height: 150px; object-fit: cover; object-position: 50% 60%; display: block">
+<div class="opt-card" style="min-width: 0; background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+<span class="pb-ph ph-fill" aria-hidden="true" style="flex: none; height: 170px; border-radius: 14px 14px 0 0"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Rickshaw puller</em></span>
+<span class="opt-ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M39 18C31 11 21 14 19 25h7c1-4 6-7 13-7z" fill="#E7788A" stroke="#16181d" stroke-width="1.8" stroke-linejoin="round"></path><path d="M19 25h20V18" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 25v5h17" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 30L5 33v-3" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="31" cy="33" r="9" fill="#fff" stroke="#16181d" stroke-width="1.8"></circle><path d="M31 24v18M22 33h18M24.6 26.6l12.8 12.8M37.4 26.6L24.6 39.4" fill="none" stroke="#16181d" stroke-width="1.1"></path><circle cx="31" cy="33" r="2" fill="#C3D825" stroke="#16181d" stroke-width="1.4"></circle></svg></span>
 <div style="flex-grow: 1; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
 <h3 style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3">Rickshaw</h3>
 <p style="margin: 0; font-size: 14.5px; line-height: 1.45; color: #5d6269">See Asakusa from a rickshaw, in your kimono.</p>
@@ -962,7 +969,7 @@ EN</button>
 <div class="pp-shots">
 <div class="pp-shot"><img src="images/g07.jpg" alt="Couple in kimono looking out over Senso-ji"><span class="tag">Sample photo</span></div>
 <span class="pb-ph" aria-hidden="true"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Our studio</em></span>
-<span class="pb-ph" aria-hidden="true"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Bucchi taking photos</em></span>
+<span class="pb-ph" aria-hidden="true"><svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg><small>Photo</small><em>Bucchi-san taking photos</em></span>
 </div>
 </div>
 </section>
@@ -1232,6 +1239,8 @@ EN</button>
 .pb-pick.dim { opacity: 0.5; }
 .pb-pick.off { border: 2px solid var(--warn); padding: 11px 15px 11px 11px; background: #FBEFEC; }
 .pb-thumb { flex: 0 0 84px; width: 84px; height: 64px; border-radius: 10px; object-fit: cover; display: block; }
+.pb-thumb[src$="st-hair.jpg"] { object-position: 50% 18%; }
+.pb-thumb[src$="st-makeup.jpg"] { object-position: 50% 30%; }
 .pb-ic { flex: 0 0 84px; width: 84px; height: 64px; border-radius: 10px; background: var(--soft); display: flex; align-items: center; justify-content: center; }
 .pb-pick.on .pb-ic { background: #fff; }
 .pb-pt { flex: 1 1 200px; min-width: 0; display: flex; flex-direction: column; gap: 2px; border-radius: 6px; text-align: left; }
@@ -1725,7 +1734,8 @@ body[data-page="plans"] .bookbar { display: none !important; }
     g07: 'Couple in kimono looking out over Senso-ji', g08: 'Couple in kimono, studio portrait', g09: 'Cherry blossom in front of a temple gate',
     g10: 'Couple in kimono looking at Tokyo Skytree', g11: 'Braided hair set with a flower ornament, seen from behind', g12: 'Staff tying an obi cord',
     'studio-sample': 'Smiling guest in a pale blue kimono, studio portrait', 'studio-booth': 'Couple in kimono in our studio',
-    'opt-hair': 'Low bun hair set with an ornament, seen from behind', 'opt-makeup': 'Makeup table with brushes and cosmetics'
+    'opt-hair': 'Low bun hair set with an ornament, seen from behind', 'opt-makeup': 'Makeup table with brushes and cosmetics',
+    'st-hair': 'Long braid with pearls and a ribbon, seen from the side', 'st-makeup': 'Close-up of a guest with soft makeup, resting her face in her hands'
   };
   /* options: who can take each one, and how many people that is */
   var OPTS = [
@@ -1742,7 +1752,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
       ],
       text: 'Choose freely from our accessories on the day and dress up your kimono look.', pics: ['g11', 'opt-hair', 'g12'],
       keys: ['aw', 'ao', 'cw', 'co'], one: 'woman or girl', many: 'women and girls' },
-    { k: 'hair', n: 'Hair set', d: 'Styled to go with your kimono. You choose the style on the day.', p: 2000, img: 'opt-hair', only: 'Women and girls only', more: 'Styles',
+    { k: 'hair', n: 'Hair set', d: 'Styled to go with your kimono. You choose the style on the day.', p: 2000, img: 'st-hair', only: 'Women and girls only', more: 'Styles',
       text: 'Our staff style your hair in the shop to go with your kimono, finished with an ornament. You choose your style with our staff on the day.', pics: ['opt-hair', 'g11', 'studio-sample'],
       styles: [
         { k: 'lowbun', n: 'Low bun', img: 'opt-hair', d: 'A neat bun at the back of the neck, with an ornament.' },
@@ -1753,8 +1763,8 @@ body[data-page="plans"] .bookbar { display: none !important; }
         { k: 'short', n: 'Short hair style', d: 'For short hair, styled and finished with an ornament.' }
       ],
       keys: ['aw', 'ao', 'cw', 'co'], one: 'woman or girl', many: 'women and girls' },
-    { k: 'makeupW', n: 'Makeup for women and girls', sum: 'Makeup (women and girls)', d: 'Done by our staff in the shop.', p: 5000, img: 'opt-makeup', only: 'Women and girls only',
-      text: 'Our staff do your makeup in the shop, to suit your kimono and hair.', pics: ['opt-makeup', 'studio-sample', 'g01'],
+    { k: 'makeupW', n: 'Makeup for women and girls', sum: 'Makeup (women and girls)', d: 'Done by our staff in the shop.', p: 5000, img: 'st-makeup', only: 'Women and girls only',
+      text: 'Our staff do your makeup in the shop, to suit your kimono and hair.', pics: ['st-makeup', 'opt-makeup', 'g01'],
       keys: ['aw', 'ao', 'cw', 'co'], one: 'woman or girl', many: 'women and girls' }
 
   ];
