@@ -908,7 +908,7 @@ EN</button>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 16px">
 <div class="opt-card" style="min-width: 0; background: #fff; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
 <img src="images/st-hair.jpg" alt="Long braid with pearls and a ribbon, seen from the side" style="width: 100%; height: 170px; object-fit: cover; object-position: 50% 22%; display: block">
-<span class="opt-ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 25a17 13 0 0 1 34 0v4H7z" fill="#C3D825" stroke="#16181d" stroke-width="1.8" stroke-linejoin="round"></path><path d="M11 29v9M16 29v10M21 29v11M27 29v11M32 29v10M37 29v9" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><g fill="#F6CCD1" stroke="#16181d" stroke-width="1.4"><circle cx="24" cy="15.5" r="2.6"></circle><circle cx="20.3" cy="18.8" r="2.6"></circle><circle cx="27.7" cy="18.8" r="2.6"></circle><circle cx="21.7" cy="22.9" r="2.6"></circle><circle cx="26.3" cy="22.9" r="2.6"></circle></g><circle cx="24" cy="19.8" r="1.7" fill="#D9AE45" stroke="#16181d" stroke-width="1.2"></circle></svg></span>
+<span class="opt-ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><g transform="rotate(-14 24 26)"><path d="M7.5 25v12M40.5 25v12" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.6"></path><path d="M12.6 25v11M17.2 25v11M21.7 25v11M26.3 25v11M30.8 25v11M35.4 25v11" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path><rect x="6" y="15" width="36" height="10" rx="3.5" fill="#C3D825" stroke="#16181d" stroke-width="1.8"></rect></g><path d="M38 3.5l1.2 3 3 1.2-3 1.2-1.2 3-1.2-3-3-1.2 3-1.2z" fill="#E7788A" stroke="#16181d" stroke-width="1.2" stroke-linejoin="round"></path></svg></span>
 <div style="flex-grow: 1; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
 <h3 style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3">Hair set</h3>
 <p style="margin: 0; font-size: 14.5px; line-height: 1.45; color: #5d6269">Styled to go with your kimono.</p>
@@ -1497,6 +1497,9 @@ EN</button>
 .pb-sbox .pb-only { align-self: flex-start; margin: 0; }
 .pb-sbox p { margin: 0 0 6px; font-size: 14.5px; line-height: 1.45; color: var(--mute2); }
 .pb-car2 > button { top: 76px; }
+/* hair styles: round photos cut from the shop's hair menu, shown whole on white */
+.pb-car2 .pb-track .pb-slide img.pb-round { box-sizing: border-box; aspect-ratio: 1; padding: 12px 12px 0; object-fit: contain; background: #fff; }
+.pb-carsq > button { top: 108px; }
 .pb-fine.pb-strong { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; }
 .pb-accg h4 { margin: 4px 0 8px; font-size: 17px; font-weight: 600; }
 .pb-accg .pb-fine { margin: 0 0 10px; color: var(--ink); }
@@ -1988,14 +1991,18 @@ body[data-page="plans"] .bookbar { display: none !important; }
       text: 'Choose freely from our accessories on the day and dress up your kimono look.', pics: ['g11', 'opt-hair', 'g12'],
       keys: ['aw', 'ao', 'cw', 'co'], one: 'woman or girl', many: 'women and girls' },
     { k: 'hair', n: 'Hair set', d: 'Styled to go with your kimono. You choose the style on the day.', p: 2000, img: 'st-hair', only: 'Women and girls only', more: 'Styles',
-      text: 'Our staff style your hair in the shop to go with your kimono, finished with an ornament. You choose your style with our staff on the day.', pics: ['opt-hair', 'g11', 'studio-sample'],
+      text: 'Our staff style your hair in the shop to go with your kimono, finished with an ornament. There are 8 styles for long hair and 2 for bob and short hair, and you choose yours with our staff on the day.', pics: ['opt-hair', 'g11', 'studio-sample'],
       styles: [
-        { k: 'lowbun', n: 'Low bun', img: 'opt-hair', d: 'A neat bun at the back of the neck, with an ornament.' },
-        { k: 'braid', n: 'Braided style', img: 'g11', d: 'Soft braids finished with a flower ornament.' },
-        { k: 'updo', n: 'Classic updo', d: 'All hair up, for an elegant, traditional look.' },
-        { k: 'side', n: 'Side bun', d: 'A bun to one side. Soft and modern.' },
-        { k: 'halfup', n: 'Half-up', d: 'Half up, half down, for a natural look.' },
-        { k: 'short', n: 'Short hair style', d: 'For short hair, styled and finished with an ornament.' }
+        { g: 'Long hair', no: 1, n: 'Up style', img: 'hair-up', d: 'All of your hair pinned up at the back, with an ornament.' },
+        { g: 'Long hair', no: 2, n: 'Side up', img: 'hair-sideup', d: 'An updo gathered low to one side.' },
+        { g: 'Long hair', no: 3, n: 'Chignon style', img: 'hair-chignon', d: 'A neat, low chignon at the back of the neck.' },
+        { g: 'Long hair', no: 4, n: 'High up', img: 'hair-highup', d: 'A bun set high on the head.' },
+        { g: 'Long hair', no: 5, n: 'Down style', img: 'hair-down', d: 'One long, loose braid down the back.' },
+        { g: 'Long hair', no: 6, n: 'Side down style', img: 'hair-sidedown', d: 'A long braid to one side, with a large ornament.' },
+        { g: 'Long hair', no: 7, n: 'High-up pony', img: 'hair-pony', d: 'A ponytail tied up and braided.' },
+        { g: 'Long hair', no: 8, n: 'Half-up', img: 'hair-halfup', d: 'The top half tied back, the rest left down in waves.' },
+        { g: 'Bob and short hair', no: 1, n: 'Bob half-up', img: 'hair-bob', d: 'The top half tied back. The rest can be curled, flipped out or curled in.' },
+        { g: 'Bob and short hair', no: 2, n: 'Side braid', img: 'hair-sidebraid', d: 'The sides braided back, for bob and short hair.' }
       ],
       keys: ['aw', 'ao', 'cw', 'co'], one: 'woman or girl', many: 'women and girls' },
     { k: 'makeupW', n: 'Makeup for women and girls', sum: 'Makeup (women and girls)', d: 'Done by our staff in the shop.', p: 5000, img: 'st-makeup', only: 'Women and girls only',
@@ -2012,12 +2019,12 @@ body[data-page="plans"] .bookbar { display: none !important; }
   /* hair styles: examples only. Guests choose their style with our staff on the day, so nothing is chosen here */
   function styleSlides(o) {
     var slides = o.styles.map(function (st) {
-      var pic = st.img ? '<img src="images/' + st.img + '.jpg" alt="' + st.n + '">'
+      var pic = st.img ? '<img class="pb-round" src="images/' + st.img + '.jpg" alt="' + st.n + ' hair style" loading="lazy">'
         : '<span class="pb-ph" aria-hidden="true">' + PHOTOICON + '<small>Photo</small><em>' + st.n + '</em></span>';
-      return '<div class="pb-slide">' + pic + '<div class="pb-sbox"><b>' + st.n + '</b><p>' + st.d + '</p></div></div>';
+      return '<div class="pb-slide">' + pic + '<div class="pb-sbox"><span class="grp">' + st.g + ' \u00b7 ' + st.no + '</span><b>' + st.n + '</b><p>' + st.d + '</p></div></div>';
     });
     return '<p class="pb-fine pb-strong"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.8" r="0.6" fill="currentColor"></circle></svg><span>No need to choose now. You pick your style with our staff on the day.</span></p>' +
-      '<div class="pb-car pb-car2"><div class="pb-track" tabindex="0" aria-label="Hair styles">' + slides.join('') + '</div>' +
+      '<div class="pb-car pb-car2 pb-carsq"><div class="pb-track" tabindex="0" aria-label="Hair styles">' + slides.join('') + '</div>' +
       '<button type="button" class="prev" aria-label="Previous">‹</button><button type="button" class="next" aria-label="Next">›</button></div>' +
       '<p>' + o.text + '</p>';
   }
