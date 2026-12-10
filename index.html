@@ -289,6 +289,11 @@ html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
     font-size: 16px; font-weight: 600; text-decoration: none; }
   .bookbar .primary { background: var(--accent); color: #ffffff; }
   .bookbar .secondary { border: 1.5px solid var(--ink); color: var(--ink); }
+  .bookbar.wait { transform: translateY(calc(100% + 28px)); visibility: hidden; }   /* home page, above the Google reviews */
+}
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+  .bookbar { transition: transform 0.28s ease, visibility 0s; }
+  .bookbar.wait { transition: transform 0.28s ease, visibility 0s linear 0.28s; }
 }
 </style>
 <div class="page" data-page="home" style="display: flex; flex-direction: column; background: #fff; color: #16181d; font-family: Jost, 'Yu Gothic', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow: hidden">
@@ -2919,7 +2924,7 @@ body[data-page="book"] .bookbar { display: none !important; }
 <p class="wk-loc-f"><b id="wk-loc-n"></b><span>(Mock) Sample photos, not photos of this exact place.</span></p>
 </div>
 </dialog>
-<div class="bookbar" aria-label="Booking shortcuts">
+<div class="bookbar wait" aria-label="Booking shortcuts">
 <a class="primary ft-book" href="#first-time"><span class="ft-tag">Best for <b>first-timers</b></span>Book for &yen;3,980</a>
 <a class="secondary" href="#plans">Choose a plan</a>
 </div>
@@ -2940,6 +2945,18 @@ body[data-page="book"] .bookbar { display: none !important; }
   }
   window.addEventListener('hashchange', route);
   route();
+
+  /* phone bar on the home page: the two buttons at the top do its job first, so it waits until the Google reviews section is reached */
+  var bar = document.querySelector('.bookbar'), rev = document.getElementById('reviews');
+  function barCheck() {
+    if (!bar) return;
+    var wait = document.body.getAttribute('data-page') === 'home' && rev && rev.getBoundingClientRect().top > window.innerHeight * 0.8;
+    bar.classList.toggle('wait', !!wait);
+  }
+  window.addEventListener('scroll', barCheck, { passive: true });
+  window.addEventListener('resize', barCheck);
+  window.addEventListener('hashchange', function () { setTimeout(barCheck, 0); });
+  barCheck();
 
   /* phone and tablet menu */
   var menu = document.getElementById('wk-menu'), opener = null;
