@@ -920,7 +920,7 @@ EN</button>
 <span class="opt-ic" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><path d="M13 24v-9l7-4v13z" fill="#E7788A" stroke="#16181d" stroke-width="1.8" stroke-linejoin="round"></path><rect x="11.5" y="24" width="10" height="5" rx="1" fill="#fff" stroke="#16181d" stroke-width="1.8"></rect><rect x="10" y="29" width="13" height="12" rx="1.5" fill="#C3D825" stroke="#16181d" stroke-width="1.8"></rect><path d="M33 8c4 3 5 9 3 14h-6c-2-5-1-11 3-14z" fill="#F6CCD1" stroke="#16181d" stroke-width="1.8" stroke-linejoin="round"></path><path d="M30 22h6v4h-6z" fill="#fff" stroke="#16181d" stroke-width="1.8" stroke-linejoin="round"></path><path d="M31.5 26h3l-.5 15h-2z" fill="#16181d" stroke="#16181d" stroke-width="1.4" stroke-linejoin="round"></path></svg></span>
 <div style="flex-grow: 1; padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px">
 <h3 style="margin: 0; font-size: 19px; font-weight: 600; line-height: 1.3">Makeup</h3>
-<p style="margin: 0; font-size: 14.5px; line-height: 1.45; color: #5d6269">Done by our staff in the shop.</p>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.45; color: #5d6269">Natural makeup, done by our staff in the shop.</p>
 <p style="margin: auto 0 0; padding-top: 8px; font-size: 20px; font-weight: 600; line-height: 1.2; color: #5A7410">&yen;5,000</p>
 </div>
 </div>
@@ -1490,6 +1490,9 @@ EN</button>
 .pb-slide { flex: 0 0 min(78%, 250px); scroll-snap-align: start; box-sizing: border-box; border-radius: 12px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
 .pb-car2 .pb-track .pb-slide img { flex: none; width: 100%; height: auto; aspect-ratio: 4 / 3; border-radius: 0; object-fit: cover; scroll-snap-align: none; }
 .pb-slide .pb-ph { aspect-ratio: 4 / 3; border: 0; border-radius: 0; border-bottom: 1px dashed #C4C9B2; }
+.pb-ph em.pb-phnote { font-size: 12.5px; font-weight: 500; opacity: 0.85; }
+.pb-phrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.pb-phrow .pb-ph { aspect-ratio: 4 / 3; border-radius: 12px; background: #fff; }
 .pb-sbox { flex: 1 1 auto; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
 .pb-sbox .grp { font-size: 13px; font-weight: 600; color: var(--acc); }
 .pb-sbox b { font-size: 17px; font-weight: 600; line-height: 1.3; }
@@ -1982,9 +1985,9 @@ body[data-page="plans"] .bookbar { display: none !important; }
       groups: [
         { h: 'Bag and hair', items: [
           { n: 'Upgraded bag', ja: '\u30d0\u30c3\u30b0', d: 'A nicer kimono bag for your phone and purse.' },
-          { n: 'Hair accessories', ja: '\u9aea\u98fe\u308a', img: 'opt-hair', d: 'Hair ornaments, such as kanzashi pins and flowers.' } ] },
+          { n: 'Hair accessories', ja: '\u9aea\u98fe\u308a', d: 'Hair ornaments, such as kanzashi pins and flowers.' } ] },
         { h: 'Kimono accessories', items: [
-          { n: 'Obijime', ja: '\u5e2f\u7de0\u3081', img: 'g12', d: 'A decorative cord tied around the middle of the obi.' },
+          { n: 'Obijime', ja: '\u5e2f\u7de0\u3081', d: 'A decorative cord tied around the middle of the obi.' },
           { n: 'Obiage', ja: '\u5e2f\u63da\u3052', d: 'A soft silk scarf tucked in along the top of the obi.' },
           { n: 'Date-eri', ja: '\u4f0a\u9054\u887f', d: 'An extra collar layer that adds a line of colour at the neck.' } ] }
       ],
@@ -2006,8 +2009,9 @@ body[data-page="plans"] .bookbar { display: none !important; }
         { g: 'Bob and short hair', no: 2, n: 'Side braid', img: 'hs-sidebraid', d: 'The sides braided back, for bob and short hair.' }
       ],
       keys: ['aw', 'ao', 'cw', 'co'], one: 'woman or girl', many: 'women and girls' },
-    { k: 'makeupW', n: 'Makeup for women and girls', sum: 'Makeup (women and girls)', d: 'Done by our staff in the shop.', p: 5000, img: 'st-makeup', only: 'Women and girls only',
-      text: 'Our staff do your makeup in the shop, to suit your kimono and hair.', pics: ['st-makeup', 'opt-makeup', 'g01'],
+    { k: 'makeupW', n: 'Makeup for women and girls', sum: 'Makeup (women and girls)', d: 'Natural makeup, done by our staff in the shop.', p: 5000, img: 'st-makeup', only: 'Women and girls only',
+      text: 'Our staff do your makeup in the shop. We do natural makeup only: a soft, natural look is what is usually worn with kimono, so we do not offer other styles.',
+      phs: ['Our makeup tools, shot properly', 'Staff doing a guest\u2019s makeup'], pics: ['st-makeup', 'opt-makeup', 'g01'],
       keys: ['aw', 'ao', 'cw', 'co'], one: 'woman or girl', many: 'women and girls' },
     /* rickshaw rides with Tokyo Rickshaw: priced per rickshaw (2 seats, p1 = one rider), booked ahead, so "Decide at the shop" leaves it alone */
     { k: 'rick', n: 'Rickshaw ride', d: 'Your ride starts right after you are dressed.', ahead: true, seats: 2, more: 'Ride lengths',
@@ -2017,6 +2021,10 @@ body[data-page="plans"] .bookbar { display: none !important; }
   ];
   var RICKICON = '<svg width="46" height="46" viewBox="0 0 48 48" aria-hidden="true"><path d="M39 18C31 11 21 14 19 25h7c1-4 6-7 13-7z" fill="#E7788A" stroke="#16181d" stroke-width="1.8" stroke-linejoin="round"></path><path d="M19 25h20V18" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 25v5h17" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><path d="M21 30L5 33v-3" fill="none" stroke="#16181d" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="31" cy="33" r="9" fill="#fff" stroke="#16181d" stroke-width="1.8"></circle><path d="M31 24v18M22 33h18M24.6 26.6l12.8 12.8M37.4 26.6L24.6 39.4" fill="none" stroke="#16181d" stroke-width="1.1"></path><circle cx="31" cy="33" r="2" fill="#C3D825" stroke="#16181d" stroke-width="1.4"></circle></svg>';
   var PHOTOICON = '<svg width="40" height="34" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="36" height="26" rx="4"></rect><circle cx="14" cy="14" r="3.5"></circle><path d="M4 28l10-9 7 6 5-4 12 9"></path></svg>';
+  /* photos still to be taken: a row of labelled placeholders */
+  function phRow(labels) {
+    return '<div class="pb-phrow">' + labels.map(function (t) { return '<span class="pb-ph" aria-hidden="true">' + PHOTOICON + '<small>Photo</small><em>' + t + '</em></span>'; }).join('') + '</div>';
+  }
   /* hair styles: examples only. Guests choose their style with our staff on the day, so nothing is chosen here */
   function styleSlides(o) {
     var slides = o.styles.map(function (st) {
@@ -2037,7 +2045,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
       if (g.note) note = g.note;
       g.items.forEach(function (it) {
         var pic = it.img ? '<img src="images/' + it.img + '.jpg" alt="' + it.n + '">'
-          : '<span class="pb-ph" aria-hidden="true">' + PHOTOICON + '<small>Photo</small><em>' + it.n + '</em></span>';
+          : '<span class="pb-ph" aria-hidden="true">' + PHOTOICON + '<small>Photo</small><em>' + it.n + '</em><em class="pb-phnote">Close-up, held in staff\u2019s hands</em></span>';
         slides.push('<div class="pb-slide">' + pic + '<div class="pb-sbox"><span class="grp">' + g.h + '</span>' +
           '<b>' + it.n + ' <span lang="ja">' + it.ja + '</span></b>' + (it.tag ? '<em class="pb-only">' + it.tag + '</em>' : '') + '<p>' + it.d + '</p></div></div>');
       });
@@ -2347,7 +2355,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
         '<span class="pb-price">' + (t ? (n === 1 ? yen(t.p1) + ' <small>for one rider</small>' : yen(t.p) + ' <small>per rickshaw \u00b7 seats ' + o.seats + '</small>') : yen(o.p) + ' <small>per person \u00b7 one each</small>') + '</span></span>' +
         '<span class="pb-chev">' + (isOpen ? 'Less' : (o.more || 'Details')) + CHEV + '</span></button>' +
         '<div class="pb-ctr" data-o="' + o.k + '"></div></div>';
-      if (isOpen) html += '<div class="pb-detail" id="pb-d-' + o.k + '">' + (o.times ? rideDetail(o) : o.groups ? accSlides(o) : o.styles ? styleSlides(o) : carousel(o.pics) + '<p>' + o.text + '</p>') + '</div>';
+      if (isOpen) html += '<div class="pb-detail" id="pb-d-' + o.k + '">' + (o.times ? rideDetail(o) : o.groups ? accSlides(o) : o.styles ? styleSlides(o) : (o.phs ? phRow(o.phs) : carousel(o.pics)) + '<p>' + o.text + '</p>') + '</div>';
     }
     OPTS.forEach(function (o) { if (!o.ahead) row(o); });
     html += '<label class="pb-pick shop' + (optShop ? ' on' : '') + '"><input type="checkbox" id="pb-optshop"' + (optShop ? ' checked' : '') + '>' +
