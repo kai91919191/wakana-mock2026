@@ -739,62 +739,6 @@ Open in Google Maps</a>
 </div>
 </section>
 
-<section id="contact">
-<div class="pp-wrap ct-in">
-<div>
-<h2 class="pp-h2">Contact us</h2>
-<p class="pp-lead">Questions about plans, sizes, groups or anything else? Send us a message and we will reply by email.</p>
-<ul class="ct-notes">
-<li><b>Want to book?</b>You can book online straight away. <a href="#plans">Choose a plan</a></li>
-<li><b>Coming with 10 or more people?</b>Choose &ldquo;Group booking&rdquo; as the topic and tell us your date.</li>
-</ul>
-</div>
-<div>
-<form class="ct-form" id="ct-form" novalidate>
-<div class="ct-f">
-<label for="ct-name">Name</label>
-<input id="ct-name" name="name" type="text" autocomplete="name" required aria-describedby="ct-name-e">
-<p class="ct-err" id="ct-name-e" hidden>Enter your name.</p>
-</div>
-<div class="ct-f">
-<label for="ct-email">Email</label>
-<input id="ct-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="ct-email-e">
-<p class="ct-err" id="ct-email-e" hidden>Enter your email address, for example name@example.com.</p>
-</div>
-<div class="ct-f">
-<label for="ct-topic">Topic</label>
-<select id="ct-topic" name="topic">
-<option>Plans and prices</option>
-<option>Group booking (10 or more)</option>
-<option>Sizes</option>
-<option>Changing or cancelling a booking</option>
-<option>Something else</option>
-</select>
-</div>
-<div class="ct-f">
-<label for="ct-ref">Booking number <small>(if you have one)</small></label>
-<input id="ct-ref" name="booking" type="text" autocomplete="off">
-</div>
-<div class="ct-f full">
-<label for="ct-msg">Message</label>
-<textarea id="ct-msg" name="message" required aria-describedby="ct-msg-e"></textarea>
-<p class="ct-err" id="ct-msg-e" hidden>Write your message.</p>
-</div>
-<div class="ct-send">
-<button type="submit" class="pp-btn">Send message</button>
-<p>(Mock) Messages are not sent yet.</p>
-</div>
-</form>
-<div class="ct-done" id="ct-done" role="status" tabindex="-1" hidden>
-<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
-<h3 id="ct-done-h">Thank you.</h3>
-<p id="ct-done-p">(Mock) This is a mock, so your message was not sent.</p>
-<button type="button" class="pp-btn" id="ct-again">Write another message</button>
-</div>
-</div>
-</div>
-</section>
-
 <footer style="flex-grow: 1; background: #16181d; color: #fff; display: flex; flex-direction: column; justify-content: center">
 <div style="box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 64px clamp(16px, 4vw, 40px) 36px; display: flex; flex-direction: column; gap: 36px">
 <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px">
@@ -817,6 +761,7 @@ Open in Google Maps</a>
 <a href="https://lp.wakana-kimono.com/instagram" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Instagram</a>
 <a href="https://lp.wakana-kimono.com/maps" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Google Maps</a>
 <a href="https://lp.wakana-kimono.com/reviews" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Reviews</a>
+<a href="#contact" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Contact</a>
 </div>
 </div>
 </div>
@@ -1028,6 +973,7 @@ EN</button>
 <a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Plans</a>
 <a href="https://lp.wakana-kimono.com/instagram" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Instagram</a>
 <a href="https://lp.wakana-kimono.com/maps" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Google Maps</a>
+<a href="#contact" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Contact</a>
 </div>
 </div>
 </footer>
@@ -1186,10 +1132,105 @@ EN</button>
 <a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Plans</a>
 <a href="https://lp.wakana-kimono.com/instagram" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Instagram</a>
 <a href="https://lp.wakana-kimono.com/maps" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Google Maps</a>
+<a href="#contact" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Contact</a>
 </div>
 </div>
 </footer>
 
+</div>
+
+
+<div class="page" data-page="contact" style="display: flex; flex-direction: column; background: #fff; color: #16181d; font-family: Jost, 'Yu Gothic', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow: hidden">
+<header style="border-bottom: 1px solid #E2E5D6">
+<div style="box-sizing: border-box; width: 100%; max-width: 1200px; min-height: 72px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); display: flex; align-items: center; gap: 8px 24px">
+<a class="brand" href="#home" aria-label="Wakana, home"><img src="images/logo-color.webp" alt="" width="44" height="44"><span class="wt"><span class="wm">Wakana</span><span class="ja" lang="ja">和香菜</span></span></a>
+<nav class="mainnav" aria-label="Main" style="display: flex; gap: 4px 24px">
+<a href="#first-time" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">First time</a>
+<a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Plans</a>
+<a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Photo plans</a>
+<a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">Access</a>
+<a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">FAQ</a>
+</nav>
+<button type="button" aria-label="Language: English" style="display: flex; align-items: center; gap: 5px; height: 44px; padding: 0 6px; border: 0; background: none; color: #16181d; font-family: Jost, 'Yu Gothic', system-ui, sans-serif; font-size: 15px; font-weight: 500; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="7.5"></circle><path d="M2.5 10h15M10 2.5c2.4 2.2 2.4 12.8 0 15M10 2.5c-2.4 2.2-2.4 12.8 0 15"></path></svg>
+EN</button>
+<a class="hdr-book" href="#book" style="display: flex; align-items: center; min-height: 44px; padding: 0 24px; border-radius: 999px; background: #5A7410; color: #fff; font-size: 16px; font-weight: 600; text-decoration: none">Book</a>
+<button type="button" class="navbtn" aria-label="Menu" aria-haspopup="dialog" aria-controls="wk-menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</header>
+<main>
+<section id="contact">
+<div class="pp-wrap ct-in">
+<div>
+<h1 class="pp-h2">Contact us</h1>
+<p class="pp-lead">Questions about plans, sizes, groups or anything else? Send us a message and we will reply by email.</p>
+<ul class="ct-notes">
+<li><b>Want to book?</b>You can book online straight away. <a href="#plans">Choose a plan</a></li>
+<li><b>Coming with 10 or more people?</b>Choose &ldquo;Group booking&rdquo; as the topic and tell us your date.</li>
+</ul>
+</div>
+<div>
+<form class="ct-form" id="ct-form" novalidate>
+<div class="ct-f">
+<label for="ct-name">Name</label>
+<input id="ct-name" name="name" type="text" autocomplete="name" required aria-describedby="ct-name-e">
+<p class="ct-err" id="ct-name-e" hidden>Enter your name.</p>
+</div>
+<div class="ct-f">
+<label for="ct-email">Email</label>
+<input id="ct-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="ct-email-e">
+<p class="ct-err" id="ct-email-e" hidden>Enter your email address, for example name@example.com.</p>
+</div>
+<div class="ct-f">
+<label for="ct-topic">Topic</label>
+<select id="ct-topic" name="topic">
+<option>Plans and prices</option>
+<option>Group booking (10 or more)</option>
+<option>Sizes</option>
+<option>Changing or cancelling a booking</option>
+<option>Something else</option>
+</select>
+</div>
+<div class="ct-f">
+<label for="ct-ref">Booking number <small>(if you have one)</small></label>
+<input id="ct-ref" name="booking" type="text" autocomplete="off">
+</div>
+<div class="ct-f full">
+<label for="ct-msg">Message</label>
+<textarea id="ct-msg" name="message" required aria-describedby="ct-msg-e"></textarea>
+<p class="ct-err" id="ct-msg-e" hidden>Write your message.</p>
+</div>
+<div class="ct-send">
+<button type="submit" class="pp-btn">Send message</button>
+<p>(Mock) Messages are not sent yet.</p>
+</div>
+</form>
+<div class="ct-done" id="ct-done" role="status" tabindex="-1" hidden>
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M7.5 12.5l3 3 6-6.5"></path></svg>
+<h3 id="ct-done-h">Thank you.</h3>
+<p id="ct-done-p">(Mock) This is a mock, so your message was not sent.</p>
+<button type="button" class="pp-btn" id="ct-again">Write another message</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer style="flex-grow: 1; background: #16181d; color: #fff; display: flex; flex-direction: column; justify-content: center">
+<div style="box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div class="fbrand">
+<img src="images/logo-white.svg" alt="" width="52" height="52">
+<div><p class="n">Wakana Kimono Rental</p>
+<p class="a">VORT Asakusa Edodori 8F, 2-19-16 Kaminarimon, Taito-ku, Tokyo 111-0034</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px">
+<a href="#home" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Home</a>
+<a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Plans</a>
+<a href="https://lp.wakana-kimono.com/instagram" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Instagram</a>
+<a href="https://lp.wakana-kimono.com/maps" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Google Maps</a>
+<a href="#contact" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Contact</a>
+</div>
+</div>
+</footer>
 </div>
 
 
@@ -2353,6 +2394,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
 <a href="#first-time" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">First time</a>
 <a href="https://lp.wakana-kimono.com/instagram" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Instagram</a>
 <a href="https://lp.wakana-kimono.com/maps" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Google Maps</a>
+<a href="#contact" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Contact</a>
 </div>
 </div>
 </footer>
@@ -2974,6 +3016,7 @@ body[data-page="book"] .bookbar { display: none !important; }
 <a href="#first-time" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">First time</a>
 <a href="https://lp.wakana-kimono.com/instagram" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Instagram</a>
 <a href="https://lp.wakana-kimono.com/maps" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Google Maps</a>
+<a href="#contact" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Contact</a>
 </div>
 </div>
 </footer>
@@ -2990,7 +3033,6 @@ body[data-page="book"] .bookbar { display: none !important; }
 <a href="#availability">Availability<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#access">Access<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#faq">FAQ<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
-<a href="#contact">Contact<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 </nav>
 <div class="wk-menu-c">
 <a class="p" href="#book">Book now</a>
