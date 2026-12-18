@@ -2400,6 +2400,16 @@ body[data-page="plans"] .bookbar { display: none !important; }
   }
 
   $('pb-cta').addEventListener('click', function () { if ($('pb-cta').disabled) return; window.wkBookMode = 'plan'; location.hash = '#book'; });
+  /* a plan card elsewhere on the site (the Japanese home page) brings one person and their kimono into the builder */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-plan-pick]');
+    if (!a) return;
+    var who = a.getAttribute('data-plan-who'), t = a.getAttribute('data-plan-pick');
+    if (!(who in counts) || !KIMONO[t]) return;
+    if (!counts[who]) counts[who] = 1;
+    choice[who + '1'] = t; active = who + '1';
+    update();
+  });
   $('pb-review').addEventListener('click', function () {
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     $('pb-sum').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
