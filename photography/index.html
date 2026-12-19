@@ -531,22 +531,26 @@ fieldset.f{border:0;margin:0;padding:0}
   </div>
 </section>
 <style>
-.also{padding:56px 0;border-top:1px solid var(--line)}
-.also .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px}
-.also img{width:56px;height:56px;flex:none}
-.also .txt{flex:1 1 420px;display:flex;flex-direction:column;gap:6px}
-.also h2{font-size:30px;font-weight:600}
-.also p{font-size:15.5px;color:var(--muted);max-width:40em}
-@media (max-width:620px){.also{padding:44px 0}.also .btn{width:100%}}
+.also{padding:72px 0;border-top:1px solid var(--line)}
+.also .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+.also figure{margin:0}
+.also figure img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;border-radius:2px}
+.also .txt{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.also .crest{width:44px;height:44px}
+.also h2{font-size:clamp(28px,3vw,36px);font-weight:600}
+.also p{font-size:15.5px;color:var(--muted);max-width:36em}
+.also .btn{margin-top:10px}
+@media (max-width:780px){.also{padding:56px 0}.also .wrap{grid-template-columns:1fr;gap:28px}.also .btn{width:100%}}
 </style>
 <section class="also" aria-labelledby="also-title">
   <div class="wrap">
-    <img src="img/logo.png" width="56" height="56" alt="">
+    <figure><img src="img/kimono-rental.jpg" width="1100" height="825" loading="lazy" alt="Two friends in lace kimono rented from our shop, in front of a red temple building in Asakusa"></figure>
     <div class="txt">
+      <img class="crest" src="img/logo.png" width="44" height="44" alt="">
       <h2 id="also-title">We are a kimono rental store too</h2>
       <p>Rent a kimono or yukata at our shop in Asakusa, with dressing included, and spend the day exploring in it, with or without a photographer.</p>
+      <a class="btn ghost" href="../">Visit our kimono rental site<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h11v11"/><path d="M19 5 5 19"/></svg></a>
     </div>
-    <a class="btn ghost" href="../">Visit our kimono rental site<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h11v11"/><path d="M19 5 5 19"/></svg></a>
   </div>
 </section>
 </main>
