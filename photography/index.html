@@ -32,6 +32,12 @@ section{scroll-margin-top:84px}
 .frame{position:relative;display:block;padding:0 0 20px 20px}
 .frame::before{content:"";position:absolute;left:0;bottom:0;right:20px;top:20px;border:1px solid var(--matcha-strong)}
 .frame img{position:relative}
+.ph{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:16px;text-align:center;background:repeating-linear-gradient(135deg,#eef1e4 0 14px,#e5e9d8 14px 28px);border:1px dashed var(--matcha-strong);border-radius:2px;color:var(--accent)}
+.ph svg{width:40px;height:40px;margin-bottom:4px}
+.ph b{font:500 11px/1.4 var(--body);letter-spacing:.2em;text-transform:uppercase}
+.ph span{font:italic 500 17px/1.35 var(--display);color:var(--muted);max-width:20em}
+.ph{min-width:0}
+@media (max-width:520px){.ph span{font-size:15px}.ph svg{width:32px;height:32px}}
 .link-caps{align-self:flex-start;font:500 12px/1.4 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--leaf-deep);text-decoration:none;border-bottom:1px solid var(--matcha-strong);padding:8px 0 4px}
 .link-caps:hover{border-color:var(--leaf-deep)}
 :focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
@@ -82,15 +88,15 @@ section{scroll-margin-top:84px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
 .hero .note{font-size:14px;color:var(--muted)}
 .hero-photo{margin:0}
-.hero-photo img.main{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:52% 40%;border-radius:2px}
-.hero-photo .tate{position:absolute;left:44px;bottom:46px;writing-mode:vertical-rl;font:500 16px/1 var(--mincho);letter-spacing:.36em;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.45)}
+.hero-photo .main{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:52% 40%;border-radius:2px}
+.hero-photo .tate{position:absolute;left:44px;bottom:46px;writing-mode:vertical-rl;font:500 16px/1 var(--mincho);letter-spacing:.36em;color:var(--accent)}
 .hero-photo figcaption{font:italic 500 15.5px/1.4 var(--display);color:var(--muted);text-align:right;padding-top:12px}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:72px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
 .facts li{padding:24px 24px 26px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
 .facts li:first-child{border-left:0;padding-left:0}
 .facts b{font:600 22px/1.2 var(--display)} .facts span{font-size:14px;color:var(--muted);line-height:1.55}
 @media (max-width:900px){.hero{padding-top:36px}.hero .split{grid-template-columns:1fr;gap:32px}.hero-photo{order:-1}.facts{grid-template-columns:1fr 1fr;margin-top:48px}.facts li:nth-child(3){border-left:0;padding-left:0}.facts li:nth-child(n+3){border-top:1px solid var(--line)}}
-@media (max-width:620px){.hero-photo .tate{display:none}.hero-photo img.main{aspect-ratio:4/3}}
+@media (max-width:620px){.hero-photo .tate{display:none}.hero-photo .main{aspect-ratio:4/3}}
 @media (max-width:440px){.facts{grid-template-columns:1fr}.facts li{border-left:0;padding-left:0;border-top:1px solid var(--line)}.facts li:first-child{border-top:0}}
 </style>
 <main>
@@ -108,7 +114,7 @@ section{scroll-margin-top:84px}
     </div>
     <figure class="hero-photo">
       <span class="frame">
-        <img class="main" src="img/hero.jpg" width="1800" height="1013" alt="A couple in kimono look at each other under cherry blossoms, with Tokyo Skytree behind them">
+        <div class="ph main" role="img" aria-label="Photo to come: Guests with a Tokyo landmark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><b>Photo</b><span>Guests with a Tokyo landmark</span></div>
         <span class="tate" aria-hidden="true">東京の思い出を、一枚ずつ。</span>
       </span>
       <figcaption>By the Sumida River, cherry blossom season</figcaption>
@@ -129,8 +135,8 @@ section{scroll-margin-top:84px}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:64px 28px;grid-auto-flow:dense}
 .card{display:flex;flex-direction:column}
 .card.wide{grid-column:span 2}
-.card>img{width:100%;height:340px;object-fit:cover;border-radius:2px}
-.card.wide>img{flex:1 1 340px;min-height:340px}
+.card>.ph{width:100%;height:340px}
+.card.wide>.ph{flex:1 1 340px;min-height:340px}
 .card.wide .card-body{flex:none}
 .card-body{display:flex;flex-direction:column;gap:12px;padding:22px 0 0;flex:1}
 .tags{display:flex;flex-wrap:wrap;row-gap:2px;font:500 11.5px/1.6 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
@@ -150,7 +156,7 @@ section{scroll-margin-top:84px}
 .card.other .card-body{justify-content:center;gap:18px;flex:none;padding:0}
 .card.other .btn{align-self:stretch;padding:0 12px}
 @media (max-width:1020px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:620px){.cards{grid-template-columns:1fr;gap:52px}.card.wide{grid-column:auto}.card>img{height:auto;aspect-ratio:4/5}.card.wide>img{aspect-ratio:3/2;min-height:0;flex:none}.card.other{padding:36px 24px}}
+@media (max-width:620px){.cards{grid-template-columns:1fr;gap:52px}.card.wide{grid-column:auto}.card>.ph{height:auto;aspect-ratio:4/5}.card.wide>.ph{aspect-ratio:3/2;min-height:0;flex:none}.card.other{padding:36px 24px}}
 </style>
 <section id="examples">
   <div class="wrap">
@@ -162,7 +168,7 @@ section{scroll-margin-top:84px}
     <div class="cards">
 
       <article class="card wide">
-        <img src="img/family.jpg" width="1400" height="933" loading="lazy" style="object-position:50% 38%" alt="Three friends, two in kimono, laugh as they walk through a covered shopping street in Asakusa">
+        <div class="ph" role="img" aria-label="Photo to come: A family exploring Tokyo together"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><b>Photo</b><span>A family exploring Tokyo together</span></div>
         <div class="card-body">
           <ul class="tags"><li>Family of 8</li><li>Full day</li><li>Everyday clothes</li></ul>
           <h3>The whole family, a whole day in Tokyo</h3>
@@ -174,7 +180,7 @@ section{scroll-margin-top:84px}
       </article>
 
       <article class="card">
-        <img src="img/couple-tokyo.jpg" width="900" height="1350" loading="lazy" style="object-position:50% 22%" alt="A couple in kimono stand by the Sumida River with a bridge behind them">
+        <div class="ph" role="img" aria-label="Photo to come: A couple by the river in Tokyo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><b>Photo</b><span>A couple by the river in Tokyo</span></div>
         <div class="card-body">
           <ul class="tags"><li>Couple</li><li>Half day</li><li>Kimono optional</li></ul>
           <h3>A couple's half day around Tokyo</h3>
@@ -186,7 +192,7 @@ section{scroll-margin-top:84px}
       </article>
 
       <article class="card">
-        <img src="img/couple-asakusa.jpg" width="900" height="1350" loading="lazy" style="object-position:50% 30%" alt="A couple in kimono share dango sweets on a street in Asakusa">
+        <div class="ph" role="img" aria-label="Photo to come: A couple in kimono in Asakusa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><b>Photo</b><span>A couple in kimono in Asakusa</span></div>
         <div class="card-body">
           <ul class="tags"><li>Couple</li><li>2 hours</li><li>Kimono</li></ul>
           <h3>Asakusa in kimono, just the two of you</h3>
@@ -198,7 +204,7 @@ section{scroll-margin-top:84px}
       </article>
 
       <article class="card">
-        <img src="img/solo.jpg" width="900" height="1350" loading="lazy" style="object-position:60% 30%" alt="A woman in a blue floral yukata rinses her hands at a temple water basin">
+        <div class="ph" role="img" aria-label="Photo to come: A solo traveler at a temple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><b>Photo</b><span>A solo traveler at a temple</span></div>
         <div class="card-body">
           <ul class="tags"><li>Solo traveler</li><li>1 hour</li><li>Yukata or your clothes</li></ul>
           <h3>A portrait walk for one</h3>
@@ -210,7 +216,7 @@ section{scroll-margin-top:84px}
       </article>
 
       <article class="card wide">
-        <img src="img/friends.jpg" width="1400" height="933" loading="lazy" style="object-position:50% 45%" alt="Two friends in lace kimono sip drinks through straws outside a shop in Asakusa">
+        <div class="ph" role="img" aria-label="Photo to come: Friends sharing street food"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><b>Photo</b><span>Friends sharing street food</span></div>
         <div class="card-body">
           <ul class="tags"><li>2 to 5 friends</li><li>90 minutes</li><li>Kimono</li></ul>
           <h3>Friends, kimono and street food</h3>
@@ -222,7 +228,7 @@ section{scroll-margin-top:84px}
       </article>
 
       <article class="card">
-        <img src="img/work-p58.jpg" width="933" height="1400" loading="lazy" style="object-position:50% 20%" alt="Bright portrait of a young woman in a white sweater with embroidered lettering, by Akira Masubuchi">
+        <div class="ph" role="img" aria-label="Photo to come: A personal model portrait"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><b>Photo</b><span>A personal model portrait</span></div>
         <div class="card-body">
           <ul class="tags"><li>Just you</li><li>2 hours</li><li>Studio or street</li></ul>
           <h3>A personal model shoot</h3>
@@ -234,7 +240,7 @@ section{scroll-margin-top:84px}
       </article>
 
       <article class="card">
-        <img src="img/sakura.jpg" width="900" height="1350" loading="lazy" style="object-position:50% 62%" alt="Hands holding fallen cherry blossoms in front of a gold kimono and obi">
+        <div class="ph" role="img" aria-label="Photo to come: Cherry blossom season"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><b>Photo</b><span>Cherry blossom season</span></div>
         <div class="card-body">
           <ul class="tags"><li>Any group</li><li>1 hour</li><li>Late March to early April</li></ul>
           <h3>A cherry blossom session</h3>
@@ -246,7 +252,7 @@ section{scroll-margin-top:84px}
       </article>
 
       <article class="card wide">
-        <img src="img/evening.jpg" width="1400" height="933" loading="lazy" style="object-position:60% 60%" alt="Paper lanterns float down the Sumida River at night beside a lit bridge">
+        <div class="ph" role="img" aria-label="Photo to come: Evening by the Sumida River"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><b>Photo</b><span>Evening by the Sumida River</span></div>
         <div class="card-body">
           <ul class="tags"><li>Couple</li><li>1 hour at dusk</li><li>Dress as you like</li></ul>
           <h3>An evening by the Sumida River</h3>
@@ -272,9 +278,9 @@ section{scroll-margin-top:84px}
 <style>
 #kimono{padding:104px 0;background:var(--tint)}
 #kimono .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:72px;align-items:center}
-.kimono-photos{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0}
-.kimono-photos img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:2px}
-.kimono-photos img:last-of-type{margin-top:56px}
+.kimono-photos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:0}
+.kimono-photos .ph{width:100%;aspect-ratio:3/4}
+.kimono-photos .ph+.ph{margin-top:56px}
 .kimono-photos figcaption{grid-column:1/-1;font:italic 500 15.5px/1.4 var(--display);color:var(--muted)}
 #kimono .head{margin-bottom:30px}
 .points{border-top:1px solid var(--ink)}
@@ -287,8 +293,8 @@ section{scroll-margin-top:84px}
 <section id="kimono">
   <div class="wrap">
     <figure class="kimono-photos">
-      <img src="img/dressing.jpg" width="1400" height="933" loading="lazy" style="object-position:58% 50%" alt="A dresser ties the obi cord on a pale pink kimono inside our kimono shop">
-      <img src="img/model.jpg" width="900" height="1350" loading="lazy" style="object-position:50% 20%" alt="A woman in a white and blue furisode kimono with a gold obi">
+      <div class="ph" role="img" aria-label="Photo to come: Our dresser putting on a kimono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><b>Photo</b><span>Our dresser putting on a kimono</span></div>
+      <div class="ph" role="img" aria-label="Photo to come: A guest dressed in kimono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><b>Photo</b><span>A guest dressed in kimono</span></div>
       <figcaption>Dressed in our shop in Asakusa, then out for the shoot</figcaption>
     </figure>
     <div class="copy">
@@ -534,7 +540,7 @@ fieldset.f{border:0;margin:0;padding:0}
 .also{padding:72px 0;border-top:1px solid var(--line)}
 .also .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
 .also figure{margin:0}
-.also figure img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%;border-radius:2px}
+.also figure .ph{width:100%;aspect-ratio:4/3}
 .also .txt{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .also .crest{width:44px;height:44px}
 .also h2{font-size:clamp(28px,3vw,36px);font-weight:600}
@@ -544,7 +550,7 @@ fieldset.f{border:0;margin:0;padding:0}
 </style>
 <section class="also" aria-labelledby="also-title">
   <div class="wrap">
-    <figure><img src="img/kimono-rental.jpg" width="1100" height="825" loading="lazy" alt="Two friends in lace kimono rented from our shop, in front of a red temple building in Asakusa"></figure>
+    <figure><div class="ph" role="img" aria-label="Photo to come: Guests in kimono rented from our shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-8 8"/></svg><b>Photo</b><span>Guests in kimono rented from our shop</span></div></figure>
     <div class="txt">
       <img class="crest" src="img/logo.png" width="44" height="44" alt="">
       <h2 id="also-title">We are a kimono rental store too</h2>
