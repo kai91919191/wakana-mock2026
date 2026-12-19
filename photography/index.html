@@ -530,6 +530,25 @@ fieldset.f{border:0;margin:0;padding:0}
     </form>
   </div>
 </section>
+<style>
+.also{padding:56px 0;border-top:1px solid var(--line)}
+.also .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px}
+.also img{width:56px;height:56px;flex:none}
+.also .txt{flex:1 1 420px;display:flex;flex-direction:column;gap:6px}
+.also h2{font-size:30px;font-weight:600}
+.also p{font-size:15.5px;color:var(--muted);max-width:40em}
+@media (max-width:620px){.also{padding:44px 0}.also .btn{width:100%}}
+</style>
+<section class="also" aria-labelledby="also-title">
+  <div class="wrap">
+    <img src="img/logo.png" width="56" height="56" alt="">
+    <div class="txt">
+      <h2 id="also-title">We are a kimono rental store too</h2>
+      <p>Rent a kimono or yukata at our shop in Asakusa, with dressing included, and spend the day exploring in it, with or without a photographer.</p>
+    </div>
+    <a class="btn ghost" href="../">Visit our kimono rental site<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h11v11"/><path d="M19 5 5 19"/></svg></a>
+  </div>
+</section>
 </main>
 
 <style>
@@ -557,6 +576,7 @@ footer .fine{flex-basis:100%;font-size:13px;color:#b5bc9c;border-top:1px solid r
       <a href="#gallery">Recent photos</a>
       <a href="#faq">FAQ</a>
       <a href="#quote">Get a quote</a>
+      <a href="../">Kimono rental</a>
     </nav>
     <p class="fine">Photography by Akira Masubuchi and the Wakana team. © 2026 Wakana Photography.</p>
   </div>
