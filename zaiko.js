@@ -1,6 +1,6 @@
 /* Kimono stock list (#kimonos). Shared by all languages; the words come from window.WKZ in each page.
    Each item is [picture name, colour, pattern], taken from the stock sheet "着物在庫管理_写真入り" (着物台帳).
-   The picture is images/zaiko/<name>.webp and the number shown is the digits of the name
+   The picture is images/zaiko/<name>.webp (images/zaiko/large/ for the enlarged view) and the number shown is the digits of the name
    ("1423" and "1423b" are two kimono that carry the same number tag). */
 (function () {
 var ITEMS = [
@@ -118,7 +118,9 @@ list.addEventListener('click', function (e) {
   if (e.target.closest('[data-zk-reset]')) { pick(-1); pat.value = ''; draw(); return; }
   var b = e.target.closest('.zk-k'); if (!b) return;
   var it = ITEMS.filter(function (x) { return x[0] === b.getAttribute('data-k'); })[0];
-  $('zk-dlg-img').src = T.base + 'images/zaiko/' + it[0] + '.webp';
+  /* the list's picture shows at once, and the large one covers it when it arrives */
+  $('zk-dlg-img').style.backgroundImage = 'url("' + T.base + 'images/zaiko/' + it[0] + '.webp")';
+  $('zk-dlg-img').src = T.base + 'images/zaiko/large/' + it[0] + '.webp';
   $('zk-dlg-no').textContent = f(T.no, no(it[0]));
   $('zk-dlg-k').textContent = T.colors[it[1]] + ' / ' + T.pats[it[2]];
   dlg.showModal();
