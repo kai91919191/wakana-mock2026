@@ -226,6 +226,41 @@ html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
   .ct-form { grid-template-columns: minmax(0, 1fr); padding: 20px; }
   .ct-done { padding: 22px; }
 }
+/* contact form: group booking fields, shown when the topic is a group booking */
+.ct-grp { grid-column: 1 / -1; min-width: 0; word-break: auto-phrase; margin: 0; padding: 20px; border: 1.5px solid #CDD1BE; border-radius: 16px; background: #fff; }
+.ct-grp[hidden] { display: none; }
+.ct-grp legend { float: left; width: 100%; margin: 0 0 4px; padding: 0; font-size: 19px; font-weight: 600; line-height: 1.3; }
+.ct-grp-lead { clear: both; margin: 0 0 18px; font-size: 14.5px; line-height: 1.5; color: #5d6269; }
+.ct-grp-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+.ct-grp .ct-f[hidden], .ct-grp .ct-hint[hidden], .ct-warn[hidden] { display: none; }
+.ct-lab { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.ct-req, .ct-opt { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.5; vertical-align: 2px; white-space: nowrap; }
+.ct-req { background: #5A7410; color: #fff; }
+.ct-opt { border: 1px solid #CDD1BE; color: #5d6269; font-weight: 500; }
+.ct-grp-lead .ct-req { margin: 0 3px; }
+.ct-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ct-mini { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 14px; line-height: 1.3; color: #474b52; }
+.ct-count { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 10px; align-items: end; }
+.ct-num { display: flex; align-items: center; gap: 6px; }
+.ct-num input { flex: 1; min-width: 0; }
+.ct-num i { font-style: normal; font-size: 15px; color: #474b52; }
+.ct-total { margin: 0; min-height: 52px; display: flex; align-items: center; gap: 4px; padding: 0 2px 0 8px; font-size: 15px; color: #474b52; white-space: nowrap; }
+.ct-total b { font-size: 22px; font-weight: 600; color: #16181d; }
+.ct-hint { margin: 0; font-size: 14px; line-height: 1.45; color: #5d6269; }
+.ct-choice { display: flex; flex-wrap: wrap; gap: 8px; }
+.ct-choice label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid #CDD1BE; border-radius: 999px; background: #fff; font-size: 15.5px; line-height: 1.3; cursor: pointer; }
+.ct-f .ct-choice input { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; padding: 0; border: 0; opacity: 0; }
+.ct-choice label:has(input:checked) { border-color: #5A7410; background: #EEF3C9; font-weight: 600; }
+.ct-choice label:has(input:focus-visible) { outline: 2px solid #5A7410; outline-offset: 2px; }
+.ct-choice.bad label { border-color: #A2321F; }
+.ct-link { padding: 0; border: 0; background: none; color: #16181d; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.ct-warn { margin: 0; padding: 10px 12px; border-radius: 10px; background: #FBEEE2; color: #7a3b12; font-size: 14.5px; line-height: 1.5; }
+@media (max-width: 640px) {
+  .ct-grp { padding: 16px; }
+  .ct-grp-in { grid-template-columns: minmax(0, 1fr); }
+  .ct-count { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ct-total { grid-column: 1 / -1; min-height: 0; padding: 0; }
+}
 /* home: the small third way in, for groups */
 .gbar { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 18px 14px 14px; border-radius: 18px; background: #16181d; color: #fff; text-decoration: none; }
 .gbar:hover { color: #fff; }
@@ -537,7 +572,7 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 }
 </style>
 <div class="jpp"><div class="jpp-head"><h2 id="plan-list">プランを選ぶ</h2><p class="jpp-from"><span>1名様</span><b>¥3,980</b><span>〜</span></p></div><ul class="jpp-facts"><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"></path></svg>着付け込み</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"></path></svg>着物・帯・草履・バッグ付き</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"></path></svg>手ぶらでOK</li><li><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"></path></svg>所要時間 約1時間</li></ul><div class="jpp-cat"><div class="jpp-cat-h"><h3>女性</h3><p>基本料金 ¥3,980（着付け込み）に、お着物ごとの料金をプラス。</p></div><ul class="jpp-grid"><li><a class="jpp-card" href="#plans" data-plan-who="aw" data-plan-pick="komon"><span class="pb-ph" aria-hidden="true"><svg width="40" height="50" viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="10" r="7"></circle><path d="M7 54l3.5-27c1-5.5 5.5-8.5 11.5-8.5s10.5 3 11.5 8.5L37 54"></path><path d="M16 19l6 12 6-12"></path><path d="M11 35h22"></path></svg><small>写真（仮）</small><em>小紋</em></span><b class="jpp-n">小紋</b><span class="jpp-p">+¥0</span><span class="jpp-t">合計 ¥3,980</span><span class="jpp-d">普段着の着物。軽くて歩きやすい</span><span class="jpp-go"><span class="l">このプランで</span>選ぶ<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"></path></svg></span></a></li><li><a class="jpp-card" href="#plans" data-plan-who="aw" data-plan-pick="yukata"><span class="pb-ph" aria-hidden="true"><svg width="40" height="50" viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="10" r="7"></circle><path d="M7 54l3.5-27c1-5.5 5.5-8.5 11.5-8.5s10.5 3 11.5 8.5L37 54"></path><path d="M16 19l6 12 6-12"></path><path d="M11 35h22"></path></svg><small>写真（仮）</small><em>浴衣</em></span><b class="jpp-n">浴衣</b><span class="jpp-p">+¥0</span><span class="jpp-t">合計 ¥3,980</span><span class="jpp-d">夏向けの軽い木綿の着物</span><span class="jpp-go"><span class="l">このプランで</span>選ぶ<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"></path></svg></span></a></li><li><a class="jpp-card" href="#plans" data-plan-who="aw" data-plan-pick="lace"><span class="pb-ph" aria-hidden="true"><svg width="40" height="50" viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="10" r="7"></circle><path d="M7 54l3.5-27c1-5.5 5.5-8.5 11.5-8.5s10.5 3 11.5 8.5L37 54"></path><path d="M16 19l6 12 6-12"></path><path d="M11 35h22"></path></svg><small>写真（仮）</small><em>レース着物</em></span><b class="jpp-n">レース着物</b><span class="jpp-p">+¥1,000</span><span class="jpp-t">合計 ¥4,980</span><span class="jpp-d">レースを重ねた、やわらかな印象</span><span class="jpp-go"><span class="l">このプランで</span>選ぶ<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"></path></svg></span></a></li><li><a class="jpp-card" href="#plans" data-plan-who="aw" data-plan-pick="silk"><span class="pb-ph" aria-hidden="true"><svg width="40" height="50" viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="10" r="7"></circle><path d="M7 54l3.5-27c1-5.5 5.5-8.5 11.5-8.5s10.5 3 11.5 8.5L37 54"></path><path d="M16 19l6 12 6-12"></path><path d="M11 35h22"></path></svg><small>写真（仮）</small><em>正絹</em></span><b class="jpp-n">正絹</b><span class="jpp-p">+¥3,000</span><span class="jpp-t">合計 ¥6,980</span><span class="jpp-d">絹100%。深みのある光沢</span><span class="jpp-go"><span class="l">このプランで</span>選ぶ<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"></path></svg></span></a></li><li><a class="jpp-card" href="#plans" data-plan-who="aw" data-plan-pick="hakama"><span class="pb-ph" aria-hidden="true"><svg width="40" height="50" viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="10" r="7"></circle><path d="M7 54l3.5-27c1-5.5 5.5-8.5 11.5-8.5s10.5 3 11.5 8.5L37 54"></path><path d="M16 19l6 12 6-12"></path><path d="M11 35h22"></path></svg><small>写真（仮）</small><em>袴</em></span><b class="jpp-n">袴</b><span class="jpp-p">+¥4,000</span><span class="jpp-t">合計 ¥7,980</span><span class="jpp-d">着物に袴を合わせた装い</span><span class="jpp-go"><span class="l">このプランで</span>選ぶ<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"></path></svg></span></a></li><li><a class="jpp-card" href="#plans" data-plan-who="aw" data-plan-pick="furisode"><span class="pb-ph" aria-hidden="true"><svg width="40" height="50" viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="10" r="7"></circle><path d="M7 54l3.5-27c1-5.5 5.5-8.5 11.5-8.5s10.5 3 11.5 8.5L37 54"></path><path d="M16 19l6 12 6-12"></path><path d="M11 35h22"></path></svg><small>写真（仮）</small><em>振袖</em></span><b class="jpp-n">振袖</b><span class="jpp-p">+¥6,000</span><span class="jpp-t">合計 ¥9,980</span><span class="jpp-d">長い袖の、華やかな一着</span><span class="jpp-go"><span class="l">このプランで</span>選ぶ<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"></path></svg></span></a></li></ul><p class="jpp-ex"><span class="jpp-ex-h">組み合わせ例（合計）</span><span class="x">小紋＋ヘアセット<b>¥5,980</b></span><span class="x">レース着物＋ヘアセット＋小物使い放題<b>¥7,980</b></span><span class="x">振袖＋ヘアセット＋メイク<b>¥16,980</b></span></p></div><div class="jpp-cat"><div class="jpp-cat-h"><h3>男性</h3><p>基本料金 ¥3,980（着付け込み）に、お着物ごとの料金をプラス。</p></div><ul class="jpp-grid"><li><a class="jpp-card" href="#plans" data-plan-who="am" data-plan-pick="mens"><span class="pb-ph" aria-hidden="true"><svg width="40" height="50" viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="10" r="7"></circle><path d="M7 54l3.5-27c1-5.5 5.5-8.5 11.5-8.5s10.5 3 11.5 8.5L37 54"></path><path d="M16 19l6 12 6-12"></path><path d="M11 35h22"></path></svg><small>写真（仮）</small><em>男性用着物</em></span><b class="jpp-n">男性用着物</b><span class="jpp-p">+¥0</span><span class="jpp-t">合計 ¥3,980</span><span class="jpp-d">落ち着いた色の定番</span><span class="jpp-go"><span class="l">このプランで</span>選ぶ<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"></path></svg></span></a></li><li><a class="jpp-card" href="#plans" data-plan-who="am" data-plan-pick="yukata"><span class="pb-ph" aria-hidden="true"><svg width="40" height="50" viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="10" r="7"></circle><path d="M7 54l3.5-27c1-5.5 5.5-8.5 11.5-8.5s10.5 3 11.5 8.5L37 54"></path><path d="M16 19l6 12 6-12"></path><path d="M11 35h22"></path></svg><small>写真（仮）</small><em>浴衣</em></span><b class="jpp-n">浴衣</b><span class="jpp-p">+¥0</span><span class="jpp-t">合計 ¥3,980</span><span class="jpp-d">夏向けの軽い木綿の着物</span><span class="jpp-go"><span class="l">このプランで</span>選ぶ<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"></path></svg></span></a></li><li><a class="jpp-card" href="#plans" data-plan-who="am" data-plan-pick="hakama"><span class="pb-ph" aria-hidden="true"><svg width="40" height="50" viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="10" r="7"></circle><path d="M7 54l3.5-27c1-5.5 5.5-8.5 11.5-8.5s10.5 3 11.5 8.5L37 54"></path><path d="M16 19l6 12 6-12"></path><path d="M11 35h22"></path></svg><small>写真（仮）</small><em>袴</em></span><b class="jpp-n">袴</b><span class="jpp-p">+¥4,000</span><span class="jpp-t">合計 ¥7,980</span><span class="jpp-d">着物に袴を合わせた、きちんとした装い</span><span class="jpp-go"><span class="l">このプランで</span>選ぶ<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"></path></svg></span></a></li></ul><p class="jpp-ex"><span class="jpp-ex-h">組み合わせ例（合計）</span><span class="x">男性用着物<b>¥3,980</b></span><span class="x">カップル（小紋＋男性用着物）<b>¥7,960</b></span><span class="x">カップル（小紋＋男性用着物）＋スタジオ撮影<b>¥10,960</b></span></p></div><div class="jpp-cat"><div class="jpp-cat-h"><h3>お子様</h3><p>身長150cm未満。基本料金 ¥3,980に、お着物ごとの料金をプラス。</p></div><ul class="jpp-grid"><li><a class="jpp-card" href="#plans" data-plan-who="cw" data-plan-pick="kidsK"><span class="pb-ph" aria-hidden="true"><svg width="40" height="50" viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="10" r="7"></circle><path d="M7 54l3.5-27c1-5.5 5.5-8.5 11.5-8.5s10.5 3 11.5 8.5L37 54"></path><path d="M16 19l6 12 6-12"></path><path d="M11 35h22"></path></svg><small>写真（仮）</small><em>着物（女の子）</em></span><b class="jpp-n">着物（女の子）</b><span class="jpp-p">+¥0</span><span class="jpp-t">合計 ¥3,980</span><span class="jpp-d">女の子サイズの着物</span><span class="jpp-go"><span class="l">このプランで</span>選ぶ<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"></path></svg></span></a></li><li><a class="jpp-card" href="#plans" data-plan-who="cm" data-plan-pick="boyK"><span class="pb-ph" aria-hidden="true"><svg width="40" height="50" viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="10" r="7"></circle><path d="M7 54l3.5-27c1-5.5 5.5-8.5 11.5-8.5s10.5 3 11.5 8.5L37 54"></path><path d="M16 19l6 12 6-12"></path><path d="M11 35h22"></path></svg><small>写真（仮）</small><em>着物（男の子）</em></span><b class="jpp-n">着物（男の子）</b><span class="jpp-p">+¥0</span><span class="jpp-t">合計 ¥3,980</span><span class="jpp-d">男の子サイズの着物</span><span class="jpp-go"><span class="l">このプランで</span>選ぶ<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"></path></svg></span></a></li><li><a class="jpp-card" href="#plans" data-plan-who="cm" data-plan-pick="boyY"><span class="pb-ph" aria-hidden="true"><svg width="40" height="50" viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="10" r="7"></circle><path d="M7 54l3.5-27c1-5.5 5.5-8.5 11.5-8.5s10.5 3 11.5 8.5L37 54"></path><path d="M16 19l6 12 6-12"></path><path d="M11 35h22"></path></svg><small>写真（仮）</small><em>浴衣（男の子）</em></span><b class="jpp-n">浴衣（男の子）</b><span class="jpp-p">+¥0</span><span class="jpp-t">合計 ¥3,980</span><span class="jpp-d">男の子サイズの浴衣</span><span class="jpp-go"><span class="l">このプランで</span>選ぶ<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"></path></svg></span></a></li><li><a class="jpp-card" href="#plans" data-plan-who="cm" data-plan-pick="kidsH"><span class="pb-ph" aria-hidden="true"><svg width="40" height="50" viewBox="0 0 44 56" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="10" r="7"></circle><path d="M7 54l3.5-27c1-5.5 5.5-8.5 11.5-8.5s10.5 3 11.5 8.5L37 54"></path><path d="M16 19l6 12 6-12"></path><path d="M11 35h22"></path></svg><small>写真（仮）</small><em>袴（男の子）</em></span><b class="jpp-n">袴（男の子）</b><span class="jpp-p">+¥8,000</span><span class="jpp-t">合計 ¥11,980</span><span class="jpp-d">袴付きのきちんとした装い</span><span class="jpp-go"><span class="l">このプランで</span>選ぶ<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"></path></svg></span></a></li></ul></div><div class="jpp-cat"><div class="jpp-cat-h"><h3>オプション</h3><p>ご予約時に追加できます。料金は1名様あたりです。</p></div><ul class="jpp-opts"><li class="jpp-opt"><img src="../images/st-hair.jpg" alt="" width="64" height="64" loading="lazy"><span class="t"><b>ヘアセット</b><span>着物に合わせてセット。髪型は当日スタッフと選べます。</span></span><span class="p"><b>¥2,000</b><span class="jpp-tag">女性・女の子</span></span></li><li class="jpp-opt"><img src="../images/st-makeup.jpg" alt="" width="64" height="64" loading="lazy"><span class="t"><b>メイク</b><span>店内でスタッフが仕上げるナチュラルメイク。</span></span><span class="p"><b>¥5,000</b><span class="jpp-tag">女性・女の子</span></span></li><li class="jpp-opt"><img src="../images/g11.jpg" alt="" width="64" height="64" loading="lazy"><span class="t"><b>小物使い放題</b><span>バッグ・髪飾り・帯締め・帯揚げ・伊達衿を自由に。</span></span><span class="p"><b>¥1,000</b><span class="jpp-tag">女性・女の子</span></span></li><li class="jpp-opt"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z"></path><path d="M8.8 12l2.2 2.2 4.2-4.4" stroke-linecap="round"></path></svg></span><span class="t"><b>着物保険</b><span>食事や散策中の汚れも安心。グループ全員で加入します。</span></span><span class="p"><b>¥500</b><span class="jpp-tag rec">おすすめ</span></span></li><li class="jpp-opt"><img src="../images/studio-sample.jpg" alt="" width="64" height="64" loading="lazy"><span class="t"><b>写真撮影</b><span>店内スタジオ撮影から、カメラマン同行の撮影まで。<a href="#photo-plan">フォトプランを見る</a></span></span><span class="p"><b>¥3,000〜</b><span class="jpp-tag">1グループ</span></span></li></ul></div><div class="jpp-foot"><a class="jpp-cta" href="#plans">プランを組み立てて予約する</a><div class="jpp-help"><span class="ic"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5L5.5 4h13L20 9.5"></path><path d="M5 9.5V20h14V9.5"></path><path d="M4 9.5h16"></path><path d="M10 20v-5h4v5"></path></svg></span><p><b>迷ったら「お店で決める」でもOK</b><span>ご来店後に、スタッフと一緒に着物を選べます。</span></p><a class="jpp-help-go" href="#first-time">はじめての方へ<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8 6 12.5"></path></svg></a></div></div></div>
-<a class="gbar" href="https://wakana-kimono.com/contact/">
+<a class="gbar" href="#contact" data-ct-group>
 <span class="gbar-n" aria-hidden="true">10<i>+</i></span>
 <span class="gbar-t"><b>10名様以上のグループですか？</b><span>ツアー、学校、企業のお客様へ。専用のスタッフとお時間を確保します。</span></span>
 <span class="gbar-go">団体予約<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span>
@@ -845,7 +880,7 @@ Googleマップで開く</a>
 <details class="faq-i"><summary>荷物やスーツケースを預けることはできますか？<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>着物レンタルご利用のお客様は手荷物やスーツケースのお預かりも可能です。貴重品はご自身での管理をお願いします。</p></div></details>
 <details class="faq-i"><summary>カードは使えますか？<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>各種クレジットカードがご利用いただけます。</p></div></details>
 <details class="faq-i"><summary>予約のキャンセルや変更はできますか？<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>キャンセルはご予約日3日前の23:59まで無料です。</p><p>ご予約の変更は、一度キャンセルのうえ再度ご予約をお願いいたします。無料キャンセル期間を過ぎてからのご変更は、<a href="#contact">お問い合わせフォーム</a>よりご連絡ください。</p></div></details>
-<details class="faq-i"><summary>団体での利用は可能ですか？<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p><a href="#contact">お問い合わせフォーム</a>からご連絡ください。</p></div></details>
+<details class="faq-i"><summary>団体での利用は可能ですか？<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p><a href="#contact" data-ct-group>お問い合わせフォーム</a>からご連絡ください。</p></div></details>
 <details class="faq-i"><summary>駐車場はありますか？<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>専用駐車場はございませんので近くのコインパーキングをご利用ください。</p></div></details>
 </div>
 </div>
@@ -1278,7 +1313,7 @@ Googleマップで開く</a>
 <p class="pp-lead">プラン、サイズ、団体などについてご質問はありますか？メッセージをお送りください。メールでご返信します。</p>
 <ul class="ct-notes">
 <li><b>ご予約ですか？</b>オンラインですぐにご予約いただけます。 <a href="#plans">プランを選ぶ</a></li>
-<li><b>10名様以上でお越しですか？</b>件名で「団体予約」を選び、ご希望の日付をお知らせください。</li>
+<li><b>10名様以上でお越しですか？</b>件名で「団体予約」を選ぶと、お伺いしたい項目が表示されます。</li>
 </ul>
 </div>
 <div>
@@ -1307,8 +1342,63 @@ Googleマップで開く</a>
 <label for="ct-ref">予約番号 <small>（お持ちの場合）</small></label>
 <input id="ct-ref" name="booking" type="text" autocomplete="off">
 </div>
+<fieldset class="ct-grp" id="ct-grp" hidden>
+<legend>団体予約の内容</legend>
+<p class="ct-grp-lead"><span class="ct-req">必須</span>の項目はかならずご記入ください。そのほかは、わかる範囲でかまいません。</p>
+<div class="ct-grp-in">
+<div class="ct-f">
+<label for="ct-g-date">ご希望の日付<span class="ct-req">必須</span></label>
+<input id="ct-g-date" name="group_date" type="date" aria-required="true" aria-describedby="ct-g-date-e">
+<p class="ct-err" id="ct-g-date-e" hidden>日付を選んでください。</p>
+</div>
+<div class="ct-f">
+<span class="ct-lab">時間<span class="ct-req">必須</span></span>
+<div class="ct-pair">
+<label class="ct-mini"><span>出発（着付け後）</span><input id="ct-g-out" name="group_leave" type="time" step="900" aria-required="true" aria-describedby="ct-g-time-e"></label>
+<label class="ct-mini"><span>返却</span><input id="ct-g-back" name="group_return" type="time" step="900" aria-required="true" aria-describedby="ct-g-time-e"></label>
+</div>
+<p class="ct-hint">着付けは約1時間です。ご返却は17:30までです。</p>
+<p class="ct-err" id="ct-g-time-e" hidden>出発と返却の時間を入力してください。</p>
+</div>
 <div class="ct-f full">
-<label for="ct-msg">メッセージ</label>
+<span class="ct-lab">人数・男女比<span class="ct-req">必須</span></span>
+<div class="ct-count">
+<label class="ct-mini"><span>女性</span><span class="ct-num"><input id="ct-g-w" name="group_women" type="number" min="0" max="999" inputmode="numeric" aria-describedby="ct-g-count-e"><i>名</i></span></label>
+<label class="ct-mini"><span>男性</span><span class="ct-num"><input id="ct-g-m" name="group_men" type="number" min="0" max="999" inputmode="numeric" aria-describedby="ct-g-count-e"><i>名</i></span></label>
+<label class="ct-mini"><span>お子様</span><span class="ct-num"><input id="ct-g-c" name="group_children" type="number" min="0" max="999" inputmode="numeric" aria-describedby="ct-g-count-e"><i>名</i></span></label>
+<p class="ct-total" aria-live="polite">合計 <b id="ct-g-sum">0</b> 名</p>
+</div>
+<p class="ct-hint">お子様は身長150cm未満の方です。</p>
+<p class="ct-hint" id="ct-g-few" hidden>10名様未満の場合は、オンラインでもご予約いただけます。</p>
+<p class="ct-err" id="ct-g-count-e" hidden>人数を入力してください。</p>
+</div>
+<div class="ct-f full" id="ct-g-kids" hidden>
+<label for="ct-g-kidh">お子様の身長<span class="ct-opt">任意</span></label>
+<input id="ct-g-kidh" name="group_children_height" type="text" placeholder="例：110cm、125cm">
+</div>
+<div class="ct-f">
+<span class="ct-lab" id="ct-g-hair-l">ヘアセット（女性・女の子）<span class="ct-req">必須</span></span>
+<div class="ct-choice" id="ct-g-hair" role="radiogroup" aria-labelledby="ct-g-hair-l" aria-describedby="ct-g-hair-e"><label><input type="radio" name="group_hair" value="yes"><span>あり</span></label><label><input type="radio" name="group_hair" value="no"><span>なし</span></label></div>
+<p class="ct-err" id="ct-g-hair-e" hidden>ヘアセットのあり・なしを選んでください。</p>
+</div>
+<div class="ct-f" id="ct-g-orn" hidden>
+<span class="ct-lab" id="ct-g-orn-l">髪飾り<span class="ct-opt">任意</span></span>
+<div class="ct-choice" role="radiogroup" aria-labelledby="ct-g-orn-l"><label><input type="radio" name="group_ornament" value="yes"><span>つける</span></label><label><input type="radio" name="group_ornament" value="no"><span>つけない</span></label></div>
+</div>
+<div class="ct-f full">
+<span class="ct-lab" id="ct-g-kim-l">着物の種類<span class="ct-opt">任意・複数選択可</span></span>
+<div class="ct-choice" role="group" aria-labelledby="ct-g-kim-l"><label><input type="checkbox" name="group_kimono" value="komon"><span>小紋</span></label><label><input type="checkbox" name="group_kimono" value="yukata"><span>浴衣</span></label><label><input type="checkbox" name="group_kimono" value="lace"><span>レース着物</span></label><label><input type="checkbox" name="group_kimono" value="silk"><span>正絹</span></label><label><input type="checkbox" name="group_kimono" value="hakama"><span>袴</span></label><label><input type="checkbox" name="group_kimono" value="furisode"><span>振袖</span></label><label><input type="checkbox" name="group_kimono" value="mens"><span>男性用着物</span></label><label><input type="checkbox" name="group_kimono" value="shop"><span>お店で決める</span></label></div>
+</div>
+<div class="ct-f full">
+<span class="ct-lab" id="ct-g-big-l">サイズガイドより大きいサイズの方はいますか？<span class="ct-opt">任意</span></span>
+<p class="ct-hint">ご用意している最大サイズは5Lです（女性：身長180cm・ヒップ125cm未満、男性：身長195cm・ヒップ115cm未満）。 <button type="button" class="ct-link" data-size-open aria-haspopup="dialog">サイズガイドを見る</button></p>
+<div class="ct-choice" role="radiogroup" aria-labelledby="ct-g-big-l"><label><input type="radio" name="group_big" value="no"><span>いない</span></label><label><input type="radio" name="group_big" value="yes"><span>いる</span></label><label><input type="radio" name="group_big" value="unknown"><span>わからない</span></label></div>
+<p class="ct-warn" id="ct-g-big" hidden>サイズガイドより大きい方は、ご用意が難しい場合があります。該当する方の身長とヒップサイズを、メッセージ欄でお知らせください。</p>
+</div>
+</div>
+</fieldset>
+<div class="ct-f full">
+<label for="ct-msg">メッセージ <small id="ct-msg-opt" hidden>（任意）</small></label>
 <textarea id="ct-msg" name="message" required aria-describedby="ct-msg-e"></textarea>
 <p class="ct-err" id="ct-msg-e" hidden>メッセージを入力してください。</p>
 </div>
@@ -1694,8 +1784,8 @@ body[data-page="plans"] .bookbar { display: none !important; }
 <p class="pb-fine"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.8" r="0.6" fill="currentColor"></circle></svg><span>着物はサイズが決まっているため、身長やヒップサイズによっては合わない場合があります。 <button type="button" class="pb-textlink" data-size-open aria-haspopup="dialog">サイズガイド</button></span></p>
 <p class="pb-count" id="pb-count" aria-live="polite"></p>
 <div class="pb-group" id="pb-group" hidden>
-<p><b>10名様以上ですか？</b>団体のお客様は、十分なスタッフと時間を確保するため、メインサイトからご予約ください。</p>
-<div><a class="pb-btn" id="pb-groupbtn" href="https://wakana-kimono.com/contact/">団体で予約</a></div>
+<p><b>10名様以上ですか？</b>団体のお客様は、十分なスタッフと時間を確保するため、お問い合わせフォームからご連絡ください。</p>
+<div><a class="pb-btn" id="pb-groupbtn" href="#contact" data-ct-group>団体で予約</a></div>
 </div>
 </div>
 </div>
@@ -2660,8 +2750,8 @@ body[data-page="book"] .bookbar { display: none !important; }
 </div>
 <p class="pb-count" id="bk-count" aria-live="polite"></p>
 <div class="pb-group" id="bk-group" hidden>
-<p><b>10名様以上ですか？</b>団体のお客様は、十分なスタッフと時間を確保するため、メインサイトからご予約ください。</p>
-<div><a class="pb-btn" id="bk-groupbtn" href="https://wakana-kimono.com/contact/">団体で予約</a></div>
+<p><b>10名様以上ですか？</b>団体のお客様は、十分なスタッフと時間を確保するため、お問い合わせフォームからご連絡ください。</p>
+<div><a class="pb-btn" id="bk-groupbtn" href="#contact" data-ct-group>団体で予約</a></div>
 </div>
 <p class="pb-fine"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.8" r="0.6" fill="currentColor"></circle></svg><span>着物はサイズが決まっているため、身長やヒップサイズによっては合わない場合があります。 <button type="button" class="pb-textlink" data-size-open aria-haspopup="dialog">サイズガイド</button></span></p>
 </div>
@@ -3308,6 +3398,56 @@ body[data-page="book"] .bookbar { display: none !important; }
 </script>
 
 <script>
+/* contact form: group booking fields. They show when the topic is a group booking;
+   the group buttons around the site (data-ct-group) open the form with that topic chosen. */
+(function () {
+  var sel = document.getElementById('ct-topic'), box = document.getElementById('ct-grp');
+  if (!sel || !box) return;
+  var GI = 1;  /* position of the group booking option in the topic list */
+  function $(id) { return document.getElementById(id); }
+  function q(s) { return box.querySelector(s); }
+  var nums = ['ct-g-w', 'ct-g-m', 'ct-g-c'].map($), tried = false;
+  function on() { return sel.selectedIndex === GI; }
+  function total() { return nums.reduce(function (s, el) { var n = parseInt(el.value, 10); return s + (n > 0 ? n : 0); }, 0); }
+  function flag(el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); }
+  function check(first) {
+    if (!on()) return first;
+    var f = null, d = $('ct-g-date'), o = $('ct-g-out'), b = $('ct-g-back'), bad;
+    bad = !d.value; flag(d, bad); $('ct-g-date-e').hidden = !bad; if (bad && !f) f = d;
+    flag(o, !o.value); flag(b, !b.value); bad = !o.value || !b.value; $('ct-g-time-e').hidden = !bad; if (bad && !f) f = o.value ? b : o;
+    bad = total() < 1; nums.forEach(function (el) { flag(el, bad); }); $('ct-g-count-e').hidden = !bad; if (bad && !f) f = nums[0];
+    bad = !q('input[name="group_hair"]:checked'); $('ct-g-hair').classList.toggle('bad', bad); $('ct-g-hair-e').hidden = !bad; if (bad && !f) f = q('input[name="group_hair"]');
+    return first || f;
+  }
+  function sync() {
+    var g = on(), t = total();
+    box.hidden = !g; $('ct-msg-opt').hidden = !g;
+    $('ct-g-sum').textContent = t;
+    $('ct-g-few').hidden = !(t > 0 && t < 10);
+    $('ct-g-kids').hidden = !(parseInt($('ct-g-c').value, 10) > 0);
+    $('ct-g-orn').hidden = !q('input[name="group_hair"][value="no"]').checked;
+    $('ct-g-big').hidden = !q('input[name="group_big"][value="yes"]').checked;
+    if (tried) check(null);
+  }
+  window.wkGrpOn = on;
+  window.wkGrpCheck = function (first) { tried = true; return check(first); };
+  window.wkGrpSync = function () {
+    tried = false;
+    box.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    box.querySelectorAll('.ct-err').forEach(function (p) { p.hidden = true; });
+    $('ct-g-hair').classList.remove('bad');
+    sync();
+  };
+  sel.addEventListener('change', sync);
+  box.addEventListener('input', sync);
+  box.addEventListener('change', sync);
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-ct-group]')) { sel.selectedIndex = GI; sync(); } });
+  var now = new Date();
+  $('ct-g-date').min = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  sync();
+})();
+</script>
+<script>
 /* contact form (mock): check the fields, then show a thank-you note. Nothing is sent anywhere. */
 (function () {
   var form = document.getElementById('ct-form'), done = document.getElementById('ct-done');
@@ -3315,7 +3455,7 @@ body[data-page="book"] .bookbar { display: none !important; }
   var checks = [
     { el: document.getElementById('ct-name'), ok: function (v) { return v.trim() !== ''; } },
     { el: document.getElementById('ct-email'), ok: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
-    { el: document.getElementById('ct-msg'), ok: function (v) { return v.trim() !== ''; } }
+    { el: document.getElementById('ct-msg'), ok: function (v) { return v.trim() !== '' || (window.wkGrpOn && wkGrpOn()); } }
   ];
   function mark(c, bad) {
     c.el.setAttribute('aria-invalid', bad ? 'true' : 'false');
@@ -3328,6 +3468,7 @@ body[data-page="book"] .bookbar { display: none !important; }
     e.preventDefault();
     var first = null;
     checks.forEach(function (c) { var bad = !c.ok(c.el.value); mark(c, bad); if (bad && !first) first = c.el; });
+    if (window.wkGrpCheck) first = wkGrpCheck(first);
     if (first) { first.focus(); return; }
     var name = document.getElementById('ct-name').value.trim(), email = document.getElementById('ct-email').value.trim();
     document.getElementById('ct-done-h').textContent = wkF('{0}様、ありがとうございます。', name);
@@ -3336,7 +3477,7 @@ body[data-page="book"] .bookbar { display: none !important; }
   });
   document.getElementById('ct-again').addEventListener('click', function () {
     form.reset(); checks.forEach(function (c) { mark(c, false); c.el.removeAttribute('aria-invalid'); });
-    done.hidden = true; form.hidden = false; document.getElementById('ct-name').focus();
+    done.hidden = true; form.hidden = false; if (window.wkGrpSync) wkGrpSync(); document.getElementById('ct-name').focus();
   });
 })();
 </script>

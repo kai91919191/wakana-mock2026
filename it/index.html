@@ -226,6 +226,41 @@ html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
   .ct-form { grid-template-columns: minmax(0, 1fr); padding: 20px; }
   .ct-done { padding: 22px; }
 }
+/* contact form: group booking fields, shown when the topic is a group booking */
+.ct-grp { grid-column: 1 / -1; min-width: 0; word-break: auto-phrase; margin: 0; padding: 20px; border: 1.5px solid #CDD1BE; border-radius: 16px; background: #fff; }
+.ct-grp[hidden] { display: none; }
+.ct-grp legend { float: left; width: 100%; margin: 0 0 4px; padding: 0; font-size: 19px; font-weight: 600; line-height: 1.3; }
+.ct-grp-lead { clear: both; margin: 0 0 18px; font-size: 14.5px; line-height: 1.5; color: #5d6269; }
+.ct-grp-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+.ct-grp .ct-f[hidden], .ct-grp .ct-hint[hidden], .ct-warn[hidden] { display: none; }
+.ct-lab { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.ct-req, .ct-opt { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.5; vertical-align: 2px; white-space: nowrap; }
+.ct-req { background: #5A7410; color: #fff; }
+.ct-opt { border: 1px solid #CDD1BE; color: #5d6269; font-weight: 500; }
+.ct-grp-lead .ct-req { margin: 0 3px; }
+.ct-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ct-mini { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 14px; line-height: 1.3; color: #474b52; }
+.ct-count { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 10px; align-items: end; }
+.ct-num { display: flex; align-items: center; gap: 6px; }
+.ct-num input { flex: 1; min-width: 0; }
+.ct-num i { font-style: normal; font-size: 15px; color: #474b52; }
+.ct-total { margin: 0; min-height: 52px; display: flex; align-items: center; gap: 4px; padding: 0 2px 0 8px; font-size: 15px; color: #474b52; white-space: nowrap; }
+.ct-total b { font-size: 22px; font-weight: 600; color: #16181d; }
+.ct-hint { margin: 0; font-size: 14px; line-height: 1.45; color: #5d6269; }
+.ct-choice { display: flex; flex-wrap: wrap; gap: 8px; }
+.ct-choice label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid #CDD1BE; border-radius: 999px; background: #fff; font-size: 15.5px; line-height: 1.3; cursor: pointer; }
+.ct-f .ct-choice input { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; padding: 0; border: 0; opacity: 0; }
+.ct-choice label:has(input:checked) { border-color: #5A7410; background: #EEF3C9; font-weight: 600; }
+.ct-choice label:has(input:focus-visible) { outline: 2px solid #5A7410; outline-offset: 2px; }
+.ct-choice.bad label { border-color: #A2321F; }
+.ct-link { padding: 0; border: 0; background: none; color: #16181d; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.ct-warn { margin: 0; padding: 10px 12px; border-radius: 10px; background: #FBEEE2; color: #7a3b12; font-size: 14.5px; line-height: 1.5; }
+@media (max-width: 640px) {
+  .ct-grp { padding: 16px; }
+  .ct-grp-in { grid-template-columns: minmax(0, 1fr); }
+  .ct-count { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ct-total { grid-column: 1 / -1; min-height: 0; padding: 0; }
+}
 /* home: the small third way in, for groups */
 .gbar { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 18px 14px 14px; border-radius: 18px; background: #16181d; color: #fff; text-decoration: none; }
 .gbar:hover { color: #fff; }
@@ -470,7 +505,7 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 <a href="#plans" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 12px; background: #16181d; color: #fff; font-size: 18px; font-weight: 600; text-decoration: none">Scegli un piano</a>
 </div>
 </div>
-<a class="gbar" href="https://wakana-kimono.com/contact/">
+<a class="gbar" href="#contact" data-ct-group>
 <span class="gbar-n" aria-hidden="true">10<i>+</i></span>
 <span class="gbar-t"><b>Venite in gruppo di 10 o più persone?</b><span>Tour, scuole e aziende: riserviamo staff e tempo solo per voi.</span></span>
 <span class="gbar-go">Prenotazione di gruppo<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span>
@@ -778,7 +813,7 @@ Apri in Google Maps</a>
 <details class="faq-i"><summary>Potete custodire bagagli o valigie?<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>Sì. I clienti del noleggio kimono possono lasciarci borse e valigie. Tieni con te gli oggetti di valore.</p></div></details>
 <details class="faq-i"><summary>Posso pagare con carta?<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>Sì, accettiamo tutte le principali carte di credito.</p></div></details>
 <details class="faq-i"><summary>Posso modificare o annullare la prenotazione?<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>La cancellazione è gratuita fino alle 23:59 di 3 giorni prima della data prenotata.</p><p>Per modificare la prenotazione, annullala e prenota di nuovo. Per modifiche dopo il periodo di cancellazione gratuita, contattaci tramite il <a href="#contact">modulo di contatto</a>.</p></div></details>
-<details class="faq-i"><summary>Accogliete gruppi?<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>Sì. Contattaci tramite il <a href="#contact">modulo di contatto</a>.</p></div></details>
+<details class="faq-i"><summary>Accogliete gruppi?<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>Sì. Contattaci tramite il <a href="#contact" data-ct-group>modulo di contatto</a>.</p></div></details>
 <details class="faq-i"><summary>C'è un parcheggio?<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>Non abbiamo un parcheggio nostro. Usa un parcheggio a pagamento nelle vicinanze.</p></div></details>
 </div>
 </div>
@@ -1211,7 +1246,7 @@ Apri in Google Maps</a>
 <p class="pp-lead">Domande su piani, taglie, gruppi o altro? Scrivici un messaggio e ti risponderemo via e-mail.</p>
 <ul class="ct-notes">
 <li><b>Vuoi prenotare?</b>Puoi prenotare online subito. <a href="#plans">Scegli un piano</a></li>
-<li><b>Venite in 10 o più?</b>Scegli «Prenotazione di gruppo» come argomento e indicaci la data.</li>
+<li><b>Venite in 10 o più?</b>Scegli «Prenotazione di gruppo» come argomento e compariranno le domande necessarie.</li>
 </ul>
 </div>
 <div>
@@ -1240,8 +1275,63 @@ Apri in Google Maps</a>
 <label for="ct-ref">Numero di prenotazione <small>(se ne hai uno)</small></label>
 <input id="ct-ref" name="booking" type="text" autocomplete="off">
 </div>
+<fieldset class="ct-grp" id="ct-grp" hidden>
+<legend>Dettagli della prenotazione di gruppo</legend>
+<p class="ct-grp-lead">Compila i campi segnati come <span class="ct-req">Obbligatorio</span>. Per il resto, indica quello che sai già.</p>
+<div class="ct-grp-in">
+<div class="ct-f">
+<label for="ct-g-date">Data desiderata<span class="ct-req">Obbligatorio</span></label>
+<input id="ct-g-date" name="group_date" type="date" aria-required="true" aria-describedby="ct-g-date-e">
+<p class="ct-err" id="ct-g-date-e" hidden>Scegli una data.</p>
+</div>
+<div class="ct-f">
+<span class="ct-lab">Orari<span class="ct-req">Obbligatorio</span></span>
+<div class="ct-pair">
+<label class="ct-mini"><span>Partenza (dopo la vestizione)</span><input id="ct-g-out" name="group_leave" type="time" step="900" aria-required="true" aria-describedby="ct-g-time-e"></label>
+<label class="ct-mini"><span>Riconsegna</span><input id="ct-g-back" name="group_return" type="time" step="900" aria-required="true" aria-describedby="ct-g-time-e"></label>
+</div>
+<p class="ct-hint">La vestizione dura circa 1 ora. Riconsegna entro le 17:30.</p>
+<p class="ct-err" id="ct-g-time-e" hidden>Inserisci entrambi gli orari.</p>
+</div>
 <div class="ct-f full">
-<label for="ct-msg">Messaggio</label>
+<span class="ct-lab">Numero di persone<span class="ct-req">Obbligatorio</span></span>
+<div class="ct-count">
+<label class="ct-mini"><span>Donne</span><span class="ct-num"><input id="ct-g-w" name="group_women" type="number" min="0" max="999" inputmode="numeric" aria-describedby="ct-g-count-e"></span></label>
+<label class="ct-mini"><span>Uomini</span><span class="ct-num"><input id="ct-g-m" name="group_men" type="number" min="0" max="999" inputmode="numeric" aria-describedby="ct-g-count-e"></span></label>
+<label class="ct-mini"><span>Bambini</span><span class="ct-num"><input id="ct-g-c" name="group_children" type="number" min="0" max="999" inputmode="numeric" aria-describedby="ct-g-count-e"></span></label>
+<p class="ct-total" aria-live="polite">Totale: <b id="ct-g-sum">0</b></p>
+</div>
+<p class="ct-hint">Bambini: sotto i 150 cm di altezza.</p>
+<p class="ct-hint" id="ct-g-few" hidden>Per meno di 10 persone potete prenotare anche online.</p>
+<p class="ct-err" id="ct-g-count-e" hidden>Inserisci il numero di persone.</p>
+</div>
+<div class="ct-f full" id="ct-g-kids" hidden>
+<label for="ct-g-kidh">Altezza dei bambini<span class="ct-opt">Facoltativo</span></label>
+<input id="ct-g-kidh" name="group_children_height" type="text" placeholder="es. 110 cm, 125 cm">
+</div>
+<div class="ct-f">
+<span class="ct-lab" id="ct-g-hair-l">Acconciatura (donne e bambine)<span class="ct-req">Obbligatorio</span></span>
+<div class="ct-choice" id="ct-g-hair" role="radiogroup" aria-labelledby="ct-g-hair-l" aria-describedby="ct-g-hair-e"><label><input type="radio" name="group_hair" value="yes"><span>Sì</span></label><label><input type="radio" name="group_hair" value="no"><span>No</span></label></div>
+<p class="ct-err" id="ct-g-hair-e" hidden>Scegli sì o no.</p>
+</div>
+<div class="ct-f" id="ct-g-orn" hidden>
+<span class="ct-lab" id="ct-g-orn-l">Accessori per capelli<span class="ct-opt">Facoltativo</span></span>
+<div class="ct-choice" role="radiogroup" aria-labelledby="ct-g-orn-l"><label><input type="radio" name="group_ornament" value="yes"><span>Sì</span></label><label><input type="radio" name="group_ornament" value="no"><span>No</span></label></div>
+</div>
+<div class="ct-f full">
+<span class="ct-lab" id="ct-g-kim-l">Tipi di kimono<span class="ct-opt">Facoltativo, più scelte</span></span>
+<div class="ct-choice" role="group" aria-labelledby="ct-g-kim-l"><label><input type="checkbox" name="group_kimono" value="komon"><span>Komon</span></label><label><input type="checkbox" name="group_kimono" value="yukata"><span>Yukata</span></label><label><input type="checkbox" name="group_kimono" value="lace"><span>Kimono in pizzo</span></label><label><input type="checkbox" name="group_kimono" value="silk"><span>Seta (shōken)</span></label><label><input type="checkbox" name="group_kimono" value="hakama"><span>Hakama</span></label><label><input type="checkbox" name="group_kimono" value="furisode"><span>Furisode</span></label><label><input type="checkbox" name="group_kimono" value="mens"><span>Kimono da uomo</span></label><label><input type="checkbox" name="group_kimono" value="shop"><span>Decidere in negozio</span></label></div>
+</div>
+<div class="ct-f full">
+<span class="ct-lab" id="ct-g-big-l">C’è qualcuno più grande della nostra guida alle taglie?<span class="ct-opt">Facoltativo</span></span>
+<p class="ct-hint">La nostra taglia più grande è la 5L (donne: fino a 180 cm di altezza, fianchi sotto i 125 cm; uomini: fino a 195 cm, fianchi sotto i 115 cm). <button type="button" class="ct-link" data-size-open aria-haspopup="dialog">Vedi la guida alle taglie</button></p>
+<div class="ct-choice" role="radiogroup" aria-labelledby="ct-g-big-l"><label><input type="radio" name="group_big" value="no"><span>No</span></label><label><input type="radio" name="group_big" value="yes"><span>Sì</span></label><label><input type="radio" name="group_big" value="unknown"><span>Non so</span></label></div>
+<p class="ct-warn" id="ct-g-big" hidden>Potremmo non avere kimono per chi supera la guida alle taglie. Indicaci altezza e circonferenza fianchi nel messaggio.</p>
+</div>
+</div>
+</fieldset>
+<div class="ct-f full">
+<label for="ct-msg">Messaggio <small id="ct-msg-opt" hidden>(facoltativo)</small></label>
 <textarea id="ct-msg" name="message" required aria-describedby="ct-msg-e"></textarea>
 <p class="ct-err" id="ct-msg-e" hidden>Scrivi il tuo messaggio.</p>
 </div>
@@ -1627,8 +1717,8 @@ body[data-page="plans"] .bookbar { display: none !important; }
 <p class="pb-fine"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.8" r="0.6" fill="currentColor"></circle></svg><span>I kimono hanno taglie fisse, quindi alcuni potrebbero non andare bene a seconda di altezza e fianchi. <button type="button" class="pb-textlink" data-size-open aria-haspopup="dialog">Guida alle taglie</button></span></p>
 <p class="pb-count" id="pb-count" aria-live="polite"></p>
 <div class="pb-group" id="pb-group" hidden>
-<p><b>10 o più persone?</b>I gruppi prenotano sul nostro sito principale, così possiamo riservare staff e tempo sufficienti.</p>
-<div><a class="pb-btn" id="pb-groupbtn" href="https://wakana-kimono.com/contact/">Prenota come gruppo</a></div>
+<p><b>10 o più persone?</b>I gruppi ci contattano tramite il modulo di contatto, così possiamo riservare abbastanza personale e tempo.</p>
+<div><a class="pb-btn" id="pb-groupbtn" href="#contact" data-ct-group>Prenota come gruppo</a></div>
 </div>
 </div>
 </div>
@@ -2593,8 +2683,8 @@ body[data-page="book"] .bookbar { display: none !important; }
 </div>
 <p class="pb-count" id="bk-count" aria-live="polite"></p>
 <div class="pb-group" id="bk-group" hidden>
-<p><b>10 o più persone?</b>I gruppi prenotano sul nostro sito principale, così possiamo riservare staff e tempo sufficienti.</p>
-<div><a class="pb-btn" id="bk-groupbtn" href="https://wakana-kimono.com/contact/">Prenota come gruppo</a></div>
+<p><b>10 o più persone?</b>I gruppi ci contattano tramite il modulo di contatto, così possiamo riservare abbastanza personale e tempo.</p>
+<div><a class="pb-btn" id="bk-groupbtn" href="#contact" data-ct-group>Prenota come gruppo</a></div>
 </div>
 <p class="pb-fine"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.8" r="0.6" fill="currentColor"></circle></svg><span>I kimono hanno taglie fisse, quindi alcuni potrebbero non andare bene a seconda di altezza e fianchi. <button type="button" class="pb-textlink" data-size-open aria-haspopup="dialog">Guida alle taglie</button></span></p>
 </div>
@@ -3241,6 +3331,56 @@ body[data-page="book"] .bookbar { display: none !important; }
 </script>
 
 <script>
+/* contact form: group booking fields. They show when the topic is a group booking;
+   the group buttons around the site (data-ct-group) open the form with that topic chosen. */
+(function () {
+  var sel = document.getElementById('ct-topic'), box = document.getElementById('ct-grp');
+  if (!sel || !box) return;
+  var GI = 1;  /* position of the group booking option in the topic list */
+  function $(id) { return document.getElementById(id); }
+  function q(s) { return box.querySelector(s); }
+  var nums = ['ct-g-w', 'ct-g-m', 'ct-g-c'].map($), tried = false;
+  function on() { return sel.selectedIndex === GI; }
+  function total() { return nums.reduce(function (s, el) { var n = parseInt(el.value, 10); return s + (n > 0 ? n : 0); }, 0); }
+  function flag(el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); }
+  function check(first) {
+    if (!on()) return first;
+    var f = null, d = $('ct-g-date'), o = $('ct-g-out'), b = $('ct-g-back'), bad;
+    bad = !d.value; flag(d, bad); $('ct-g-date-e').hidden = !bad; if (bad && !f) f = d;
+    flag(o, !o.value); flag(b, !b.value); bad = !o.value || !b.value; $('ct-g-time-e').hidden = !bad; if (bad && !f) f = o.value ? b : o;
+    bad = total() < 1; nums.forEach(function (el) { flag(el, bad); }); $('ct-g-count-e').hidden = !bad; if (bad && !f) f = nums[0];
+    bad = !q('input[name="group_hair"]:checked'); $('ct-g-hair').classList.toggle('bad', bad); $('ct-g-hair-e').hidden = !bad; if (bad && !f) f = q('input[name="group_hair"]');
+    return first || f;
+  }
+  function sync() {
+    var g = on(), t = total();
+    box.hidden = !g; $('ct-msg-opt').hidden = !g;
+    $('ct-g-sum').textContent = t;
+    $('ct-g-few').hidden = !(t > 0 && t < 10);
+    $('ct-g-kids').hidden = !(parseInt($('ct-g-c').value, 10) > 0);
+    $('ct-g-orn').hidden = !q('input[name="group_hair"][value="no"]').checked;
+    $('ct-g-big').hidden = !q('input[name="group_big"][value="yes"]').checked;
+    if (tried) check(null);
+  }
+  window.wkGrpOn = on;
+  window.wkGrpCheck = function (first) { tried = true; return check(first); };
+  window.wkGrpSync = function () {
+    tried = false;
+    box.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    box.querySelectorAll('.ct-err').forEach(function (p) { p.hidden = true; });
+    $('ct-g-hair').classList.remove('bad');
+    sync();
+  };
+  sel.addEventListener('change', sync);
+  box.addEventListener('input', sync);
+  box.addEventListener('change', sync);
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-ct-group]')) { sel.selectedIndex = GI; sync(); } });
+  var now = new Date();
+  $('ct-g-date').min = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  sync();
+})();
+</script>
+<script>
 /* contact form (mock): check the fields, then show a thank-you note. Nothing is sent anywhere. */
 (function () {
   var form = document.getElementById('ct-form'), done = document.getElementById('ct-done');
@@ -3248,7 +3388,7 @@ body[data-page="book"] .bookbar { display: none !important; }
   var checks = [
     { el: document.getElementById('ct-name'), ok: function (v) { return v.trim() !== ''; } },
     { el: document.getElementById('ct-email'), ok: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
-    { el: document.getElementById('ct-msg'), ok: function (v) { return v.trim() !== ''; } }
+    { el: document.getElementById('ct-msg'), ok: function (v) { return v.trim() !== '' || (window.wkGrpOn && wkGrpOn()); } }
   ];
   function mark(c, bad) {
     c.el.setAttribute('aria-invalid', bad ? 'true' : 'false');
@@ -3261,6 +3401,7 @@ body[data-page="book"] .bookbar { display: none !important; }
     e.preventDefault();
     var first = null;
     checks.forEach(function (c) { var bad = !c.ok(c.el.value); mark(c, bad); if (bad && !first) first = c.el; });
+    if (window.wkGrpCheck) first = wkGrpCheck(first);
     if (first) { first.focus(); return; }
     var name = document.getElementById('ct-name').value.trim(), email = document.getElementById('ct-email').value.trim();
     document.getElementById('ct-done-h').textContent = wkF('Grazie, {0}.', name);
@@ -3269,7 +3410,7 @@ body[data-page="book"] .bookbar { display: none !important; }
   });
   document.getElementById('ct-again').addEventListener('click', function () {
     form.reset(); checks.forEach(function (c) { mark(c, false); c.el.removeAttribute('aria-invalid'); });
-    done.hidden = true; form.hidden = false; document.getElementById('ct-name').focus();
+    done.hidden = true; form.hidden = false; if (window.wkGrpSync) wkGrpSync(); document.getElementById('ct-name').focus();
   });
 })();
 </script>

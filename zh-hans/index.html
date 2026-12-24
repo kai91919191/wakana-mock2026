@@ -226,6 +226,41 @@ html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
   .ct-form { grid-template-columns: minmax(0, 1fr); padding: 20px; }
   .ct-done { padding: 22px; }
 }
+/* contact form: group booking fields, shown when the topic is a group booking */
+.ct-grp { grid-column: 1 / -1; min-width: 0; word-break: auto-phrase; margin: 0; padding: 20px; border: 1.5px solid #CDD1BE; border-radius: 16px; background: #fff; }
+.ct-grp[hidden] { display: none; }
+.ct-grp legend { float: left; width: 100%; margin: 0 0 4px; padding: 0; font-size: 19px; font-weight: 600; line-height: 1.3; }
+.ct-grp-lead { clear: both; margin: 0 0 18px; font-size: 14.5px; line-height: 1.5; color: #5d6269; }
+.ct-grp-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; }
+.ct-grp .ct-f[hidden], .ct-grp .ct-hint[hidden], .ct-warn[hidden] { display: none; }
+.ct-lab { font-size: 16px; font-weight: 600; line-height: 1.3; }
+.ct-req, .ct-opt { display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1.5; vertical-align: 2px; white-space: nowrap; }
+.ct-req { background: #5A7410; color: #fff; }
+.ct-opt { border: 1px solid #CDD1BE; color: #5d6269; font-weight: 500; }
+.ct-grp-lead .ct-req { margin: 0 3px; }
+.ct-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ct-mini { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 14px; line-height: 1.3; color: #474b52; }
+.ct-count { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 10px; align-items: end; }
+.ct-num { display: flex; align-items: center; gap: 6px; }
+.ct-num input { flex: 1; min-width: 0; }
+.ct-num i { font-style: normal; font-size: 15px; color: #474b52; }
+.ct-total { margin: 0; min-height: 52px; display: flex; align-items: center; gap: 4px; padding: 0 2px 0 8px; font-size: 15px; color: #474b52; white-space: nowrap; }
+.ct-total b { font-size: 22px; font-weight: 600; color: #16181d; }
+.ct-hint { margin: 0; font-size: 14px; line-height: 1.45; color: #5d6269; }
+.ct-choice { display: flex; flex-wrap: wrap; gap: 8px; }
+.ct-choice label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border: 1.5px solid #CDD1BE; border-radius: 999px; background: #fff; font-size: 15.5px; line-height: 1.3; cursor: pointer; }
+.ct-f .ct-choice input { position: absolute; width: 1px; height: 1px; min-height: 0; margin: 0; padding: 0; border: 0; opacity: 0; }
+.ct-choice label:has(input:checked) { border-color: #5A7410; background: #EEF3C9; font-weight: 600; }
+.ct-choice label:has(input:focus-visible) { outline: 2px solid #5A7410; outline-offset: 2px; }
+.ct-choice.bad label { border-color: #A2321F; }
+.ct-link { padding: 0; border: 0; background: none; color: #16181d; font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.ct-warn { margin: 0; padding: 10px 12px; border-radius: 10px; background: #FBEEE2; color: #7a3b12; font-size: 14.5px; line-height: 1.5; }
+@media (max-width: 640px) {
+  .ct-grp { padding: 16px; }
+  .ct-grp-in { grid-template-columns: minmax(0, 1fr); }
+  .ct-count { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ct-total { grid-column: 1 / -1; min-height: 0; padding: 0; }
+}
 /* home: the small third way in, for groups */
 .gbar { box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 14px 18px 14px 14px; border-radius: 18px; background: #16181d; color: #fff; text-decoration: none; }
 .gbar:hover { color: #fff; }
@@ -470,7 +505,7 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 <a href="#plans" style="margin-top: auto; display: flex; align-items: center; justify-content: center; min-height: 56px; border-radius: 12px; background: #16181d; color: #fff; font-size: 18px; font-weight: 600; text-decoration: none">选择套餐</a>
 </div>
 </div>
-<a class="gbar" href="https://wakana-kimono.com/contact/">
+<a class="gbar" href="#contact" data-ct-group>
 <span class="gbar-n" aria-hidden="true">10<i>+</i></span>
 <span class="gbar-t"><b>10人以上的团体？</b><span>旅行团、学校和企业：我们会为您专门安排工作人员和时间。</span></span>
 <span class="gbar-go">团体预约<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></span>
@@ -778,7 +813,7 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 <details class="faq-i"><summary>可以寄存行李或行李箱吗？<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>可以。租赁和服的客人可以将手提行李和行李箱寄存在本店。贵重物品请自行保管。</p></div></details>
 <details class="faq-i"><summary>可以刷卡吗？<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>可以，支持各大信用卡。</p></div></details>
 <details class="faq-i"><summary>可以更改或取消预约吗？<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>预约日期3天前的23:59之前可免费取消。</p><p>如需更改预约，请先取消后重新预约。超过免费取消期限后如需更改，请通过<a href="#contact">联系表单</a>与我们联系。</p></div></details>
-<details class="faq-i"><summary>可以接待团体吗？<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>可以。请通过<a href="#contact">联系表单</a>与我们联系。</p></div></details>
+<details class="faq-i"><summary>可以接待团体吗？<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>可以。请通过<a href="#contact" data-ct-group>联系表单</a>与我们联系。</p></div></details>
 <details class="faq-i"><summary>有停车场吗？<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 3.5v11M3.5 9h11"></path></svg></summary><div class="faq-a"><p>本店没有专用停车场，请使用附近的收费停车场。</p></div></details>
 </div>
 </div>
@@ -1211,7 +1246,7 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 <p class="pp-lead">对套餐、尺码、团体或其他事项有疑问？请给我们留言，我们会通过邮件回复。</p>
 <ul class="ct-notes">
 <li><b>想要预约？</b>您可以立即在线预约。 <a href="#plans">选择套餐</a></li>
-<li><b>10人以上同行？</b>主题请选择“团体预约”，并告诉我们日期。</li>
+<li><b>10人以上同行？</b>主题选择“团体预约”后，会显示需要填写的项目。</li>
 </ul>
 </div>
 <div>
@@ -1240,8 +1275,63 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 <label for="ct-ref">预约编号 <small>（如有）</small></label>
 <input id="ct-ref" name="booking" type="text" autocomplete="off">
 </div>
+<fieldset class="ct-grp" id="ct-grp" hidden>
+<legend>团体预约信息</legend>
+<p class="ct-grp-lead">带<span class="ct-req">必填</span>的项目请务必填写，其余请在已知范围内填写。</p>
+<div class="ct-grp-in">
+<div class="ct-f">
+<label for="ct-g-date">希望日期<span class="ct-req">必填</span></label>
+<input id="ct-g-date" name="group_date" type="date" aria-required="true" aria-describedby="ct-g-date-e">
+<p class="ct-err" id="ct-g-date-e" hidden>请选择日期。</p>
+</div>
+<div class="ct-f">
+<span class="ct-lab">时间<span class="ct-req">必填</span></span>
+<div class="ct-pair">
+<label class="ct-mini"><span>出发（穿好后）</span><input id="ct-g-out" name="group_leave" type="time" step="900" aria-required="true" aria-describedby="ct-g-time-e"></label>
+<label class="ct-mini"><span>归还</span><input id="ct-g-back" name="group_return" type="time" step="900" aria-required="true" aria-describedby="ct-g-time-e"></label>
+</div>
+<p class="ct-hint">穿着约需1小时。请于17:30前归还。</p>
+<p class="ct-err" id="ct-g-time-e" hidden>请填写出发和归还时间。</p>
+</div>
 <div class="ct-f full">
-<label for="ct-msg">留言</label>
+<span class="ct-lab">人数·男女比例<span class="ct-req">必填</span></span>
+<div class="ct-count">
+<label class="ct-mini"><span>女性</span><span class="ct-num"><input id="ct-g-w" name="group_women" type="number" min="0" max="999" inputmode="numeric" aria-describedby="ct-g-count-e"><i>人</i></span></label>
+<label class="ct-mini"><span>男性</span><span class="ct-num"><input id="ct-g-m" name="group_men" type="number" min="0" max="999" inputmode="numeric" aria-describedby="ct-g-count-e"><i>人</i></span></label>
+<label class="ct-mini"><span>儿童</span><span class="ct-num"><input id="ct-g-c" name="group_children" type="number" min="0" max="999" inputmode="numeric" aria-describedby="ct-g-count-e"><i>人</i></span></label>
+<p class="ct-total" aria-live="polite">合计 <b id="ct-g-sum">0</b> 人</p>
+</div>
+<p class="ct-hint">儿童指身高不足150cm。</p>
+<p class="ct-hint" id="ct-g-few" hidden>不足10人时，也可以在线预约。</p>
+<p class="ct-err" id="ct-g-count-e" hidden>请填写人数。</p>
+</div>
+<div class="ct-f full" id="ct-g-kids" hidden>
+<label for="ct-g-kidh">儿童身高<span class="ct-opt">选填</span></label>
+<input id="ct-g-kidh" name="group_children_height" type="text" placeholder="例：110cm、125cm">
+</div>
+<div class="ct-f">
+<span class="ct-lab" id="ct-g-hair-l">发型设计（女性·女孩）<span class="ct-req">必填</span></span>
+<div class="ct-choice" id="ct-g-hair" role="radiogroup" aria-labelledby="ct-g-hair-l" aria-describedby="ct-g-hair-e"><label><input type="radio" name="group_hair" value="yes"><span>需要</span></label><label><input type="radio" name="group_hair" value="no"><span>不需要</span></label></div>
+<p class="ct-err" id="ct-g-hair-e" hidden>请选择是否需要发型设计。</p>
+</div>
+<div class="ct-f" id="ct-g-orn" hidden>
+<span class="ct-lab" id="ct-g-orn-l">发饰<span class="ct-opt">选填</span></span>
+<div class="ct-choice" role="radiogroup" aria-labelledby="ct-g-orn-l"><label><input type="radio" name="group_ornament" value="yes"><span>佩戴</span></label><label><input type="radio" name="group_ornament" value="no"><span>不佩戴</span></label></div>
+</div>
+<div class="ct-f full">
+<span class="ct-lab" id="ct-g-kim-l">和服种类<span class="ct-opt">选填，可多选</span></span>
+<div class="ct-choice" role="group" aria-labelledby="ct-g-kim-l"><label><input type="checkbox" name="group_kimono" value="komon"><span>小纹</span></label><label><input type="checkbox" name="group_kimono" value="yukata"><span>浴衣</span></label><label><input type="checkbox" name="group_kimono" value="lace"><span>蕾丝和服</span></label><label><input type="checkbox" name="group_kimono" value="silk"><span>正绢（纯丝）</span></label><label><input type="checkbox" name="group_kimono" value="hakama"><span>袴</span></label><label><input type="checkbox" name="group_kimono" value="furisode"><span>振袖</span></label><label><input type="checkbox" name="group_kimono" value="mens"><span>男士和服</span></label><label><input type="checkbox" name="group_kimono" value="shop"><span>到店再决定</span></label></div>
+</div>
+<div class="ct-f full">
+<span class="ct-lab" id="ct-g-big-l">是否有人超出尺码指南的尺寸？<span class="ct-opt">选填</span></span>
+<p class="ct-hint">最大尺码为5L（女性：身高180cm以内、臀围不足125cm；男性：身高195cm以内、臀围不足115cm）。 <button type="button" class="ct-link" data-size-open aria-haspopup="dialog">查看尺码指南</button></p>
+<div class="ct-choice" role="radiogroup" aria-labelledby="ct-g-big-l"><label><input type="radio" name="group_big" value="no"><span>没有</span></label><label><input type="radio" name="group_big" value="yes"><span>有</span></label><label><input type="radio" name="group_big" value="unknown"><span>不确定</span></label></div>
+<p class="ct-warn" id="ct-g-big" hidden>超出尺码指南的人可能难以准备合适的和服。请在留言栏告知其身高和臀围。</p>
+</div>
+</div>
+</fieldset>
+<div class="ct-f full">
+<label for="ct-msg">留言 <small id="ct-msg-opt" hidden>（选填）</small></label>
 <textarea id="ct-msg" name="message" required aria-describedby="ct-msg-e"></textarea>
 <p class="ct-err" id="ct-msg-e" hidden>请填写留言。</p>
 </div>
@@ -1627,8 +1717,8 @@ body[data-page="plans"] .bookbar { display: none !important; }
 <p class="pb-fine"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.8" r="0.6" fill="currentColor"></circle></svg><span>和服尺码固定，根据您的身高和臀围，部分款式可能不合身。 <button type="button" class="pb-textlink" data-size-open aria-haspopup="dialog">尺码指南</button></span></p>
 <p class="pb-count" id="pb-count" aria-live="polite"></p>
 <div class="pb-group" id="pb-group" hidden>
-<p><b>10人以上？</b>团体请在我们的主网站预约，以便我们安排足够的人手和时间。</p>
-<div><a class="pb-btn" id="pb-groupbtn" href="https://wakana-kimono.com/contact/">团体预约</a></div>
+<p><b>10人以上？</b>为了安排足够的人手和时间，团体请通过咨询表单联系我们。</p>
+<div><a class="pb-btn" id="pb-groupbtn" href="#contact" data-ct-group>团体预约</a></div>
 </div>
 </div>
 </div>
@@ -2593,8 +2683,8 @@ body[data-page="book"] .bookbar { display: none !important; }
 </div>
 <p class="pb-count" id="bk-count" aria-live="polite"></p>
 <div class="pb-group" id="bk-group" hidden>
-<p><b>10人以上？</b>团体请在我们的主网站预约，以便我们安排足够的人手和时间。</p>
-<div><a class="pb-btn" id="bk-groupbtn" href="https://wakana-kimono.com/contact/">团体预约</a></div>
+<p><b>10人以上？</b>为了安排足够的人手和时间，团体请通过咨询表单联系我们。</p>
+<div><a class="pb-btn" id="bk-groupbtn" href="#contact" data-ct-group>团体预约</a></div>
 </div>
 <p class="pb-fine"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"></circle><path d="M12 11v5.5"></path><circle cx="12" cy="7.8" r="0.6" fill="currentColor"></circle></svg><span>和服尺码固定，根据您的身高和臀围，部分款式可能不合身。 <button type="button" class="pb-textlink" data-size-open aria-haspopup="dialog">尺码指南</button></span></p>
 </div>
@@ -3241,6 +3331,56 @@ body[data-page="book"] .bookbar { display: none !important; }
 </script>
 
 <script>
+/* contact form: group booking fields. They show when the topic is a group booking;
+   the group buttons around the site (data-ct-group) open the form with that topic chosen. */
+(function () {
+  var sel = document.getElementById('ct-topic'), box = document.getElementById('ct-grp');
+  if (!sel || !box) return;
+  var GI = 1;  /* position of the group booking option in the topic list */
+  function $(id) { return document.getElementById(id); }
+  function q(s) { return box.querySelector(s); }
+  var nums = ['ct-g-w', 'ct-g-m', 'ct-g-c'].map($), tried = false;
+  function on() { return sel.selectedIndex === GI; }
+  function total() { return nums.reduce(function (s, el) { var n = parseInt(el.value, 10); return s + (n > 0 ? n : 0); }, 0); }
+  function flag(el, bad) { el.setAttribute('aria-invalid', bad ? 'true' : 'false'); }
+  function check(first) {
+    if (!on()) return first;
+    var f = null, d = $('ct-g-date'), o = $('ct-g-out'), b = $('ct-g-back'), bad;
+    bad = !d.value; flag(d, bad); $('ct-g-date-e').hidden = !bad; if (bad && !f) f = d;
+    flag(o, !o.value); flag(b, !b.value); bad = !o.value || !b.value; $('ct-g-time-e').hidden = !bad; if (bad && !f) f = o.value ? b : o;
+    bad = total() < 1; nums.forEach(function (el) { flag(el, bad); }); $('ct-g-count-e').hidden = !bad; if (bad && !f) f = nums[0];
+    bad = !q('input[name="group_hair"]:checked'); $('ct-g-hair').classList.toggle('bad', bad); $('ct-g-hair-e').hidden = !bad; if (bad && !f) f = q('input[name="group_hair"]');
+    return first || f;
+  }
+  function sync() {
+    var g = on(), t = total();
+    box.hidden = !g; $('ct-msg-opt').hidden = !g;
+    $('ct-g-sum').textContent = t;
+    $('ct-g-few').hidden = !(t > 0 && t < 10);
+    $('ct-g-kids').hidden = !(parseInt($('ct-g-c').value, 10) > 0);
+    $('ct-g-orn').hidden = !q('input[name="group_hair"][value="no"]').checked;
+    $('ct-g-big').hidden = !q('input[name="group_big"][value="yes"]').checked;
+    if (tried) check(null);
+  }
+  window.wkGrpOn = on;
+  window.wkGrpCheck = function (first) { tried = true; return check(first); };
+  window.wkGrpSync = function () {
+    tried = false;
+    box.querySelectorAll('[aria-invalid]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+    box.querySelectorAll('.ct-err').forEach(function (p) { p.hidden = true; });
+    $('ct-g-hair').classList.remove('bad');
+    sync();
+  };
+  sel.addEventListener('change', sync);
+  box.addEventListener('input', sync);
+  box.addEventListener('change', sync);
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-ct-group]')) { sel.selectedIndex = GI; sync(); } });
+  var now = new Date();
+  $('ct-g-date').min = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
+  sync();
+})();
+</script>
+<script>
 /* contact form (mock): check the fields, then show a thank-you note. Nothing is sent anywhere. */
 (function () {
   var form = document.getElementById('ct-form'), done = document.getElementById('ct-done');
@@ -3248,7 +3388,7 @@ body[data-page="book"] .bookbar { display: none !important; }
   var checks = [
     { el: document.getElementById('ct-name'), ok: function (v) { return v.trim() !== ''; } },
     { el: document.getElementById('ct-email'), ok: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()); } },
-    { el: document.getElementById('ct-msg'), ok: function (v) { return v.trim() !== ''; } }
+    { el: document.getElementById('ct-msg'), ok: function (v) { return v.trim() !== '' || (window.wkGrpOn && wkGrpOn()); } }
   ];
   function mark(c, bad) {
     c.el.setAttribute('aria-invalid', bad ? 'true' : 'false');
@@ -3261,6 +3401,7 @@ body[data-page="book"] .bookbar { display: none !important; }
     e.preventDefault();
     var first = null;
     checks.forEach(function (c) { var bad = !c.ok(c.el.value); mark(c, bad); if (bad && !first) first = c.el; });
+    if (window.wkGrpCheck) first = wkGrpCheck(first);
     if (first) { first.focus(); return; }
     var name = document.getElementById('ct-name').value.trim(), email = document.getElementById('ct-email').value.trim();
     document.getElementById('ct-done-h').textContent = wkF('谢谢您，{0}。', name);
@@ -3269,7 +3410,7 @@ body[data-page="book"] .bookbar { display: none !important; }
   });
   document.getElementById('ct-again').addEventListener('click', function () {
     form.reset(); checks.forEach(function (c) { mark(c, false); c.el.removeAttribute('aria-invalid'); });
-    done.hidden = true; form.hidden = false; document.getElementById('ct-name').focus();
+    done.hidden = true; form.hidden = false; if (window.wkGrpSync) wkGrpSync(); document.getElementById('ct-name').focus();
   });
 })();
 </script>
