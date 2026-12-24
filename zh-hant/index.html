@@ -35,7 +35,8 @@
 <meta property="og:locale:alternate" content="es_ES">
 <link rel="icon" type="image/png" href="../images/favicon.png">
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
-<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="stylesheet" href="../zaiko.css">
+</head><body>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500;800&text=Wakana%20Kimono%20Rental%E5%92%8C%E9%A6%99%E8%8F%9C%E4%B8%80%E6%9C%9F%E4%BC%9A1&display=swap">
 <style>
@@ -443,6 +444,7 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 <div style="box-sizing: border-box; width: 100%; max-width: 1200px; min-height: 72px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); display: flex; align-items: center; gap: 8px 24px">
 <a class="brand" href="#home" aria-label="Wakana 首頁"><img src="../images/logo-color.webp" alt="" width="44" height="44"><span class="wt"><span class="wm">Wakana</span><span class="ja" lang="ja">和香菜</span></span></a>
 <nav class="mainnav" aria-label="主選單" style="display: flex; gap: 4px 24px">
+<a href="#kimonos" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">和服一覽</a>
 <a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">攝影方案</a>
 <a href="#gallery" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">相片集</a>
 <a href="#availability" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">預約狀況</a>
@@ -598,6 +600,25 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 </div>
 </div>
 </div>
+</div>
+</section>
+
+<section class="zk-home" id="kimono-stock">
+<div class="zk-home-in">
+<div class="zk-home-h"><div><h2>和服庫存一覽</h2><p>可以依顏色、花紋、編號查看。到店時請把喜歡的和服編號告訴工作人員。</p></div><a class="pp-btn line" href="#kimonos">查看全部430件</a></div>
+<ul class="zk-strip" aria-hidden="true">
+<li><a href="#kimonos" tabindex="-1"><img src="../images/zaiko/1111.webp" alt="" width="200" height="436" loading="lazy" decoding="async"></a></li>
+<li><a href="#kimonos" tabindex="-1"><img src="../images/zaiko/1404.webp" alt="" width="200" height="436" loading="lazy" decoding="async"></a></li>
+<li><a href="#kimonos" tabindex="-1"><img src="../images/zaiko/1433.webp" alt="" width="200" height="436" loading="lazy" decoding="async"></a></li>
+<li><a href="#kimonos" tabindex="-1"><img src="../images/zaiko/1162.webp" alt="" width="200" height="436" loading="lazy" decoding="async"></a></li>
+<li><a href="#kimonos" tabindex="-1"><img src="../images/zaiko/1491.webp" alt="" width="200" height="436" loading="lazy" decoding="async"></a></li>
+<li><a href="#kimonos" tabindex="-1"><img src="../images/zaiko/1705.webp" alt="" width="200" height="436" loading="lazy" decoding="async"></a></li>
+<li><a href="#kimonos" tabindex="-1"><img src="../images/zaiko/1415.webp" alt="" width="200" height="436" loading="lazy" decoding="async"></a></li>
+<li><a href="#kimonos" tabindex="-1"><img src="../images/zaiko/1159.webp" alt="" width="200" height="436" loading="lazy" decoding="async"></a></li>
+<li><a href="#kimonos" tabindex="-1"><img src="../images/zaiko/2278.webp" alt="" width="200" height="436" loading="lazy" decoding="async"></a></li>
+<li><a href="#kimonos" tabindex="-1"><img src="../images/zaiko/1810.webp" alt="" width="200" height="436" loading="lazy" decoding="async"></a></li>
+</ul>
+<p class="zk-home-f">圖片由AI製作，與實物可能會有些不同。</p>
 </div>
 </section>
 
@@ -862,6 +883,7 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 <nav class="mainnav" aria-label="主選單" style="display: flex; gap: 4px 24px">
 <a href="#first-time" aria-current="page" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: #5A7410; text-decoration: none">初次體驗</a>
 <a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">方案</a>
+<a href="#kimonos" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">和服一覽</a>
 <a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">攝影方案</a>
 <a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">交通</a>
 <a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">常見問題</a>
@@ -1072,6 +1094,7 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 <nav class="mainnav" aria-label="主選單" style="display: flex; gap: 4px 24px">
 <a href="#first-time" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">初次體驗</a>
 <a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">方案</a>
+<a href="#kimonos" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">和服一覽</a>
 <a href="#photo-plan" aria-current="page" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: #5A7410; text-decoration: none">攝影方案</a>
 <a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">交通</a>
 <a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">常見問題</a>
@@ -1232,6 +1255,7 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 <nav class="mainnav" aria-label="主選單" style="display: flex; gap: 4px 24px">
 <a href="#first-time" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">初次體驗</a>
 <a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">方案</a>
+<a href="#kimonos" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">和服一覽</a>
 <a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">攝影方案</a>
 <a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">交通</a>
 <a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">常見問題</a>
@@ -1371,6 +1395,64 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 </div>
 
 
+<div class="page" data-page="kimonos" style="display: flex; flex-direction: column; background: #fff; color: #16181d; font-family: Jost, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow: clip">
+<header style="border-bottom: 1px solid #E2E5D6">
+<div style="box-sizing: border-box; width: 100%; max-width: 1200px; min-height: 72px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); display: flex; align-items: center; gap: 8px 24px">
+<a class="brand" href="#home" aria-label="Wakana 首頁"><img src="../images/logo-color.webp" alt="" width="44" height="44"><span class="wt"><span class="wm">Wakana</span><span class="ja" lang="ja">和香菜</span></span></a>
+<nav class="mainnav" aria-label="主選單" style="display: flex; gap: 4px 24px">
+<a href="#first-time" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">初次體驗</a>
+<a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">方案</a>
+<a href="#kimonos" aria-current="page" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: #5A7410; text-decoration: none">和服一覽</a>
+<a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">攝影方案</a>
+<a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">交通</a>
+<a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">常見問題</a>
+</nav>
+<button type="button" data-wk-langbtn aria-haspopup="dialog" aria-label="語言: 繁體中文" style="display: flex; align-items: center; gap: 5px; height: 44px; padding: 0 6px; border: 0; background: none; color: #16181d; font-family: Jost, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif; font-size: 15px; font-weight: 500; cursor: pointer">
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="7.5"></circle><path d="M2.5 10h15M10 2.5c2.4 2.2 2.4 12.8 0 15M10 2.5c-2.4 2.2-2.4 12.8 0 15"></path></svg>
+<span class="wk-langcode">繁體</span></button>
+<a class="hdr-book" href="#book" style="display: flex; align-items: center; min-height: 44px; padding: 0 24px; border-radius: 999px; background: #5A7410; color: #fff; font-size: 16px; font-weight: 600; text-decoration: none">預約</a>
+<button type="button" class="navbtn" aria-label="選單" aria-haspopup="dialog" aria-controls="wk-menu" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+</div>
+</header>
+<main>
+<div class="zk">
+<h1>和服庫存一覽</h1>
+<p class="zk-lead">店內現有的430件和服。</p>
+<div class="zk-notes">
+<div><h2>無法指定某一件和服預約</h2><p>如果有喜歡的，請記下編號，到店時告訴工作人員。當天那件和服空著、尺寸合適的話，就可以穿。</p></div>
+<div><h2>圖片由AI製作</h2><p>我們先拍攝了每件和服的實物，再用AI做成摺疊後的樣子。實際穿著的和服看起來可能會有些不同。</p></div>
+</div>
+<div class="zk-bar">
+<div class="zk-colors" id="zk-colors" role="group" aria-label="顏色"></div>
+<div class="zk-row">
+<label class="zk-sel"><span>排序</span><select id="zk-sort"><option value="color">顏色</option><option value="pat">花紋</option><option value="no">編號</option></select></label>
+<label class="zk-sel"><span>花紋</span><select id="zk-pat"><option value="">全部</option></select></label>
+<p class="zk-count" id="zk-count" role="status"></p>
+</div>
+</div>
+<div class="zk-list" id="zk-list"></div>
+<div class="zk-end"><div><h2>有喜歡的和服嗎？</h2><p>請先預約方案，到店時再告訴我們編號。價格依和服種類而異。</p></div><a class="pp-btn" href="#plans">選擇方案</a></div>
+</div>
+</main>
+<footer style="flex-grow: 1; background: #16181d; color: #fff; display: flex; flex-direction: column; justify-content: center">
+<div style="box-sizing: border-box; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<div class="fbrand">
+<img src="../images/logo-white.svg" alt="" width="52" height="52">
+<div><p class="n">Wakana Kimono Rental</p>
+<p class="a">VORT Asakusa Edodori 8F, 2-19-16 Kaminarimon, Taito-ku, Tokyo 111-0034</p></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 24px">
+<a href="#home" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">首頁</a>
+<a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">方案</a>
+<a href="https://lp.wakana-kimono.com/instagram" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Instagram</a>
+<a href="https://lp.wakana-kimono.com/maps" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">Google Maps</a>
+<a href="#contact" style="display: flex; align-items: center; min-height: 44px; font-size: 15px; font-weight: 500; color: #fff">聯絡我們</a>
+</div>
+</div>
+</footer>
+</div>
+
+
 <div class="page" data-page="plans" style="display: flex; flex-direction: column; background: #fff; color: #16181d; font-family: Jost, 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', 'Noto Sans CJK TC', system-ui, sans-serif; font-size: 17px; line-height: 1.5; overflow: hidden">
 
 <header style="border-bottom: 1px solid #E2E5D6">
@@ -1379,6 +1461,7 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 <nav class="mainnav" aria-label="主選單" style="display: flex; gap: 4px 24px">
 <a href="#first-time" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">初次體驗</a>
 <a href="#plans" aria-current="page" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 600; color: #5A7410; text-decoration: none">方案</a>
+<a href="#kimonos" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">和服一覽</a>
 <a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">攝影方案</a>
 <a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">交通</a>
 <a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">常見問題</a>
@@ -2556,6 +2639,7 @@ body[data-page="plans"] .bookbar { display: none !important; }
 <nav class="mainnav" aria-label="主選單" style="display: flex; gap: 4px 24px">
 <a href="#first-time" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">初次體驗</a>
 <a href="#plans" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">方案</a>
+<a href="#kimonos" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">和服一覽</a>
 <a href="#photo-plan" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">攝影方案</a>
 <a href="#access" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">交通</a>
 <a href="#faq" style="display: flex; align-items: center; min-height: 44px; font-size: 16px; font-weight: 500; color: #16181d; text-decoration: none">常見問題</a>
@@ -3173,6 +3257,7 @@ body[data-page="book"] .bookbar { display: none !important; }
 <nav aria-label="選單">
 <a href="#first-time">第一次穿和服<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#plans">方案與價格<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
+<a href="#kimonos">和服庫存一覽<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#photo-plan">攝影方案<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#gallery">相片集<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
 <a href="#availability">預約狀況<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"></path></svg></a>
@@ -3185,6 +3270,15 @@ body[data-page="book"] .bookbar { display: none !important; }
 </div>
 </div>
 </dialog>
+<dialog id="zk-dlg" class="zk-dlg" aria-labelledby="zk-dlg-no">
+<div class="zk-dlg-in">
+<div class="zk-dlg-p"><img id="zk-dlg-img" alt="" width="200" height="436"></div>
+<div class="zk-dlg-t"><h2 id="zk-dlg-no"></h2><p class="k" id="zk-dlg-k"></p><p>到店時請把這個編號告訴工作人員。無法提前預約。</p><p class="a">圖片由AI製作，與實物可能會有些不同。</p></div>
+<button type="button" class="zk-dlg-x" aria-label="關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</div>
+</dialog>
+<script>window.WKZ = {"base": "../", "all": "全部", "count": "{N}件", "none": "沒有符合條件的和服。", "reset": "顯示全部", "no": "No. {N}", "colors": ["紅色", "粉紅色", "橘色", "黃色", "黃綠色", "綠色", "淺藍色", "藍色", "藏青色", "紫色", "白色", "米色", "棕色", "灰色", "黑色", "多色"], "pats": ["櫻花", "花卉（櫻花除外）", "傳統花紋（扇子、仙鶴等）", "幾何圖案", "條紋", "圓點", "現代風格", "素色"]};</script>
+<script src="../zaiko.js" defer></script>
 <dialog id="wk-size" class="wk-loc wk-size" aria-labelledby="wk-size-t">
 <div class="wk-loc-in">
 <div class="wk-loc-h"><div><h2 id="wk-size-t">尺寸指南</h2><p>這些是我們通常備有的尺寸。</p></div><button type="button" class="wk-loc-x" aria-label="關閉"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button></div>
