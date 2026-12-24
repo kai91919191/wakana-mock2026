@@ -258,7 +258,10 @@ html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
 .ct-req { background: #5A7410; color: #fff; }
 .ct-opt { border: 1px solid #CDD1BE; color: #5d6269; font-weight: 500; }
 .ct-grp-lead .ct-req { margin: 0 3px; }
-.ct-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ct-when { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.ct-sub { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; padding-left: 14px; border-left: 3px solid #EEF3C9; }
+.ct-sub[hidden] { display: none; }
+.ct-sub .ct-lab { font-size: 15px; }
 .ct-mini { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 14px; line-height: 1.3; color: #474b52; }
 .ct-count { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 10px; align-items: end; }
 .ct-num { display: flex; align-items: center; gap: 6px; }
@@ -278,6 +281,8 @@ html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
 @media (max-width: 640px) {
   .ct-grp { padding: 16px; }
   .ct-grp-in { grid-template-columns: minmax(0, 1fr); }
+  .ct-when { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ct-when > :first-child { grid-column: 1 / -1; }
   .ct-count { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ct-total { grid-column: 1 / -1; min-height: 0; padding: 0; }
 }
@@ -1297,20 +1302,17 @@ Open in Google Maps</a>
 </div>
 <fieldset class="ct-grp" id="ct-grp" hidden>
 <legend>Group booking details</legend>
-<p class="ct-grp-lead">Please fill in the items marked <span class="ct-req">Required</span>. For the rest, tell us what you know.</p>
+<p class="ct-grp-lead">Please fill in the items marked <span style="white-space: nowrap"><span class="ct-req">Required</span>.</span> For the rest, tell us what you know.</p>
 <div class="ct-grp-in">
-<div class="ct-f">
-<label for="ct-g-date">Preferred date<span class="ct-req">Required</span></label>
-<input id="ct-g-date" name="group_date" type="date" aria-required="true" aria-describedby="ct-g-date-e">
-<p class="ct-err" id="ct-g-date-e" hidden>Please choose a date.</p>
-</div>
-<div class="ct-f">
-<span class="ct-lab">Times<span class="ct-req">Required</span></span>
-<div class="ct-pair">
-<label class="ct-mini"><span>Leave (after dressing)</span><input id="ct-g-out" name="group_leave" type="time" step="900" aria-required="true" aria-describedby="ct-g-time-e"></label>
+<div class="ct-f full">
+<span class="ct-lab" id="ct-g-when-l">Date and times<span class="ct-req">Required</span></span>
+<div class="ct-when" role="group" aria-labelledby="ct-g-when-l">
+<label class="ct-mini"><span>Date</span><input id="ct-g-date" name="group_date" type="date" aria-required="true" aria-describedby="ct-g-date-e"></label>
+<label class="ct-mini"><span>Leave</span><input id="ct-g-out" name="group_leave" type="time" step="900" aria-required="true" aria-describedby="ct-g-time-e"></label>
 <label class="ct-mini"><span>Return</span><input id="ct-g-back" name="group_return" type="time" step="900" aria-required="true" aria-describedby="ct-g-time-e"></label>
 </div>
-<p class="ct-hint">Dressing takes about 1 hour. Please return by 17:30.</p>
+<p class="ct-hint">“Leave” is when you head out after dressing (dressing takes about 1 hour). Please return by 17:30.</p>
+<p class="ct-err" id="ct-g-date-e" hidden>Please choose a date.</p>
 <p class="ct-err" id="ct-g-time-e" hidden>Please enter both times.</p>
 </div>
 <div class="ct-f full">
@@ -1329,14 +1331,14 @@ Open in Google Maps</a>
 <label for="ct-g-kidh">Children's heights<span class="ct-opt">Optional</span></label>
 <input id="ct-g-kidh" name="group_children_height" type="text" placeholder="e.g. 110 cm, 125 cm">
 </div>
-<div class="ct-f">
+<div class="ct-f full">
 <span class="ct-lab" id="ct-g-hair-l">Hair set (women and girls)<span class="ct-req">Required</span></span>
 <div class="ct-choice" id="ct-g-hair" role="radiogroup" aria-labelledby="ct-g-hair-l" aria-describedby="ct-g-hair-e"><label><input type="radio" name="group_hair" value="yes"><span>Yes</span></label><label><input type="radio" name="group_hair" value="no"><span>No</span></label></div>
-<p class="ct-err" id="ct-g-hair-e" hidden>Please choose yes or no.</p>
-</div>
-<div class="ct-f" id="ct-g-orn" hidden>
+<div class="ct-sub" id="ct-g-orn" hidden>
 <span class="ct-lab" id="ct-g-orn-l">Hair accessories<span class="ct-opt">Optional</span></span>
 <div class="ct-choice" role="radiogroup" aria-labelledby="ct-g-orn-l"><label><input type="radio" name="group_ornament" value="yes"><span>Yes</span></label><label><input type="radio" name="group_ornament" value="no"><span>No</span></label></div>
+</div>
+<p class="ct-err" id="ct-g-hair-e" hidden>Please choose yes or no.</p>
 </div>
 <div class="ct-f full">
 <span class="ct-lab" id="ct-g-kim-l">Kimono types<span class="ct-opt">Optional, choose any</span></span>

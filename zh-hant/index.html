@@ -238,7 +238,10 @@ html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
 .ct-req { background: #5A7410; color: #fff; }
 .ct-opt { border: 1px solid #CDD1BE; color: #5d6269; font-weight: 500; }
 .ct-grp-lead .ct-req { margin: 0 3px; }
-.ct-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ct-when { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.ct-sub { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; padding-left: 14px; border-left: 3px solid #EEF3C9; }
+.ct-sub[hidden] { display: none; }
+.ct-sub .ct-lab { font-size: 15px; }
 .ct-mini { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 14px; line-height: 1.3; color: #474b52; }
 .ct-count { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 10px; align-items: end; }
 .ct-num { display: flex; align-items: center; gap: 6px; }
@@ -258,6 +261,8 @@ html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
 @media (max-width: 640px) {
   .ct-grp { padding: 16px; }
   .ct-grp-in { grid-template-columns: minmax(0, 1fr); }
+  .ct-when { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ct-when > :first-child { grid-column: 1 / -1; }
   .ct-count { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ct-total { grid-column: 1 / -1; min-height: 0; padding: 0; }
 }
@@ -1277,20 +1282,17 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 </div>
 <fieldset class="ct-grp" id="ct-grp" hidden>
 <legend>團體預約資訊</legend>
-<p class="ct-grp-lead">標示<span class="ct-req">必填</span>的項目請務必填寫，其餘請在已知範圍內填寫。</p>
+<p class="ct-grp-lead">標示<span style="white-space: nowrap"><span class="ct-req">必填</span></span>的項目請務必填寫，其餘請在已知範圍內填寫。</p>
 <div class="ct-grp-in">
-<div class="ct-f">
-<label for="ct-g-date">希望日期<span class="ct-req">必填</span></label>
-<input id="ct-g-date" name="group_date" type="date" aria-required="true" aria-describedby="ct-g-date-e">
-<p class="ct-err" id="ct-g-date-e" hidden>請選擇日期。</p>
-</div>
-<div class="ct-f">
-<span class="ct-lab">時間<span class="ct-req">必填</span></span>
-<div class="ct-pair">
-<label class="ct-mini"><span>出發（穿好後）</span><input id="ct-g-out" name="group_leave" type="time" step="900" aria-required="true" aria-describedby="ct-g-time-e"></label>
+<div class="ct-f full">
+<span class="ct-lab" id="ct-g-when-l">希望日期和時間<span class="ct-req">必填</span></span>
+<div class="ct-when" role="group" aria-labelledby="ct-g-when-l">
+<label class="ct-mini"><span>日期</span><input id="ct-g-date" name="group_date" type="date" aria-required="true" aria-describedby="ct-g-date-e"></label>
+<label class="ct-mini"><span>出發</span><input id="ct-g-out" name="group_leave" type="time" step="900" aria-required="true" aria-describedby="ct-g-time-e"></label>
 <label class="ct-mini"><span>歸還</span><input id="ct-g-back" name="group_return" type="time" step="900" aria-required="true" aria-describedby="ct-g-time-e"></label>
 </div>
-<p class="ct-hint">穿著約需1小時。請於17:30前歸還。</p>
+<p class="ct-hint">出發指穿好和服後離開店鋪的時間（穿著約需1小時）。請於17:30前歸還。</p>
+<p class="ct-err" id="ct-g-date-e" hidden>請選擇日期。</p>
 <p class="ct-err" id="ct-g-time-e" hidden>請填寫出發和歸還時間。</p>
 </div>
 <div class="ct-f full">
@@ -1309,14 +1311,14 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 <label for="ct-g-kidh">兒童身高<span class="ct-opt">選填</span></label>
 <input id="ct-g-kidh" name="group_children_height" type="text" placeholder="例：110cm、125cm">
 </div>
-<div class="ct-f">
+<div class="ct-f full">
 <span class="ct-lab" id="ct-g-hair-l">髮型設計（女性·女孩）<span class="ct-req">必填</span></span>
 <div class="ct-choice" id="ct-g-hair" role="radiogroup" aria-labelledby="ct-g-hair-l" aria-describedby="ct-g-hair-e"><label><input type="radio" name="group_hair" value="yes"><span>需要</span></label><label><input type="radio" name="group_hair" value="no"><span>不需要</span></label></div>
-<p class="ct-err" id="ct-g-hair-e" hidden>請選擇是否需要髮型設計。</p>
-</div>
-<div class="ct-f" id="ct-g-orn" hidden>
+<div class="ct-sub" id="ct-g-orn" hidden>
 <span class="ct-lab" id="ct-g-orn-l">髮飾<span class="ct-opt">選填</span></span>
 <div class="ct-choice" role="radiogroup" aria-labelledby="ct-g-orn-l"><label><input type="radio" name="group_ornament" value="yes"><span>配戴</span></label><label><input type="radio" name="group_ornament" value="no"><span>不配戴</span></label></div>
+</div>
+<p class="ct-err" id="ct-g-hair-e" hidden>請選擇是否需要髮型設計。</p>
 </div>
 <div class="ct-f full">
 <span class="ct-lab" id="ct-g-kim-l">和服種類<span class="ct-opt">選填，可複選</span></span>

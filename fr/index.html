@@ -238,7 +238,10 @@ html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
 .ct-req { background: #5A7410; color: #fff; }
 .ct-opt { border: 1px solid #CDD1BE; color: #5d6269; font-weight: 500; }
 .ct-grp-lead .ct-req { margin: 0 3px; }
-.ct-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ct-when { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.ct-sub { display: flex; flex-direction: column; gap: 6px; margin-top: 4px; padding-left: 14px; border-left: 3px solid #EEF3C9; }
+.ct-sub[hidden] { display: none; }
+.ct-sub .ct-lab { font-size: 15px; }
 .ct-mini { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 14px; line-height: 1.3; color: #474b52; }
 .ct-count { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; gap: 10px; align-items: end; }
 .ct-num { display: flex; align-items: center; gap: 6px; }
@@ -258,6 +261,8 @@ html:has(.wk-menu[open]), html:has(.wk-loc[open]) { overflow: hidden; }
 @media (max-width: 640px) {
   .ct-grp { padding: 16px; }
   .ct-grp-in { grid-template-columns: minmax(0, 1fr); }
+  .ct-when { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ct-when > :first-child { grid-column: 1 / -1; }
   .ct-count { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ct-total { grid-column: 1 / -1; min-height: 0; padding: 0; }
 }
@@ -1277,20 +1282,17 @@ Ouvrir dans Google Maps</a>
 </div>
 <fieldset class="ct-grp" id="ct-grp" hidden>
 <legend>Détails de la réservation de groupe</legend>
-<p class="ct-grp-lead">Remplissez les champs marqués <span class="ct-req">Obligatoire</span>. Pour le reste, indiquez ce que vous savez déjà.</p>
+<p class="ct-grp-lead">Remplissez les champs marqués <span style="white-space: nowrap"><span class="ct-req">Obligatoire</span>.</span> Pour le reste, indiquez ce que vous savez déjà.</p>
 <div class="ct-grp-in">
-<div class="ct-f">
-<label for="ct-g-date">Date souhaitée<span class="ct-req">Obligatoire</span></label>
-<input id="ct-g-date" name="group_date" type="date" aria-required="true" aria-describedby="ct-g-date-e">
-<p class="ct-err" id="ct-g-date-e" hidden>Choisissez une date.</p>
-</div>
-<div class="ct-f">
-<span class="ct-lab">Horaires<span class="ct-req">Obligatoire</span></span>
-<div class="ct-pair">
-<label class="ct-mini"><span>Départ (après l’habillage)</span><input id="ct-g-out" name="group_leave" type="time" step="900" aria-required="true" aria-describedby="ct-g-time-e"></label>
+<div class="ct-f full">
+<span class="ct-lab" id="ct-g-when-l">Date et horaires<span class="ct-req">Obligatoire</span></span>
+<div class="ct-when" role="group" aria-labelledby="ct-g-when-l">
+<label class="ct-mini"><span>Date</span><input id="ct-g-date" name="group_date" type="date" aria-required="true" aria-describedby="ct-g-date-e"></label>
+<label class="ct-mini"><span>Départ</span><input id="ct-g-out" name="group_leave" type="time" step="900" aria-required="true" aria-describedby="ct-g-time-e"></label>
 <label class="ct-mini"><span>Retour</span><input id="ct-g-back" name="group_return" type="time" step="900" aria-required="true" aria-describedby="ct-g-time-e"></label>
 </div>
-<p class="ct-hint">L’habillage prend environ 1 heure. Retour avant 17h30.</p>
+<p class="ct-hint">« Départ » : l’heure à laquelle vous partez après l’habillage (environ 1 heure). Retour avant 17h30.</p>
+<p class="ct-err" id="ct-g-date-e" hidden>Choisissez une date.</p>
 <p class="ct-err" id="ct-g-time-e" hidden>Indiquez les deux horaires.</p>
 </div>
 <div class="ct-f full">
@@ -1309,14 +1311,14 @@ Ouvrir dans Google Maps</a>
 <label for="ct-g-kidh">Taille des enfants<span class="ct-opt">Facultatif</span></label>
 <input id="ct-g-kidh" name="group_children_height" type="text" placeholder="ex. : 110 cm, 125 cm">
 </div>
-<div class="ct-f">
+<div class="ct-f full">
 <span class="ct-lab" id="ct-g-hair-l">Coiffure (femmes et filles)<span class="ct-req">Obligatoire</span></span>
 <div class="ct-choice" id="ct-g-hair" role="radiogroup" aria-labelledby="ct-g-hair-l" aria-describedby="ct-g-hair-e"><label><input type="radio" name="group_hair" value="yes"><span>Oui</span></label><label><input type="radio" name="group_hair" value="no"><span>Non</span></label></div>
-<p class="ct-err" id="ct-g-hair-e" hidden>Choisissez oui ou non.</p>
-</div>
-<div class="ct-f" id="ct-g-orn" hidden>
+<div class="ct-sub" id="ct-g-orn" hidden>
 <span class="ct-lab" id="ct-g-orn-l">Accessoires pour cheveux<span class="ct-opt">Facultatif</span></span>
 <div class="ct-choice" role="radiogroup" aria-labelledby="ct-g-orn-l"><label><input type="radio" name="group_ornament" value="yes"><span>Oui</span></label><label><input type="radio" name="group_ornament" value="no"><span>Non</span></label></div>
+</div>
+<p class="ct-err" id="ct-g-hair-e" hidden>Choisissez oui ou non.</p>
 </div>
 <div class="ct-f full">
 <span class="ct-lab" id="ct-g-kim-l">Types de kimono<span class="ct-opt">Facultatif, plusieurs choix</span></span>
