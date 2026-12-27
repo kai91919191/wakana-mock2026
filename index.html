@@ -2783,6 +2783,7 @@ body[data-page="book"] .bookbar { display: none !important; }
 <h2>Check your booking</h2>
 <p id="bk-revnote">Nothing is charged now. You pay at the shop on the day.</p>
 <dl class="bk-rev" id="bk-rev"></dl>
+<p id="bk-saveerr" role="alert" hidden style="margin: 0; font-weight: 600; color: #b3261e">We couldn't save your booking. Please try again.</p>
 <div class="bk-actions"><button type="button" class="pb-btn green" id="bk-confirm2">Confirm booking</button><button type="button" class="pb-btn ghost" id="bk-edit">Change something</button></div>
 </div>
 </div>
@@ -2829,11 +2830,11 @@ body[data-page="book"] .bookbar { display: none !important; }
 /* Live availability. Staff minutes per half hour come from the shift data: WK_AVAIL in this page, or the
    shared Google Sheet when WK_API is set. Each booking uses up dressing minutes from its start time, the same way
    the booking page checks a new booking, so the home table and the booking times always agree. Marks: ○ or ×. */
-window.WK_API = "";
+window.WK_API = "https://script.google.com/macros/s/AKfycbzgzUMznXBqder0fRAjDX_XAi9A-1Z-BY5zCxosfG8jXdpOsALPeFaAGPy2zF5HtI-i/exec";
 window.WK_AVT = {"upd": "Updated {0} JST", "today": "Today ({0}):", "full": " online booking full, walk-ins please ask", "no": "× Full or closed"};
 (function () {
   var AV = window.WK_AVAIL || { days: {}, slots: [], rules: {} }, RL = AV.rules || {};
-  var KEY = 'wk-mock-bookings', fns = [], local = [], remote = null, cache = {}, updated = new Date(AV.updatedAt || Date.now());
+  var BASE = AV.days, KEY = 'wk-mock-bookings', fns = [], local = [], remote = null, cache = {}, updated = new Date(AV.updatedAt || Date.now());
   function rule(k, d) { return typeof RL[k] === 'number' ? RL[k] : d; }
   function readLocal() { try { local = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch (e) { local = []; } }
   function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(local)); } catch (e) {} }
@@ -2881,7 +2882,11 @@ window.WK_AVT = {"upd": "Updated {0} JST", "today": "Today ({0}):", "full": " on
   function pull() {
     if (!window.WK_API) return Promise.resolve();
     return fetch(api('a=avail&t=' + Date.now())).then(function (r) { return r.json(); }).then(function (j) {
-      if (j.days) AV.days = j.days;
+      if (j.days) {   /* the sheet decides up to its last shift day; later days keep the built-in estimate */
+        var end = Object.keys(j.days).sort().pop() || '';
+        Object.keys(BASE).forEach(function (d) { if (d > end) j.days[d] = BASE[d]; });
+        AV.days = j.days;
+      }
       if (j.slots) AV.slots = j.slots;
       if (j.rules) RL = AV.rules = j.rules;
       remote = j.bookings || [];
@@ -2892,11 +2897,16 @@ window.WK_AVT = {"upd": "Updated {0} JST", "today": "Today ({0}):", "full": " on
   function add(b) {
     b.at = new Date().toISOString();
     if (window.WK_API) {
-      remote = (remote || []).concat([b]); changed();
-      return fetch(window.WK_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'book', b: b }) })
-        .then(function (r) { return r.json(); }).then(function (j) { pull(); return j && j.no; }, function () { pull(); return b.no; });
+      var ac = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ac) ac.abort(); }, 30000);
+      return fetch(window.WK_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'book', b: b }), signal: ac ? ac.signal : undefined })
+        .then(function (r) { return r.json(); }).then(function (j) {
+          clearTimeout(tm);
+          if (!j || !j.no) throw new Error(j && j.error || 'not saved');
+          setTimeout(function () { remote = (remote || []).concat([b]); changed(); pull(); }, 0);   /* after the page has moved on */
+          return j.no;
+        });
     }
-    readLocal(); local.push(b); saveLocal(); changed();
+    readLocal(); local.push(b); saveLocal(); setTimeout(changed, 0);
     return Promise.resolve(b.no);
   }
   function clear() { if (window.WK_API) return; local = []; saveLocal(); changed(); }
@@ -3038,7 +3048,7 @@ window.WK_AVT = {"upd": "Updated {0} JST", "today": "Today ({0}):", "full": " on
   function today0() { var t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
   /* Booking numbers start at 111 and go up by one for each booking. In this mock the count is kept in this browser;
      on the real site it will come from the booking sheet. */
-  var bookingNo = 111;
+  var bookingNo = 111, busy = false;
   function nextBookingNo() {
     var no = 111;
     try { no = Math.max(111, parseInt(localStorage.getItem('wk-booking-no') || '111', 10) || 111); localStorage.setItem('wk-booking-no', String(no + 1)); } catch (e) {}
@@ -3063,7 +3073,7 @@ window.WK_AVT = {"upd": "Updated {0} JST", "today": "Today ({0}):", "full": " on
   }
   function slotState(d, t) { return wkAv.state(d, t, need()); }
   var needKey = '';
-  wkAv.on(function () { needKey = ''; if (view !== 'done') refreshTimes(); });
+  wkAv.on(function () { needKey = ''; if (view !== 'done' && !busy) refreshTimes(); });
   function refreshTimes() {
     var n = need(), key = mode + '|' + n.m + '|' + n.p + '|' + n.mk + '|' + n.hr;
     if (key === needKey) return;
@@ -3253,11 +3263,13 @@ window.WK_AVT = {"upd": "Updated {0} JST", "today": "Today ({0}):", "full": " on
       if (missing().length) { update(); return; }
       show('review');
     } else if (view === 'review') {
-      bookingNo = nextBookingNo(); show('done');
-      var nb = need();
-      wkAv.add({ no: bookingNo, d: day, t: slot, m: nb.m, p: nb.p, mk: nb.mk, hr: nb.hr, name: $('bk-name').value.trim(), via: mode }).then(function (no) {
-        if (no && no !== bookingNo) { bookingNo = no; var r = $('bk-ref'); r.textContent = r.textContent.replace(/\d+/, no); }
-      });
+      if (busy) return;
+      busy = true;
+      var nb = need(), btns = [$('bk-confirm2'), $('bk-cta'), $('bk-barbtn'), $('bk-edit')];
+      var lock = function (on) { busy = on; btns.forEach(function (x) { if (x) { x.disabled = on; x.style.opacity = on ? '0.55' : ''; } }); };
+      lock(true); $('bk-saveerr').hidden = true;
+      wkAv.add({ no: nextBookingNo(), d: day, t: slot, m: nb.m, p: nb.p, mk: nb.mk, hr: nb.hr, name: $('bk-name').value.trim(), via: mode })
+        .then(function (no) { lock(false); bookingNo = no; show('done'); }, function () { lock(false); $('bk-saveerr').hidden = false; });
     }
   }
   $('bk-cta').addEventListener('click', next);
