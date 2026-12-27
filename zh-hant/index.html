@@ -3248,7 +3248,8 @@ window.WK_AVT = {"upd": "更新於 {0}（日本時間）", "today": "今天（{0
       var nb = need(), btns = [$('bk-confirm2'), $('bk-cta'), $('bk-barbtn'), $('bk-edit')];
       var lock = function (on) { busy = on; btns.forEach(function (x) { if (x) { x.disabled = on; x.style.opacity = on ? '0.55' : ''; } }); };
       lock(true); $('bk-saveerr').hidden = true;
-      wkAv.add({ no: nextBookingNo(), d: day, t: slot, m: nb.m, p: nb.p, mk: nb.mk, hr: nb.hr, name: $('bk-name').value.trim(), via: mode })
+      wkAv.add({ no: nextBookingNo(), d: day, t: slot, m: nb.m, p: nb.p, mk: nb.mk, hr: nb.hr, name: $('bk-name').value.trim(), via: mode,
+        lang: wkI18n.lang, email: $('bk-email').value.trim(), total: due(), pay: pay })   /* for the confirmation email */
         .then(function (no) { lock(false); bookingNo = no; show('done'); }, function () { lock(false); $('bk-saveerr').hidden = false; });
     }
   }
