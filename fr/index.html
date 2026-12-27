@@ -1310,6 +1310,7 @@ Ouvrir dans Google Maps</a>
 <textarea id="ct-msg" name="message" required aria-describedby="ct-msg-e"></textarea>
 <p class="ct-err" id="ct-msg-e" hidden>Écrivez votre message.</p>
 </div>
+<p class="ct-err" id="ct-senderr" role="alert" hidden style="grid-column: 1 / -1; margin: 0">Votre message n'a pas pu être envoyé. Veuillez réessayer.</p>
 <div class="ct-send">
 <button type="submit" class="pp-btn">Envoyer le message</button>
 </div>
@@ -3538,7 +3539,7 @@ window.WK_AVT = {"upd": "Mis à jour le {0} (heure du Japon)", "today": "Aujourd
 })();
 </script>
 <script>
-/* contact form (mock): check the fields, then show a thank-you note. Nothing is sent anywhere. */
+/* contact form: check the fields, send the message to the shop, then show a thank-you note */
 (function () {
   var form = document.getElementById('ct-form'), done = document.getElementById('ct-done');
   if (!form || !done) return;
@@ -3563,7 +3564,21 @@ window.WK_AVT = {"upd": "Mis à jour le {0} (heure du Japon)", "today": "Aujourd
     var name = document.getElementById('ct-name').value.trim(), email = document.getElementById('ct-email').value.trim();
     document.getElementById('ct-done-h').textContent = wkF('Merci, {0}.', name);
     document.getElementById('ct-done-p').textContent = wkF("Nous vous répondrons à {0}.", email);
-    form.hidden = true; done.hidden = false; done.focus();
+    var btn = form.querySelector('button[type="submit"]'), er = document.getElementById('ct-senderr');
+    function lock(on) { btn.disabled = on; btn.style.opacity = on ? '0.55' : ''; }
+    function thanks() { lock(false); form.hidden = true; done.hidden = false; done.focus(); }
+    er.hidden = true;
+    if (!window.WK_API) { thanks(); return; }
+    if (btn.disabled) return;
+    lock(true);
+    var fd = new FormData(form), v = function (k) { return String(fd.get(k) || '').trim(); }, grp = window.wkGrpOn && wkGrpOn();
+    var c = { name: name, email: email, topic: document.getElementById('ct-topic').selectedIndex, ref: v('booking'), msg: v('message'), lang: wkI18n.lang };
+    if (grp) c.g = { date: v('group_date'), leave: v('group_leave'), back: v('group_return'), w: +v('group_women'), m: +v('group_men'), c: +v('group_children'), kidh: v('group_children_height'),
+      hair: v('group_hair'), orn: v('group_ornament'), kim: fd.getAll('group_kimono'), big: v('group_big') };
+    var ac = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ac) ac.abort(); }, 30000);
+    fetch(window.WK_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'contact', c: c }), signal: ac ? ac.signal : undefined })
+      .then(function (r) { return r.json(); }).then(function (j) { clearTimeout(tm); if (!j || !j.ok) throw new Error('not sent'); thanks(); })
+      .catch(function () { clearTimeout(tm); lock(false); er.hidden = false; });
   });
   document.getElementById('ct-again').addEventListener('click', function () {
     form.reset(); checks.forEach(function (c) { mark(c, false); c.el.removeAttribute('aria-invalid'); });
