@@ -2782,7 +2782,7 @@ body[data-page="book"] .bookbar { display: none !important; }
 <h2>Revisa tu reserva</h2>
 <p id="bk-revnote">No se cobra nada ahora. Pagas en la tienda ese día.</p>
 <dl class="bk-rev" id="bk-rev"></dl>
-<p id="bk-saveerr" role="alert" hidden style="margin: 0; font-weight: 600; color: #b3261e">No hemos podido guardar tu reserva. Inténtalo de nuevo.</p>
+<p id="bk-saveerr" role="alert" hidden style="margin: 0; font-weight: 600; color: #b3261e">No hemos podido guardar tu reserva. Inténtalo de nuevo. <a href="#contact" style="color: inherit">Contáctanos</a></p>
 <div class="bk-actions"><button type="button" class="pb-btn green" id="bk-confirm2">Confirmar reserva</button><button type="button" class="pb-btn ghost" id="bk-edit">Cambiar algo</button></div>
 </div>
 </div>
@@ -2890,17 +2890,35 @@ window.WK_AVT = {"upd": "Actualizado el {0} (hora de Japón)", "today": "Hoy ({0
       if (j.rules) RL = AV.rules = j.rules;
       remote = j.bookings || [];
       if (j.updated) AV.updatedAt = j.updated;
+      if (j.k) tickets.push({ k: j.k, at: Date.now() });
       changed();
     }).catch(function () {});
+  }
+  /* Against bots: every look at the free times brings a ticket that works once and only after a few seconds.
+     A booking or a message is taken only with a ticket. Sending the same booking again with its ticket never books twice. */
+  var tickets = [];
+  function ticket() { var now = Date.now(); tickets = tickets.filter(function (x) { return now - x.at < 6000000; }); return tickets[0]; }
+  function drop(x) { tickets = tickets.filter(function (y) { return y !== x; }); }
+  function post(o, again) {
+    var x;
+    return (ticket() ? Promise.resolve() : pull()).then(function () {
+      x = ticket(); o.k = x ? x.k : '';
+      return new Promise(function (go) { setTimeout(go, x ? Math.max(0, x.at + 9000 - Date.now()) : 0); });
+    }).then(function () {
+      var ac = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ac) ac.abort(); }, 30000);
+      return fetch(window.WK_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(o), signal: ac ? ac.signal : undefined })
+        .then(function (r) { return r.json(); }).then(function (j) { clearTimeout(tm); return j; }, function (e) { clearTimeout(tm); throw e; });
+    }).then(function (j) {
+      if (j && j.error === 'ticket' && !again) { drop(x); return post(o, true); }
+      if (j && j.ok) drop(x);
+      return j;
+    });
   }
   function add(b) {
     b.at = new Date().toISOString();
     if (AV.days[b.d] && b.d > (AV.lastShift || AV.confirmedUntil || '')) b.est = AV.days[b.d];
     if (window.WK_API) {
-      var ac = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ac) ac.abort(); }, 30000);
-      return fetch(window.WK_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'book', b: b }), signal: ac ? ac.signal : undefined })
-        .then(function (r) { return r.json(); }).then(function (j) {
-          clearTimeout(tm);
+      return post({ a: 'book', b: b }).then(function (j) {
           if (!j || !j.no) throw new Error(j && j.error || 'not saved');
           setTimeout(function () { remote = (remote || []).concat([b]); changed(); pull(); }, 0);   /* after the page has moved on */
           return j.no;
@@ -2915,7 +2933,7 @@ window.WK_AVT = {"upd": "Actualizado el {0} (hora de Japón)", "today": "Hoy ({0
   stamp();
   window.addEventListener('storage', function (e) { if (e.key === KEY) { readLocal(); changed(); } });
   window.wkAv = {
-    state: state, add: add, clear: clear, rule: rule, pull: pull,
+    state: state, add: add, post: post, clear: clear, rule: rule, pull: pull,
     on: function (f) { fns.push(f); },
     count: function () { return list().length; },
     shared: function () { return !!window.WK_API; },
@@ -3620,10 +3638,8 @@ window.WK_AVT = {"upd": "Actualizado el {0} (hora de Japón)", "today": "Hoy ({0
     var c = { name: name, email: email, topic: document.getElementById('ct-topic').selectedIndex, ref: v('booking'), msg: v('message'), lang: wkI18n.lang };
     if (grp) c.g = { date: v('group_date'), leave: v('group_leave'), back: v('group_return'), w: +v('group_women'), m: +v('group_men'), c: +v('group_children'), kidh: v('group_children_height'),
       hair: v('group_hair'), orn: v('group_ornament'), kim: fd.getAll('group_kimono'), big: v('group_big') };
-    var ac = window.AbortController ? new AbortController() : null, tm = setTimeout(function () { if (ac) ac.abort(); }, 30000);
-    fetch(window.WK_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ a: 'contact', c: c }), signal: ac ? ac.signal : undefined })
-      .then(function (r) { return r.json(); }).then(function (j) { clearTimeout(tm); if (!j || !j.ok) throw new Error('not sent'); thanks(); })
-      .catch(function () { clearTimeout(tm); lock(false); er.hidden = false; });
+    wkAv.post({ a: 'contact', c: c }).then(function (j) { if (!j || !j.ok) throw new Error('not sent'); thanks(); })
+      .catch(function () { lock(false); er.hidden = false; });
   });
   document.getElementById('ct-again').addEventListener('click', function () {
     form.reset(); checks.forEach(function (c) { mark(c, false); c.el.removeAttribute('aria-invalid'); });

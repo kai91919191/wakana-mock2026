@@ -37,3 +37,5 @@ Notes on texts:
 ## Booking
 
 The pages send bookings to a Google Apps Script web app, which checks that there is still room, saves the booking to the sheet and sends the confirmation email. The script is not in this repository.
+
+Against bots, every look at the free times brings a ticket that works once and only after a few seconds. A booking or a contact message is taken only with a ticket (`wkAv.post` in `src/page.html`), and the script also limits how many bookings and messages it takes.
