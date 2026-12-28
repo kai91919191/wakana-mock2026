@@ -34,6 +34,11 @@ Notes on texts:
 - `{0}` and `{N}` are filled in by the scripts, and `<1>…</1>` marks a link or bold text. Keep them in the translation.
 - `{{note}}` after an English text tells two uses of the same words apart, for example `Yes{{hair set}}` and `Yes{{larger guests}}`. It never reaches the page.
 
+## 本番に移すとき
+
+- 空き状況の「〇 残りわずか」は、テスト用のアドレス（github.io）ではランダムの見本です。本番のアドレスでは、自動で実際の残り（女性3名まで）に変わります。`src/page.html` の `SAMPLE` を見てください。
+- `src/build.py` の `BASE` を本番のアドレスに変え、`noindex` を外します。
+
 ## Booking
 
 The pages send bookings to a Google Apps Script web app, which checks that there is still room, saves the booking to the sheet and sends the confirmation email. The script is not in this repository.
