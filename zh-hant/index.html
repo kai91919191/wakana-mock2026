@@ -2951,10 +2951,10 @@ window.WK_AVT = {"upd": "更新於 {0}（日本時間）", "today": "今天（{0
   var T = window.WK_AVT, rows = document.getElementById('av-rows');
   if (!rows) return;
   var todayP = document.getElementById('av-today'), openTxt = todayP.lastChild.textContent, availTxt = document.getElementById('av-ok').textContent, fewTxt = document.getElementById('av-few').textContent;
-  /* ○ "few left". On this test site it is SAMPLE DATA: about one in four open times, picked at random (fixed for each date and column).
+  /* ○ "few left". On this test site it is SAMPLE DATA: about three in four open times, picked at random (fixed for each date and column).
      On any other address, so on the real site, it is the real number: FEW women or fewer can still start at that time */
   var SAMPLE = /(^|\.)github\.io$|^127\.|^localhost$/.test(location.hostname), FEW = 3;
-  function single(d, col) { var x = Math.sin((d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) * 12.9898 + col * 78.233) * 43758.5453; return x - Math.floor(x) < 0.25; }
+  function single(d, col) { var x = Math.sin((d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) * 12.9898 + col * 78.233) * 43758.5453; return x - Math.floor(x) < 0.75; }
   var COLS = [['9:00', '9:30'], ['10:00', '10:30'], ['11:00', '11:30'], ['12:00', '12:30'], ['13:00', '13:30'], ['14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00']];
   function ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
