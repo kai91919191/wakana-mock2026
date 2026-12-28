@@ -1,4 +1,5 @@
 <!doctype html><html lang="zh-Hans"><head><meta charset=utf-8>
+<!-- Built from src/ by src/build.py. Do not edit this page: change src/ and run the build (see README.md). -->
 <meta name="robots" content="noindex, nofollow">
 <title>东京浅草和服租赁 | Wakana Kimono Rental</title>
 <meta name="description" content="距浅草站步行1分钟的和服租赁，含穿戴¥3,980起。提供发型设计、化妆和摄影套餐。可在线预约。">
@@ -1917,15 +1918,15 @@ body[data-page="plans"] .bookbar { display: none !important; }
     { k: 'aw', short: '女士', age: '成人', emo: 'w', list: 'w', what: '成年女性' },
     { k: 'am', short: '男士', age: '成人', emo: 'm', list: 'm', what: '成年男性' },
     { k: 'ao', short: '成人', age: '成人 · 不愿回答', emo: '', list: 'o', what: '成人，不愿回答' },
-    { k: 'cw', short: '女孩', age: '儿童', emo: 'g', list: 'g', what: 'girl' },
-    { k: 'cm', short: '男孩', age: '儿童', emo: 'b', list: 'b', what: 'boy' },
+    { k: 'cw', short: '女孩', age: '儿童', emo: 'g', list: 'g', what: '女孩' },
+    { k: 'cm', short: '男孩', age: '儿童', emo: 'b', list: 'b', what: '男孩' },
     { k: 'co', short: '儿童', age: '儿童 · 不愿回答', emo: '', list: 'c', what: '儿童，不愿回答' }
   ];
   var SPOTS = '我们常去的地点：浅草寺、雷门、仲见世、隅田川、吾妻桥。';
   var PHOTO = [
     { k: 'studio', n: '棚拍 · 3张照片', d: '在店内的摄影棚拍摄。', p: 3000, img: 'studio-booth',
       text: '出门前，我们在店内的摄影棚为您拍照，作为这一天的纪念。',
-      facts: [['3张照片', '每组'], ['Our studio', '店内拍摄'], ['一周内', '发送至您登记的邮箱']],
+      facts: [['3张照片', '每组'], ['本店摄影棚', '店内拍摄'], ['一周内', '发送至您登记的邮箱']],
       pics: ['studio-booth', 'studio-sample', 'g08', 'g01'] },
     { k: 'custom', n: '自选 · 您选地点', d: '选择您想拍照的地点。', per: 5000, custom: true, img: 'g09',
       text: '选择您喜欢的地点，摄影师陪同前往。每个地点¥5,000。',
@@ -2967,7 +2968,7 @@ window.WK_AVT = {"upd": "更新于 {0}（日本时间）", "today": "今天（{0
   var pay = 'shop', PREPAY = 0.05;       /* pay at the shop, or pay now for 5% off */
   var GROUPS = [
     { k: 'aw', what: '成年女性' }, { k: 'am', what: '成年男性' }, { k: 'ao', what: '成人，不愿回答' },
-    { k: 'cw', what: 'girl' }, { k: 'cm', what: 'boy' }, { k: 'co', what: '儿童，不愿回答' }
+    { k: 'cw', what: '女孩' }, { k: 'cm', what: '男孩' }, { k: 'co', what: '儿童，不愿回答' }
   ];
   var counts = { aw: 0, am: 0, ao: 0, cw: 0, cm: 0, co: 0 };
   var photo = null, day = null, slot = null, monthOff = 0, mode = 'quick', view = 'form', touched = {};

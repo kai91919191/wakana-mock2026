@@ -1,4 +1,5 @@
 <!doctype html><html lang="ko"><head><meta charset=utf-8>
+<!-- Built from src/ by src/build.py. Do not edit this page: change src/ and run the build (see README.md). -->
 <meta name="robots" content="noindex, nofollow">
 <title>도쿄 아사쿠사 기모노 대여 | Wakana Kimono Rental</title>
 <meta name="description" content="아사쿠사역에서 도보 1분 거리의 기모노 대여. 착용 포함 ¥3,980부터. 헤어 세트, 메이크업, 포토 플랜 이용 가능. 온라인으로 예약하세요.">
@@ -1917,15 +1918,15 @@ body[data-page="plans"] .bookbar { display: none !important; }
     { k: 'aw', short: '여성', age: '성인', emo: 'w', list: 'w', what: '성인 여성' },
     { k: 'am', short: '남성', age: '성인', emo: 'm', list: 'm', what: '성인 남성' },
     { k: 'ao', short: '성인', age: '성인 · 응답하지 않음', emo: '', list: 'o', what: '성인, 응답하지 않음' },
-    { k: 'cw', short: '여자아이', age: '어린이', emo: 'g', list: 'g', what: 'girl' },
-    { k: 'cm', short: '남자아이', age: '어린이', emo: 'b', list: 'b', what: 'boy' },
+    { k: 'cw', short: '여자아이', age: '어린이', emo: 'g', list: 'g', what: '여자아이' },
+    { k: 'cm', short: '남자아이', age: '어린이', emo: 'b', list: 'b', what: '남자아이' },
     { k: 'co', short: '어린이', age: '어린이 · 응답하지 않음', emo: '', list: 'c', what: '어린이, 응답하지 않음' }
   ];
   var SPOTS = '자주 가는 장소: 센소지, 가미나리몬, 나카미세, 스미다강, 아즈마바시.';
   var PHOTO = [
     { k: 'studio', n: '스튜디오 · 사진 3장', d: '매장 내 포토 스튜디오에서 촬영합니다.', p: 3000, img: 'studio-booth',
       text: '외출 전에 하루의 추억으로 매장 내 스튜디오 부스에서 사진을 촬영합니다.',
-      facts: [['사진 3장', '그룹당'], ['Our studio', '매장 내 촬영'], ['일주일 이내', '등록하신 이메일 주소로 전송']],
+      facts: [['사진 3장', '그룹당'], ['자체 스튜디오', '매장 내 촬영'], ['일주일 이내', '등록하신 이메일 주소로 전송']],
       pics: ['studio-booth', 'studio-sample', 'g08', 'g01'] },
     { k: 'custom', n: '커스텀 · 원하는 장소', d: '사진을 찍고 싶은 장소를 고르세요.', per: 5000, custom: true, img: 'g09',
       text: '원하는 장소를 고르면 포토그래퍼가 함께 갑니다. 장소당 ¥5,000입니다.',
@@ -2967,7 +2968,7 @@ window.WK_AVT = {"upd": "업데이트: {0} (일본 시간)", "today": "오늘({0
   var pay = 'shop', PREPAY = 0.05;       /* pay at the shop, or pay now for 5% off */
   var GROUPS = [
     { k: 'aw', what: '성인 여성' }, { k: 'am', what: '성인 남성' }, { k: 'ao', what: '성인, 응답하지 않음' },
-    { k: 'cw', what: 'girl' }, { k: 'cm', what: 'boy' }, { k: 'co', what: '어린이, 응답하지 않음' }
+    { k: 'cw', what: '여자아이' }, { k: 'cm', what: '남자아이' }, { k: 'co', what: '어린이, 응답하지 않음' }
   ];
   var counts = { aw: 0, am: 0, ao: 0, cw: 0, cm: 0, co: 0 };
   var photo = null, day = null, slot = null, monthOff = 0, mode = 'quick', view = 'form', touched = {};

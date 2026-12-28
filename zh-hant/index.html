@@ -1,4 +1,5 @@
 <!doctype html><html lang="zh-Hant"><head><meta charset=utf-8>
+<!-- Built from src/ by src/build.py. Do not edit this page: change src/ and run the build (see README.md). -->
 <meta name="robots" content="noindex, nofollow">
 <title>東京淺草和服租借 | Wakana Kimono Rental</title>
 <meta name="description" content="距淺草站步行1分鐘的和服租借，含穿著¥3,980起。提供髮型設計、化妝與攝影方案。可線上預約。">
@@ -1917,15 +1918,15 @@ body[data-page="plans"] .bookbar { display: none !important; }
     { k: 'aw', short: '女士', age: '成人', emo: 'w', list: 'w', what: '成年女性' },
     { k: 'am', short: '男士', age: '成人', emo: 'm', list: 'm', what: '成年男性' },
     { k: 'ao', short: '成人', age: '成人 · 不願回答', emo: '', list: 'o', what: '成人，不願回答' },
-    { k: 'cw', short: '女孩', age: '兒童', emo: 'g', list: 'g', what: 'girl' },
-    { k: 'cm', short: '男孩', age: '兒童', emo: 'b', list: 'b', what: 'boy' },
+    { k: 'cw', short: '女孩', age: '兒童', emo: 'g', list: 'g', what: '女孩' },
+    { k: 'cm', short: '男孩', age: '兒童', emo: 'b', list: 'b', what: '男孩' },
     { k: 'co', short: '兒童', age: '兒童 · 不願回答', emo: '', list: 'c', what: '兒童，不願回答' }
   ];
   var SPOTS = '我們常去的地點：淺草寺、雷門、仲見世、隅田川、吾妻橋。';
   var PHOTO = [
     { k: 'studio', n: '棚拍 · 3張照片', d: '在店內的攝影棚拍攝。', p: 3000, img: 'studio-booth',
       text: '出門前，我們在店內的攝影棚為您拍照，作為這一天的紀念。',
-      facts: [['3張照片', '每組'], ['Our studio', '店內拍攝'], ['一週內', '寄送至您登記的電子信箱']],
+      facts: [['3張照片', '每組'], ['本店攝影棚', '店內拍攝'], ['一週內', '寄送至您登記的電子信箱']],
       pics: ['studio-booth', 'studio-sample', 'g08', 'g01'] },
     { k: 'custom', n: '自選 · 您選地點', d: '選擇您想拍照的地點。', per: 5000, custom: true, img: 'g09',
       text: '選擇您喜歡的地點，攝影師陪同前往。每個地點¥5,000。',
@@ -2967,7 +2968,7 @@ window.WK_AVT = {"upd": "更新於 {0}（日本時間）", "today": "今天（{0
   var pay = 'shop', PREPAY = 0.05;       /* pay at the shop, or pay now for 5% off */
   var GROUPS = [
     { k: 'aw', what: '成年女性' }, { k: 'am', what: '成年男性' }, { k: 'ao', what: '成人，不願回答' },
-    { k: 'cw', what: 'girl' }, { k: 'cm', what: 'boy' }, { k: 'co', what: '兒童，不願回答' }
+    { k: 'cw', what: '女孩' }, { k: 'cm', what: '男孩' }, { k: 'co', what: '兒童，不願回答' }
   ];
   var counts = { aw: 0, am: 0, ao: 0, cw: 0, cm: 0, co: 0 };
   var photo = null, day = null, slot = null, monthOff = 0, mode = 'quick', view = 'form', touched = {};

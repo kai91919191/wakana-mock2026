@@ -1,4 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset=utf-8>
+<!-- Built from src/ by src/build.py. Do not edit this page: change src/ and run the build (see README.md). -->
 <meta name="robots" content="noindex, nofollow">
 <title>浅草の着物レンタル | 和香菜（Wakana）</title>
 <meta name="description" content="浅草駅から徒歩1分の着物レンタル。着付け込みで¥3,980から。ヘアセット、メイク、フォトプランもご用意。オンラインで予約できます。">
@@ -1984,15 +1985,15 @@ body[data-page="plans"] .bookbar { display: none !important; }
     { k: 'aw', short: '女性', age: '大人', emo: 'w', list: 'w', what: '大人の女性' },
     { k: 'am', short: '男性', age: '大人', emo: 'm', list: 'm', what: '大人の男性' },
     { k: 'ao', short: '大人', age: '大人・回答しない', emo: '', list: 'o', what: '大人（回答しない）' },
-    { k: 'cw', short: '女の子', age: 'お子様', emo: 'g', list: 'g', what: 'girl' },
-    { k: 'cm', short: '男の子', age: 'お子様', emo: 'b', list: 'b', what: 'boy' },
+    { k: 'cw', short: '女の子', age: 'お子様', emo: 'g', list: 'g', what: '女の子' },
+    { k: 'cm', short: '男の子', age: 'お子様', emo: 'b', list: 'b', what: '男の子' },
     { k: 'co', short: 'お子様', age: 'お子様・回答しない', emo: '', list: 'c', what: 'お子様（回答しない）' }
   ];
   var SPOTS = 'よく訪れるスポット：浅草寺、雷門、仲見世、隅田川、吾妻橋。';
   var PHOTO = [
     { k: 'studio', n: 'スタジオ・写真3枚', d: '店内のフォトスタジオで撮影します。', p: 3000, img: 'studio-booth',
       text: 'お出かけ前に、一日の記念として店内のスタジオブースで撮影します。',
-      facts: [['写真3枚', '1グループ'], ['Our studio', '店内で撮影'], ['1週間以内', 'ご登録のメールアドレスへ送信']],
+      facts: [['写真3枚', '1グループ'], ['当店のスタジオ', '店内で撮影'], ['1週間以内', 'ご登録のメールアドレスへ送信']],
       pics: ['studio-booth', 'studio-sample', 'g08', 'g01'] },
     { k: 'custom', n: 'カスタム・お好きな場所', d: '撮影したい場所をお選びください。', per: 5000, custom: true, img: 'g09',
       text: 'お好きな場所を選ぶと、カメラマンが同行します。1か所¥5,000です。',
@@ -3034,7 +3035,7 @@ window.WK_AVT = {"upd": "更新：{0}（日本時間）", "today": "本日（{0}
   var pay = 'shop', PREPAY = 0.05;       /* pay at the shop, or pay now for 5% off */
   var GROUPS = [
     { k: 'aw', what: '大人の女性' }, { k: 'am', what: '大人の男性' }, { k: 'ao', what: '大人（回答しない）' },
-    { k: 'cw', what: 'girl' }, { k: 'cm', what: 'boy' }, { k: 'co', what: 'お子様（回答しない）' }
+    { k: 'cw', what: '女の子' }, { k: 'cm', what: '男の子' }, { k: 'co', what: 'お子様（回答しない）' }
   ];
   var counts = { aw: 0, am: 0, ao: 0, cw: 0, cm: 0, co: 0 };
   var photo = null, day = null, slot = null, monthOff = 0, mode = 'quick', view = 'form', touched = {};

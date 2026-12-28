@@ -1,8 +1,39 @@
 # Wakana mock site
 
-Test version of the Wakana kimono rental website (和香菜 浅草店), used to try out the booking page and its link to Google Sheets before it goes on the real site.
+Test version of the Wakana kimono rental website (和香菜 浅草店), in 12 languages, connected to a booking sheet in Google Sheets. It is not the real site yet, and search engines are asked not to list it (`noindex`).
 
-- Not the real site. Search engines are asked not to list it (`noindex`).
-- `index.html` is the whole site; pages switch with `#first-time`, `#photo-plan`, `#plans`, `#book`.
-- `images/` holds the photos and drawings.
-- `#kimonos` is the kimono stock list. Its items are in `zaiko.js`, its styles in `zaiko.css` and its pictures in `images/zaiko/` (one per kimono, named by the 4-digit number, with a larger copy in `images/zaiko/large/`). They come from the stock sheet 着物在庫管理_写真入り. The words on the page are in each language's `index.html`.
+## サイトを直すとき
+
+**`index.html` と `ja/` `ko/` などの中のページは、直接直さないでください。** `src/` から自動で作っているので、次に作り直したときに消えます。
+
+1. `src/page.html`（英語のページ）を直す。デザイン、料金、動きは、ここを直すと12言語全部に反映されます。
+2. 文章を足した、または変えたときは、`src/translations/` の11言語のファイルに訳を入れる。形は `"英語の文": "訳"` です。
+3. 次を実行する。12言語のページができ、訳が足りない文があれば表示されます。
+
+```
+python3 src/build.py
+```
+
+公開中のページと `src/` が合っているかだけを調べるときは、`python3 src/build.py --check` を使います。Python 3だけで動きます。
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `src/page.html` | The page in English: text, layout, prices and scripts. Pages switch with `#first-time`, `#photo-plan`, `#plans`, `#book` and so on. |
+| `src/translations/<lang>.json` | English text → translation, one file per language |
+| `src/build.py` | Writes the 12 pages. Fonts, language menu, titles, descriptions and small per-language layout rules are here. |
+| `src/wki18n.py` | Finds the texts in the page, including those inside the scripts |
+| `src/ja_home.py` | The price list that only the Japanese home page has |
+| `index.html`, `<lang>/index.html` | Built pages. Do not edit. |
+| `photography/` | Wakana Photography, a separate page that is not built from `src/` |
+| `images/`, `zaiko.js`, `zaiko.css` | Photos, and the kimono stock list data |
+
+Notes on texts:
+
+- `{0}` and `{N}` are filled in by the scripts, and `<1>…</1>` marks a link or bold text. Keep them in the translation.
+- `{{note}}` after an English text tells two uses of the same words apart, for example `Yes{{hair set}}` and `Yes{{larger guests}}`. It never reaches the page.
+
+## Booking
+
+The pages send bookings to a Google Apps Script web app, which checks that there is still room, saves the booking to the sheet and sends the confirmation email. The script is not in this repository.
