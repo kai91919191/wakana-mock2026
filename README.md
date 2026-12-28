@@ -14,6 +14,8 @@ Test version of the Wakana kimono rental website (和香菜 浅草店), in 12 la
 python3 src/build.py
 ```
 
+撮影専門サイト（`photography/`）も同じ仕組みです。`src/photography/page.html` と `src/photography/translations/` を直して、同じコマンドを実行してください。
+
 公開中のページと `src/` が合っているかだけを調べるときは、`python3 src/build.py --check` を使います。Python 3だけで動きます。
 
 ## Files
@@ -26,7 +28,9 @@ python3 src/build.py
 | `src/wki18n.py` | Finds the texts in the page, including those inside the scripts |
 | `src/ja_home.py` | The price list that only the Japanese home page has |
 | `index.html`, `<lang>/index.html` | Built pages. Do not edit. |
-| `photography/` | Wakana Photography, a separate page that is not built from `src/` |
+| `src/photography/` | The photography site, in the same way: `page.html` (English), `translations/<lang>.json`, `build.py` (fonts and layout rules per language). `src/build.py` runs it too. |
+| `photography/index.html`, `photography/<lang>/index.html` | Built pages of the photography site. Do not edit. |
+| `photography/img/` | Photos and logos of the photography site |
 | `images/`, `zaiko.js`, `zaiko.css` | Photos, and the kimono stock list data |
 
 Notes on texts:

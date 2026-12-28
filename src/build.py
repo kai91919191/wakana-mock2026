@@ -6,6 +6,7 @@
   src/page.html                  the page, in English. Change text, layout, prices and scripts here.
   src/translations/<lang>.json   {"English text": "translation"}, one file per language
   src/ja_home.py                 the price list that only the Japanese home page has
+  src/photography/               the photography site (photography/ and photography/<lang>/), built by the same run
 
 A text without a translation stays in English and is listed at the end of the run.
 """
@@ -261,7 +262,7 @@ def build(code, tr, missing):
         have = json.dumps([l['code'] for l in LANGS if l['code'] != 'en'])
         doc = rep(doc, '</head><body>\n', '</head><body>\n' + DETECT_JS % dict(have=have, index=''))
     else:              # one folder down: pictures and the photography page are one level up
-        doc = rep(doc, 'href="photography/"', 'href="../photography/"')
+        doc = rep(doc, 'href="photography/"', 'href="../photography/%s/"' % code)   # the photography site in the same language
         doc = rep(doc, 'href="zaiko.css"', 'href="../zaiko.css"')
         doc = rep(doc, 'src="zaiko.js"', 'src="../zaiko.js"')
         doc = rep(doc, 'window.WKZ = {"base": ""', 'window.WKZ = {"base": "../"')
@@ -285,6 +286,15 @@ KEEP_ENGLISH = {
 }
 
 
+def photo():
+    """src/photography/build.py"""
+    import importlib.util
+    sp = importlib.util.spec_from_file_location('photo_build', os.path.join(HERE, 'photography', 'build.py'))
+    m = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(m)
+    return m
+
+
 def load():
     tr = {}
     for l in LANGS:
@@ -303,6 +313,20 @@ if __name__ == '__main__':
             changed.append(l['code'])
             if not check:
                 open(p, 'w', encoding='utf-8').write(doc)
+    ph, pmissing = photo(), {}
+    ptr = ph.load()
+    for l in LANGS:
+        c = l['code']
+        doc = ph.build(c, sys.modules[__name__], tr.get(c, {}), ptr.get(c, {}), pmissing)
+        d = os.path.join(ROOT, 'photography', '' if c == 'en' else c)
+        p = os.path.join(d, 'index.html')
+        if not os.path.exists(p) or open(p, encoding='utf-8').read() != doc:
+            changed.append('photography/' + c)
+            if not check:
+                os.makedirs(d, exist_ok=True)
+                open(p, 'w', encoding='utf-8').write(doc)
+    for c, ks in sorted(pmissing.items()):
+        print('photography', c, 'NOT TRANSLATED:', ks)
     for code, ks in sorted(missing.items()):
         real = sorted(ks - KEEP_ENGLISH)
         if real:
