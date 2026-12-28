@@ -673,8 +673,7 @@ window.wkDate = function (d, o) { try { return new Intl.DateTimeFormat(wkI18n.lo
 </table>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 12px 20px 14px; border-top: 1px solid #E2E5D6; font-size: 14px; line-height: 1.5; color: #5d6269">
-<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#5A7410" stroke-width="2" style="display: block"><circle cx="10" cy="10" r="9"></circle><circle cx="10" cy="10" r="4.2"></circle></svg></span><span id="av-ok">可預約</span></span>
-<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="display: inline-block; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 2px solid #5A7410"></span><span id="av-few">所剩不多</span></span>
+<span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="#5A7410" stroke-width="2" style="display: block"><circle cx="10" cy="10" r="9"></circle><circle cx="10" cy="10" r="4.2"></circle></svg></span><span aria-hidden="true" style="display: inline-block; width: 16px; height: 16px; box-sizing: border-box; border-radius: 50%; border: 2px solid #5A7410"></span><span id="av-ok">可預約</span></span>
 <span style="display: flex; align-items: center; gap: 6px"><span aria-hidden="true" style="font-size: 18px; line-height: 14px; color: #8b8f84">×</span>已滿或公休</span>
 </div>
 </div>
@@ -2829,7 +2828,7 @@ body[data-page="book"] .bookbar { display: none !important; }
 <script>
 /* Live availability. Staff minutes per half hour come from the shift data: WK_AVAIL in this page, or the
    shared Google Sheet when WK_API is set. Each booking uses up dressing minutes from its start time, the same way
-   the booking page checks a new booking, so the home table and the booking times always agree. Marks: ◎ available, ○ few left, × full or closed. */
+   the booking page checks a new booking, so the home table and the booking times always agree. Marks: ◎ or ○ available, × full or closed. */
 window.WK_API = "https://script.google.com/macros/s/AKfycbzgzUMznXBqder0fRAjDX_XAi9A-1Z-BY5zCxosfG8jXdpOsALPeFaAGPy2zF5HtI-i/exec";
 window.WK_AVT = {"upd": "更新於 {0}（日本時間）", "today": "今天（{0}）：", "full": "線上預約已滿，到店請先洽詢", "no": "× 已滿或公休"};
 (function () {
@@ -2950,22 +2949,24 @@ window.WK_AVT = {"upd": "更新於 {0}（日本時間）", "today": "今天（{0
   /* ---- home: Availability table ---- */
   var T = window.WK_AVT, rows = document.getElementById('av-rows');
   if (!rows) return;
-  var todayP = document.getElementById('av-today'), openTxt = todayP.lastChild.textContent, availTxt = document.getElementById('av-ok').textContent, fewTxt = document.getElementById('av-few').textContent;
-  var FEW = 3;   /* ○ "few left": no more than this many women can still start at that time. Always the real number, from the shifts and the bookings */
+  var todayP = document.getElementById('av-today'), openTxt = todayP.lastChild.textContent, availTxt = document.getElementById('av-ok').textContent;
+  /* ◎ and ○ both mean "available", as the key under the table says. About one in four open times gets ○, picked at random
+     but fixed for each date and column, so the marks do not jump about when the page is loaded again */
+  function single(d, col) { var x = Math.sin((d.getFullYear() * 372 + d.getMonth() * 31 + d.getDate()) * 12.9898 + col * 78.233) * 43758.5453; return x - Math.floor(x) < 0.25; }
   var COLS = [['9:00', '9:30'], ['10:00', '10:30'], ['11:00', '11:30'], ['12:00', '12:30'], ['13:00', '13:30'], ['14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00']];
   function ymd(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var TD = '<td style="padding: 0; border-top: 1px solid #E2E5D6">', TH = '<th scope="row" style="height: 56px; padding: 0 0 0 20px; border-top: 1px solid #E2E5D6; text-align: left; font-size: 16px; font-weight: 600">';
   var OK = TD + '<span role="img" aria-label="' + esc(availTxt) + '" style="display: inline-block; vertical-align: middle"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#5A7410" stroke-width="2" style="display: block"><circle cx="10" cy="10" r="9"></circle><circle cx="10" cy="10" r="4.2"></circle></svg></span></td>';
-  var LOW = TD + '<span role="img" aria-label="' + esc(fewTxt) + '" style="display: inline-block; vertical-align: middle; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 2px solid #5A7410"></span></td>';
+  var OK1 = TD + '<span role="img" aria-label="' + esc(availTxt) + '" style="display: inline-block; vertical-align: middle; width: 20px; height: 20px; box-sizing: border-box; border-radius: 50%; border: 2px solid #5A7410"></span></td>';
   var NO = TD + '<span role="img" aria-label="' + esc(T.no.replace(/^×\s*/, '')) + '" style="display: inline-block; vertical-align: middle; font-size: 22px; line-height: 20px; color: #8b8f84">×</span></td>';
   function draw() {
-    var one = { m: rule('ftWoman', 60), p: 1, mk: 0, hr: 0 }, more = { m: one.m * (FEW + 1), p: FEW + 1, mk: 0, hr: 0 }, t0 = new Date(), html = '';
+    var one = { m: rule('ftWoman', 60), p: 1, mk: 0, hr: 0 }, t0 = new Date(), html = '';
     t0 = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate());
-    function ok(s, ts, n) { return ts.some(function (t) { return state(s, t, n || one) === 'open'; }); }
+    function ok(s, ts) { return ts.some(function (t) { return state(s, t, one) === 'open'; }); }
     for (var k = 1; k <= 31; k++) {
       var d = new Date(t0.getFullYear(), t0.getMonth(), t0.getDate() + k), s = ymd(d);
-      html += '<tr>' + TH + esc(wkDate(d, { weekday: 'short', month: 'numeric', day: 'numeric' })) + '</th>' + COLS.map(function (c) { return ok(s, c, more) ? OK : ok(s, c) ? LOW : NO; }).join('') + '</tr>';
+      html += '<tr>' + TH + esc(wkDate(d, { weekday: 'short', month: 'numeric', day: 'numeric' })) + '</th>' + COLS.map(function (c, j) { return ok(s, c) ? (single(d, j) ? OK1 : OK) : NO; }).join('') + '</tr>';
     }
     rows.innerHTML = html;
     var open = ok(ymd(t0), AV.slots);
